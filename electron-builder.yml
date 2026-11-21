@@ -83,4 +83,4 @@ appImage:
 npmRebuild: false
 publish:
   provider: generic
-  url: https://example.com/auto-updates
+  url: https://deepcrated-release.s3.us-east-005.backblazeb2.com/mac
