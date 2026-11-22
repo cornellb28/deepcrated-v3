@@ -35,6 +35,13 @@ extraResources:
     filter:
       - fpcalc
       - fpcalc.exe
+# A missing extraResources folder is only a warning to electron-builder.
+# This hook fails the build instead if the packaged app has no working fpcalc
+# for its platform and arch, so no build path can ship without it.
+# TODO(fpcalc): build:mac fetches darwin-arm64 only, the one arch the
+# releases build. An x64 (or win/linux) build needs its own fetch first,
+# e.g. node scripts/fetch-fpcalc.mjs darwin-x64, or this hook fails it.
+afterPack: ./scripts/check-fpcalc.mjs
 # Deep link for the OAuth and password-reset callbacks. app.setAsDefault-
 # ProtocolClient registers this at runtime, which is what makes it work in
 # dev, but a PACKAGED app needs the scheme declared in its bundle too:

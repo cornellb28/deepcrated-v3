@@ -1,7 +1,8 @@
 # fpcalc (Chromaprint) — third-party notice
 
 DeepCrated includes `fpcalc` 1.6.1, the command-line tool from the
-Chromaprint project, unmodified, as a separate program. DeepCrated runs it
+Chromaprint project, unmodified apart from the code signature added when
+DeepCrated is signed, as a separate program. DeepCrated runs it
 in its own process to compute audio fingerprints; it is not linked into
 DeepCrated.
 
