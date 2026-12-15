@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import Database from 'better-sqlite3'
 import { createHash } from 'crypto'
-import { readFileSync, rmSync, statSync, writeFileSync } from 'fs'
+import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'fs'
 import { join } from 'path'
 import { hasElectron } from '../helpers/paths'
 import { makeTempDir } from '../helpers/audio'
@@ -171,4 +171,68 @@ test('restore brings the library back after a restart, and undo puts it back aga
 
   // Neither restore touched the music file.
   expect(fingerprint(songPath)).toEqual(before)
+})
+
+test('a lost computer: a new install restores from the second location, covers included', async () => {
+  const drive = makeTempDir('deepcrated-backup-drive-')
+  const hash = 'c'.repeat(40)
+  const other = createProbeSession()
+  try {
+    // Computer A: a library with a cover, backing up to the drive.
+    const [a] = await run<{ lastInsertRowid: number }>([
+      {
+        fn: 'insertTrack',
+        args: [
+          { filepath: join(music, 'a.mp3'), filename: 'a.mp3', title: 'With cover', artist: 'A' }
+        ]
+      }
+    ])
+    await run([
+      { fn: 'setTrackArtworkHash', args: [a.lastInsertRowid, hash] },
+      { fn: 'updateTrackMeta', args: [{ id: a.lastInsertRowid, energy: 6 }] },
+      { fn: 'insertCrate', args: ['Sunday', null] },
+      { fn: 'setBackupLocation', args: [drive] }
+    ])
+    const artA = join(probe.userDataDir, 'cratecloud', 'artwork')
+    mkdirSync(artA, { recursive: true })
+    writeFileSync(join(artA, `${hash}.jpg`), 'cover bytes')
+    writeFileSync(join(artA, `${hash}_200.jpg`), 'thumb bytes')
+    const [made] = await run<{ status: string; id: string }>([
+      { fn: 'backUp', args: ['manual'] },
+      { fn: 'copyToSecondLocation' }
+    ])
+    expect(made.status).toBe('created')
+    const [stateA] = await run<{ lastCopiedId: string; lastError: string | null }>([
+      { fn: 'readBackupLocation' }
+    ])
+    expect(stateA).toMatchObject({ lastCopiedId: made.id, lastError: null })
+
+    // Computer B: a fresh install. The DJ picks the backup on the drive.
+    const onDrive = join(drive, 'DeepCrated Backups', 'library', `${made.id}.db`)
+    const runB = async <T = unknown>(ops: ProbeOp[]): Promise<T[]> =>
+      unwrap<T>(await other.run(ops), ops)
+    const [preview] = await runB<{ ok: boolean; ref: string; tracks: number; crates: number }>([
+      { fn: 'previewPickedFile', args: [onDrive] }
+    ])
+    expect(preview).toMatchObject({ ok: true, tracks: 1, crates: 1 })
+    // Pick and restore in one process: the picked file's token lives there.
+    const [prepared] = await runB<{ ok: boolean }>([{ fn: 'restorePickedFile', args: [onDrive] }])
+    expect(prepared).toEqual({ ok: true })
+
+    const [track, crates, location] = await runB<unknown>([
+      { fn: 'getTrackById', args: [a.lastInsertRowid] },
+      { fn: 'getAllCrates' },
+      { fn: 'readBackupLocation' }
+    ])
+    expect(track).toMatchObject({ title: 'With cover', energy: 6, artwork_hash: hash })
+    expect((crates as { name: string }[]).map((c) => c.name)).toEqual(['Sunday'])
+    const artB = join(other.userDataDir, 'cratecloud', 'artwork')
+    expect(readFileSync(join(artB, `${hash}.jpg`), 'utf8')).toBe('cover bytes')
+    expect(readFileSync(join(artB, `${hash}_200.jpg`), 'utf8')).toBe('thumb bytes')
+    // Computer B's own settings for the second location are its own.
+    expect((location as { path: string | null }).path).toBeNull()
+  } finally {
+    other.cleanup()
+    rmSync(drive, { recursive: true, force: true })
+  }
 })

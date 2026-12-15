@@ -28,6 +28,14 @@ import {
   type CreateBackupResult
 } from './core'
 import {
+  checkLocation,
+  mirrorBackups,
+  readLocationState,
+  restoreCovers,
+  writeLocationState,
+  type LocationState
+} from './mirror'
+import {
   cancelPendingRestore,
   checkForRestore,
   readRestoreResult,
@@ -64,6 +72,17 @@ export interface BackupStatus {
   lastOutcome: BackupOutcome | null
   // The last restore's outcome, until the DJ closes the notice.
   lastRestore: RestoreResult | null
+  // The second location, if one is chosen.
+  location: LocationStatus
+}
+
+export interface LocationStatus {
+  path: string | null
+  sameDrive: boolean
+  copying: boolean
+  lastCopyAt: string | null
+  lastError: string | null
+  lastErrorAt: string | null
 }
 
 let inFlight: Promise<BackupOutcome> | null = null
@@ -139,6 +158,9 @@ export async function backUp(kind: BackupKind): Promise<BackupOutcome> {
     const outcome = await job
     lastOutcome = outcome
     if (kind === 'daily') lastDailyCheckAt = new Date()
+    // The pre-restore copy is followed by a restart; copying it out would
+    // only hold the quit up. It goes out with the next backup.
+    if (outcome.status === 'created' && kind !== 'pre-restore') void copyToSecondLocation()
     return outcome
   } finally {
     inFlight = null
@@ -153,7 +175,8 @@ export function getBackupStatus(): BackupStatus {
     folder: backupFolder(),
     backups: listBackups(backupFolder()),
     lastOutcome,
-    lastRestore: visibleRestoreResult()
+    lastRestore: visibleRestoreResult(),
+    location: locationStatus()
   }
 }
 
@@ -171,6 +194,10 @@ function newestDailyAt(): Date | null {
 }
 
 async function dailyTick(): Promise<void> {
+  // Catches up a second location that was unplugged or full last time.
+  const state = readLocationState(getLibraryLocation().dir)
+  const newest = listBackups(backupFolder())[0]
+  if (state.path && newest && newest.id !== state.lastCopiedId) void copyToSecondLocation()
   if (!isAutoBackupEnabled() || inFlight) return
   if (!isDailyDue(newestDailyAt(), new Date())) return
   try {
@@ -277,8 +304,14 @@ export async function pickBackupFile(): Promise<RestorePreview | null> {
     ? dialog.showOpenDialog(owner, options)
     : dialog.showOpenDialog(options))
   if (picked.canceled || picked.filePaths.length === 0) return null
+  return previewPickedFile(picked.filePaths[0])
+}
+
+// A file chosen in main's dialog, held under a one-time token. Exported for
+// the headless tests, which cannot click a dialog; never reachable over IPC.
+export function previewPickedFile(path: string): RestorePreview {
   const ref = `file:${randomUUID()}`
-  pickedFiles.set(ref, picked.filePaths[0])
+  pickedFiles.set(ref, path)
   return previewRestore(ref)
 }
 
@@ -297,6 +330,16 @@ export async function prepareRestore(ref: string): Promise<{ ok: boolean; error?
     undoBackupId: null
   })
   if (!requested.ok) return requested
+
+  // A backup from a second location brings its covers along (a new
+  // computer has none). A cover that cannot be copied shows as a blank
+  // square; it never stops the restore.
+  try {
+    const covers = await restoreCovers(target.path, join(libraryDir, 'artwork'))
+    if (covers.copied || covers.missing) console.log('[restore] covers', covers)
+  } catch (err) {
+    console.warn('[restore] could not copy covers:', err)
+  }
 
   const undo = await backUp('pre-restore')
   if (undo.status !== 'created' || !undo.id) {
@@ -363,5 +406,128 @@ export async function confirmRescanAfterRestore(): Promise<boolean> {
     : dialog.showMessageBox(options))
   if (answer.response !== 0) return false
   updateRestoreResult(libraryDir, { rescanWarned: true })
+  return true
+}
+
+// ── Second location ──────────────────────────────────────────────────────
+
+let copying: Promise<void> | null = null
+
+function locationStatus(): LocationStatus {
+  const libraryDir = getLibraryLocation().dir
+  const state = readLocationState(libraryDir)
+  let sameDrive = false
+  if (state.path && existsSync(state.path)) {
+    try {
+      sameDrive = statSync(state.path).dev === statSync(libraryDir).dev
+    } catch {
+      sameDrive = false
+    }
+  }
+  return {
+    path: state.path,
+    sameDrive,
+    copying: copying !== null,
+    lastCopyAt: state.lastCopyAt,
+    lastError: state.lastError,
+    lastErrorAt: state.lastErrorAt
+  }
+}
+
+function updateLocation(patch: Partial<LocationState>): void {
+  const libraryDir = getLibraryLocation().dir
+  writeLocationState(libraryDir, { ...readLocationState(libraryDir), ...patch })
+}
+
+// Copies any local backups the second location lacks, and new covers. One
+// run at a time; a call while one runs is folded into it.
+export function copyToSecondLocation(): Promise<void> {
+  if (copying) return copying
+  const run = (async (): Promise<void> => {
+    const libraryDir = getLibraryLocation().dir
+    const state = readLocationState(libraryDir)
+    if (!state.path) return
+    const result = await mirrorBackups({
+      localBackupDir: backupFolder(),
+      localArtworkDir: join(libraryDir, 'artwork'),
+      picked: state.path
+    })
+    const now = new Date().toISOString()
+    // Keeps the time the trouble started, so Settings can say "since".
+    const failing = (message: string): Partial<LocationState> => ({
+      lastError: message,
+      lastErrorAt: state.lastError ? (state.lastErrorAt ?? now) : now
+    })
+    if (result.status === 'ok') {
+      updateLocation({
+        lastCopyAt: now,
+        lastCopiedId: result.newestId,
+        lastError: null,
+        lastErrorAt: null
+      })
+    } else if (result.status === 'unreachable') {
+      updateLocation(failing('not-connected'))
+    } else if (result.status === 'skipped-low-space') {
+      updateLocation(failing('low-space'))
+    } else {
+      console.error('[backup] copy to second location failed:', result.error)
+      updateLocation(failing(result.error))
+    }
+  })()
+  copying = run
+  notify()
+  return run.finally(() => {
+    copying = null
+    notify()
+  })
+}
+
+// Picks the second location with main's own folder dialog.
+export async function chooseSecondLocation(): Promise<{
+  ok: boolean
+  cancelled?: boolean
+  error?: string
+}> {
+  const owner = BrowserWindow.getFocusedWindow()
+  const options: Electron.OpenDialogOptions = {
+    title: 'Choose where to keep a second copy of your backups',
+    buttonLabel: 'Use this folder',
+    properties: ['openDirectory', 'createDirectory']
+  }
+  const picked = await (owner
+    ? dialog.showOpenDialog(owner, options)
+    : dialog.showOpenDialog(options))
+  if (picked.canceled || picked.filePaths.length === 0) return { ok: false, cancelled: true }
+  const libraryDir = getLibraryLocation().dir
+  const folder = picked.filePaths[0]
+  const check = checkLocation(folder, libraryDir)
+  if (!check.ok) return { ok: false, error: check.error }
+  updateLocation({
+    path: folder,
+    asked: true,
+    lastCopiedId: null,
+    lastError: null,
+    lastErrorAt: null
+  })
+  // Nothing to copy yet on a brand-new library: make the first backup now
+  // so the second location is useful straight away.
+  if (listBackups(backupFolder()).length === 0) void backUp('manual')
+  else void copyToSecondLocation()
+  return { ok: true }
+}
+
+// Stops copying there. What is already there stays.
+export function clearSecondLocation(): void {
+  updateLocation({ path: null, lastCopiedId: null, lastError: null, lastErrorAt: null })
+  notify()
+}
+
+// Asked once, after an import, when the library has tracks and no second
+// location is set. Answering marks it asked, whatever the DJ then does.
+export function shouldSuggestSecondLocation(): boolean {
+  const state = readLocationState(getLibraryLocation().dir)
+  if (state.path || state.asked) return false
+  if (getLibraryCounts().tracks === 0) return false
+  updateLocation({ asked: true })
   return true
 }

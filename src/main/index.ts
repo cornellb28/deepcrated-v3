@@ -174,7 +174,10 @@ import { startStatsUploader, flushStatsOnQuit, shouldFlushOnQuit } from './stats
 import { analysisUpdate } from './analysisUpdate'
 import {
   backUp,
+  chooseSecondLocation,
+  clearSecondLocation,
   confirmRescanAfterRestore,
+  copyToSecondLocation,
   deleteManualBackup,
   dismissRestoreNotice,
   getBackupStatus,
@@ -182,6 +185,7 @@ import {
   previewRestore,
   restoreBackup,
   revealBackupFolder,
+  shouldSuggestSecondLocation,
   setAutoBackupEnabled,
   startDailyBackups
 } from './backup/runtime'
@@ -3588,6 +3592,12 @@ const appStartup = app.whenReady().then(() => {
   })
   ipcMain.handle('backup:dismiss-restore', () => dismissRestoreNotice())
   ipcMain.handle('backup:confirm-rescan', () => confirmRescanAfterRestore())
+
+  // Second location: chosen in main's own folder dialog, never sent as a path.
+  ipcMain.handle('backup:choose-location', () => chooseSecondLocation())
+  ipcMain.handle('backup:clear-location', () => clearSecondLocation())
+  ipcMain.handle('backup:copy-now', () => copyToSecondLocation())
+  ipcMain.handle('backup:suggest-location', () => shouldSuggestSecondLocation())
 
   // ── Privacy / anonymous stats ────────────────────────────
   // The renderer can read the consent state and flip it, and mark items

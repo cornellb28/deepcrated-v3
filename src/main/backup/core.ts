@@ -374,3 +374,26 @@ export function isDailyDue(lastDailyAt: Date | null, now: Date): boolean {
   if (!lastDailyAt) return true
   return localDayNumber(lastDailyAt) !== localDayNumber(now)
 }
+
+// Every cover hash named by a backup in `dir`. A cleanup of unused covers
+// must keep these too, or restoring an older backup brings back tracks
+// with blank covers. A backup that cannot be read is skipped.
+export function artworkHashesInBackups(dir: string): Set<string> {
+  const hashes = new Set<string>()
+  for (const b of listBackups(dir)) {
+    let copy: Database.Database | null = null
+    try {
+      copy = new Database(b.path, { readonly: true, fileMustExist: true })
+      for (const row of copy
+        .prepare(`SELECT DISTINCT artwork_hash AS h FROM tracks WHERE artwork_hash IS NOT NULL`)
+        .all() as { h: string }[]) {
+        hashes.add(row.h)
+      }
+    } catch {
+      // Unreadable backup: nothing to add.
+    } finally {
+      copy?.close()
+    }
+  }
+  return hashes
+}

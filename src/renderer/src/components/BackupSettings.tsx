@@ -188,6 +188,101 @@ function RestoreConfirm({
   )
 }
 
+function describeLocationError(loc: BackupStatus['location']): string | null {
+  if (!loc.lastError) return null
+  const since = loc.lastErrorAt ? ` since ${formatWhen(loc.lastErrorAt)}` : ''
+  if (loc.lastError === 'not-connected') {
+    return `This folder has not been reachable${since}. Backups continue on this computer and will be copied when it is connected again.`
+  }
+  if (loc.lastError === 'low-space') {
+    return `That drive has been too full for a copy${since}. Free up some space there and copies will catch up.`
+  }
+  return `Copying there did not work${since}: ${loc.lastError}`
+}
+
+function SecondLocation({
+  location,
+  onChanged
+}: {
+  location: BackupStatus['location']
+  onChanged: () => void
+}): React.JSX.Element {
+  async function choose(): Promise<void> {
+    const result = await window.api.backup.chooseLocation()
+    if (result.ok) toast.success('Backups will also be copied there')
+    else if (!result.cancelled)
+      toast.error('Could not use that folder', { description: result.error })
+    onChanged()
+  }
+
+  async function stop(): Promise<void> {
+    await window.api.backup.clearLocation()
+    toast.success('Stopped copying to the second location', {
+      description: 'Backups already there were left in place.'
+    })
+    onChanged()
+  }
+
+  const error = describeLocationError(location)
+
+  if (!location.path) {
+    return (
+      <div style={panel}>
+        <div style={{ fontSize: '12px', color: '#c0c0d8' }}>No second location yet</div>
+        <div style={{ ...muted, marginTop: '4px' }}>
+          Backups on this computer protect against mistakes, not against losing the computer or its
+          drive. Choose a folder on an external drive or in iCloud Drive and DeepCrated will copy
+          each backup there, with your cover art.
+        </div>
+        <div style={{ marginTop: '10px' }}>
+          <Button variant="outline" size="sm" onClick={() => void choose()}>
+            Choose a folder…
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div style={panel} data-testid="second-location">
+      <div style={{ fontSize: '12px', color: '#c0c0d8', wordBreak: 'break-all' }}>
+        {location.path}
+      </div>
+      <div style={{ ...muted, marginTop: '4px' }}>
+        {location.copying
+          ? 'Copying…'
+          : location.lastCopyAt
+            ? `Last copied ${formatWhen(location.lastCopyAt)}.`
+            : 'Nothing copied yet.'}{' '}
+        Each backup is copied here, with your cover art.
+      </div>
+      {location.sameDrive && (
+        <div style={{ ...muted, color: warn, marginTop: '4px' }}>
+          This folder is on the same drive as your library, so it will not help if that drive fails.
+          A folder on another drive is safer.
+        </div>
+      )}
+      {error && <div style={{ ...muted, color: warn, marginTop: '4px' }}>{error}</div>}
+      <div style={{ display: 'flex', gap: '8px', marginTop: '10px', flexWrap: 'wrap' }}>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={location.copying}
+          onClick={() => void window.api.backup.copyNow().then(onChanged)}
+        >
+          Copy now
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => void choose()}>
+          Change folder…
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => void stop()}>
+          Stop copying here
+        </Button>
+      </div>
+    </div>
+  )
+}
+
 export function BackupSettings(): React.JSX.Element {
   const [status, setStatus] = useState<BackupStatus | null>(null)
   const [busy, setBusy] = useState(false)
@@ -306,6 +401,8 @@ export function BackupSettings(): React.JSX.Element {
           </div>
         </div>
       </div>
+
+      {status && <SecondLocation location={status.location} onChanged={refresh} />}
 
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
         <Button

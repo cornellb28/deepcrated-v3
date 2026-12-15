@@ -68,6 +68,7 @@ async function run(): Promise<void> {
   const fileTagSync = await import('../../src/main/fileTagSync')
   const backupRuntime = await import('../../src/main/backup/runtime')
   const backupCore = await import('../../src/main/backup/core')
+  const backupMirror = await import('../../src/main/backup/mirror')
 
   const registry: Record<string, (...args: never[]) => unknown> = {
     ...(db as unknown as Record<string, (...args: never[]) => unknown>),
@@ -232,6 +233,21 @@ async function run(): Promise<void> {
     // setAutoBackupEnabled, backupFolder. Plus the read-only check on a copy.
     ...(backupRuntime as unknown as Record<string, (...args: never[]) => unknown>),
     checkBackupFile: backupCore.checkBackupFile as unknown as (...args: never[]) => unknown,
+    // What picking a file in Restore from a file… and confirming does.
+    restorePickedFile: (async (path: string) =>
+      backupRuntime.prepareRestore(backupRuntime.previewPickedFile(path).ref)) as unknown as (
+      ...args: never[]
+    ) => unknown,
+    // The second location without its folder dialog.
+    setBackupLocation: ((path: string | null) =>
+      backupMirror.writeLocationState(join(app.getPath('userData'), 'cratecloud'), {
+        ...backupMirror.readLocationState(join(app.getPath('userData'), 'cratecloud')),
+        path
+      })) as unknown as (...args: never[]) => unknown,
+    readBackupLocation: (() =>
+      backupMirror.readLocationState(join(app.getPath('userData'), 'cratecloud'))) as unknown as (
+      ...args: never[]
+    ) => unknown,
 
     // ── Tags in your files (Serato) ────────────────────────────────────
     // The real check (real sidecar reader) and the real writes it plans.

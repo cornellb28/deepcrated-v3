@@ -366,6 +366,10 @@ declare global {
         restore: (ref: string) => Promise<{ ok: boolean; error?: string }>
         dismissRestore: () => Promise<void>
         confirmRescan: () => Promise<boolean>
+        chooseLocation: () => Promise<{ ok: boolean; cancelled?: boolean; error?: string }>
+        clearLocation: () => Promise<void>
+        copyNow: () => Promise<void>
+        suggestLocation: () => Promise<boolean>
         onChanged: (cb: () => void) => void
         offChanged: () => void
       }
@@ -712,6 +716,15 @@ declare global {
     backups: BackupEntry[]
     lastOutcome: BackupOutcome | null
     lastRestore: RestoreResult | null
+    location: {
+      path: string | null
+      sameDrive: boolean
+      copying: boolean
+      lastCopyAt: string | null
+      // 'not-connected', 'low-space', or a message.
+      lastError: string | null
+      lastErrorAt: string | null
+    }
   }
 
   // Mirrors src/main/backup/restore.ts RestoreResult and runtime.ts RestorePreview.

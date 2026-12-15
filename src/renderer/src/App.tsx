@@ -377,6 +377,27 @@ function App(): React.JSX.Element {
       upsertJob({ ...p, type: 'import' })
 
       if (p.phase === 'done') {
+        // Once, after the first import that leaves tracks in the library:
+        // offer a second backup location (main decides and remembers).
+        void window.api.backup.suggestLocation().then((suggest) => {
+          if (!suggest) return
+          toast('Keep a second copy of your backups?', {
+            description:
+              'DeepCrated backs up your library on this computer every day. A copy on another drive also protects you if this computer is lost or fails.',
+            duration: 20000,
+            action: {
+              label: 'Choose a folder',
+              onClick: () => {
+                void window.api.backup.chooseLocation().then((r) => {
+                  if (r.ok) toast.success('Backups will also be copied there')
+                  else if (!r.cancelled)
+                    toast.error('Could not use that folder', { description: r.error })
+                })
+              }
+            },
+            cancel: { label: 'Not now', onClick: () => {} }
+          })
+        })
         // Long enough for the new "Open folder" action to actually be
         // clickable — 1.5s (the old delay) barely gave time to notice the
         // row before it vanished.

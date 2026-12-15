@@ -447,6 +447,11 @@ const api = {
     dismissRestore: () => ipcRenderer.invoke('backup:dismiss-restore'),
     // Before any rescan: true to go ahead (asks once after a restore).
     confirmRescan: () => ipcRenderer.invoke('backup:confirm-rescan'),
+    chooseLocation: () => ipcRenderer.invoke('backup:choose-location'),
+    clearLocation: () => ipcRenderer.invoke('backup:clear-location'),
+    copyNow: () => ipcRenderer.invoke('backup:copy-now'),
+    // True once, after an import, if no second location is set yet.
+    suggestLocation: () => ipcRenderer.invoke('backup:suggest-location'),
     onChanged: (cb: () => void) => ipcRenderer.on('backup:changed', () => cb()),
     offChanged: () => ipcRenderer.removeAllListeners('backup:changed')
   },
