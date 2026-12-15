@@ -227,6 +227,8 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
   // drop in App.tsx) leave the flag off, since walking one folder says
   // nothing about what should still exist outside it.
   async function handleImportThisFolder(folderPath: string): Promise<void> {
+    // Asks once after a restore: a rescan can bring back what it undid.
+    if (!(await window.api.backup.confirmRescan())) return
     setAnalyzing(true)
     const result = await window.api.importFolder(folderPath, undefined, true)
     if (result.ok) {

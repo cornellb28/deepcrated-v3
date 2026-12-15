@@ -15,6 +15,7 @@ import { useLibraryStore } from '../store/useLibraryStore'
 import { FilenameTemplateEditor } from '../components/FilenameTemplateEditor'
 import { describePlan } from '../lib/plan'
 import { SeePlans } from '../components/SeePlans'
+import { BackupSettings } from '../components/BackupSettings'
 
 // Settings as a full page rather than a modal. A modal was wrong for this:
 // it capped the content at 440px with everything stacked in one scroll, and
@@ -46,11 +47,12 @@ const SERATO_OVERWRITE_KEY = 'serato_overwrite_existing'
 // whichever tab was open last.
 export const SETTINGS_TAB_KEY = 'settings_tab'
 
-type TabId = 'account' | 'plan' | 'library' | 'serato' | 'privacy' | 'about'
+type TabId = 'account' | 'plan' | 'library' | 'backup' | 'serato' | 'privacy' | 'about'
 const TABS: { id: TabId; label: string }[] = [
   { id: 'account', label: 'Account' },
   { id: 'plan', label: 'Plan' },
   { id: 'library', label: 'Library' },
+  { id: 'backup', label: 'Backup' },
   { id: 'serato', label: 'Serato' },
   { id: 'privacy', label: 'Privacy' },
   { id: 'about', label: 'About' }
@@ -61,6 +63,7 @@ function isTabId(value: string | null): value is TabId {
     value === 'account' ||
     value === 'plan' ||
     value === 'library' ||
+    value === 'backup' ||
     value === 'serato' ||
     value === 'privacy' ||
     value === 'about'
@@ -181,6 +184,31 @@ export function SettingsView({
   } | null>(null)
   const [seratoOverride, setSeratoOverride] = useState<string | null>(null)
   const [overwriteExisting, setOverwriteExisting] = useState(true)
+  // Library folders whose path is not on this computer (moved, renamed, or
+  // on a drive that is not connected).
+  const [missingRoots, setMissingRoots] = useState<Set<number>>(new Set())
+
+  useEffect(() => {
+    let cancelled = false
+    void window.api.roots.missing().then((list) => {
+      if (!cancelled) setMissingRoots(new Set(list.map((r) => r.id)))
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [libraryRoots])
+
+  async function handleFindMoved(id: number): Promise<void> {
+    const result = await window.api.roots.findMoved(id)
+    if (result.ok) {
+      toast.success('Folder found', {
+        description: `${result.found ?? 0} of ${result.tracksUpdated ?? 0} tracks are there. Your music files were not changed.`
+      })
+      onRootsChanged()
+    } else if (!result.cancelled) {
+      toast.error('Could not use that folder', { description: result.error })
+    }
+  }
 
   // On mount now, not on an `open` prop — this is a page, and it only
   // mounts when the DJ navigates to it.
@@ -266,6 +294,7 @@ export function SettingsView({
   }
 
   async function handleRescan(): Promise<void> {
+    if (!(await window.api.backup.confirmRescan())) return
     setRescanning(true)
     try {
       const result = await window.api.rescanLibrary()
@@ -460,6 +489,15 @@ export function SettingsView({
                     <Card key={root.id}>
                       <div style={{ minWidth: 0 }}>
                         <div style={{ fontSize: '12px', color: '#c0c0d8' }}>{root.name}</div>
+                        {missingRoots.has(root.id) && (
+                          <div
+                            data-testid="root-missing"
+                            style={{ fontSize: '11px', color: '#ba7517', marginTop: '2px' }}
+                          >
+                            Can&apos;t find this folder. If it is on a drive, connect it. If it
+                            moved, show DeepCrated where it is now.
+                          </div>
+                        )}
                         <div
                           style={{
                             fontSize: '10px',
@@ -473,6 +511,15 @@ export function SettingsView({
                           {root.path}
                         </div>
                       </div>
+                      {missingRoots.has(root.id) && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => void handleFindMoved(root.id)}
+                        >
+                          Find…
+                        </Button>
+                      )}
                       <button
                         onClick={() => handleRemove(root.id)}
                         title="Remove folder"
@@ -684,6 +731,17 @@ export function SettingsView({
                 </div>
                 Overwrite existing crate of the same name
               </label>
+            </Section>
+          </TabsContent>
+
+          {/* ── Backup ──────────────────────────────────────────────── */}
+          <TabsContent value="backup">
+            <Section
+              title="Backups"
+              description="Copies of your library: tags, crates, energy ratings, play history and library settings. Your music files are not included, so keep your own copy of those. Backups list your track names and folder paths, so keep them somewhere private."
+              last
+            >
+              <BackupSettings />
             </Section>
           </TabsContent>
 

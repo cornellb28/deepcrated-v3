@@ -1,5 +1,5 @@
 import { app, nativeImage } from 'electron'
-import { join } from 'path'
+import { dirname, join } from 'path'
 import { createHash } from 'crypto'
 import { mkdir, readFile, writeFile, readdir, rename, stat, unlink } from 'fs/promises'
 import {
@@ -9,6 +9,7 @@ import {
   setTrackArtworkHash,
   getArtworkHashesInUse
 } from './db'
+import { artworkHashesInBackups } from './backup/core'
 
 const artworkDir = join(app.getPath('userData'), 'cratecloud', 'artwork')
 const ARTWORK_MIGRATION_SETTING_KEY = 'artwork_migration_v1'
@@ -163,6 +164,12 @@ export async function migrateArtworkToContentAddressed(): Promise<void> {
 // TODO: surface in Settings
 export async function sweepOrphanedArtwork(): Promise<{ removed: number; bytesReclaimed: number }> {
   const inUse = getArtworkHashesInUse()
+  // Covers the library no longer uses can still be named by a backup in
+  // the local backups folder (cratecloud/backups, beside this one).
+  // Keep those, or restoring that backup shows blank covers.
+  for (const hash of artworkHashesInBackups(join(dirname(artworkDir), 'backups'))) {
+    inUse.add(hash)
+  }
   let removed = 0
   let bytesReclaimed = 0
 

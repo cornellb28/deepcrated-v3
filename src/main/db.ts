@@ -1569,6 +1569,15 @@ export function renameTagAndCascade(
   return { renamed: true, mergedInto, tracksUpdated, field: tag.field, trackIds }
 }
 
+// "Is this path under @oldPrefix" (which ends in '/'), for the repoint
+// functions below. An exact, case-sensitive prefix match measured in
+// SQLite's own characters. Not LIKE: LIKE treats '_' and '%' in a folder
+// name as wildcards and ignores case, so repointing "/m/My_Music" also
+// caught "/m/MyXMusic/..." and "/m/my_music/...". And the length comes from
+// SQLite rather than JS, whose .length counts an emoji as two.
+const UNDER_PREFIX = (column: string): string =>
+  `substr(${column}, 1, length(@oldPrefix)) = @oldPrefix`
+
 // ── Renaming a watched folder (a library root) ────────────────────────────
 // Same shape as repointFolderSubtree, with one difference that is easy to get
 // wrong: descendant folders' `relative_path` does NOT change. It is relative
@@ -1616,20 +1625,20 @@ export function repointRootPath(
     foldersUpdated += db
       .prepare(
         `UPDATE folders
-            SET path = @newPrefix || substr(path, @cut),
+            SET path = @newPrefix || substr(path, length(@oldPrefix) + 1),
                 updated_at = strftime('%s','now')
-          WHERE root_folder_id = @rootId AND path LIKE @like`
+          WHERE root_folder_id = @rootId AND ${UNDER_PREFIX('path')}`
       )
-      .run({ newPrefix, cut: oldPrefix.length + 1, like: `${oldPrefix}%`, rootId }).changes
+      .run({ newPrefix, oldPrefix, rootId }).changes
 
     tracksUpdated = db
       .prepare(
         `UPDATE tracks
-            SET filepath = @newPrefix || substr(filepath, @cut),
+            SET filepath = @newPrefix || substr(filepath, length(@oldPrefix) + 1),
                 updated_at = datetime('now')
-          WHERE filepath LIKE @like`
+          WHERE ${UNDER_PREFIX('filepath')}`
       )
-      .run({ newPrefix, cut: oldPrefix.length + 1, like: `${oldPrefix}%` }).changes
+      .run({ newPrefix, oldPrefix }).changes
   })
   run()
 
@@ -1687,16 +1696,15 @@ export function repointFolderSubtree(
 
       const oldRelPrefix = oldRel === '' ? '' : `${oldRel}/`
       const newRelPrefix = newRel === '' ? '' : `${newRel}/`
+      // Within this folder's own library folder only: relative paths repeat
+      // across library folders ("Edits" can exist under each of them).
       db.prepare(
         `UPDATE folders
-            SET relative_path = @newRelPrefix || substr(relative_path, @cut)
-          WHERE relative_path LIKE @like AND id <> @id`
-      ).run({
-        newRelPrefix,
-        cut: oldRelPrefix.length + 1,
-        like: `${oldRelPrefix}%`,
-        id: folderId
-      })
+            SET relative_path = @newRelPrefix || substr(relative_path, length(@oldRelPrefix) + 1)
+          WHERE substr(relative_path, 1, length(@oldRelPrefix)) = @oldRelPrefix
+            AND id <> @id
+            AND root_folder_id IS (SELECT root_folder_id FROM folders WHERE id = @id)`
+      ).run({ newRelPrefix, oldRelPrefix, id: folderId })
     }
 
     foldersUpdated =
@@ -1704,20 +1712,20 @@ export function repointFolderSubtree(
       db
         .prepare(
           `UPDATE folders
-              SET path = @newPrefix || substr(path, @cut),
+              SET path = @newPrefix || substr(path, length(@oldPrefix) + 1),
                   updated_at = strftime('%s','now')
-            WHERE path LIKE @like AND id <> @id`
+            WHERE ${UNDER_PREFIX('path')} AND id <> @id`
         )
-        .run({ newPrefix, cut: oldPrefix.length + 1, like: `${oldPrefix}%`, id: folderId }).changes
+        .run({ newPrefix, oldPrefix, id: folderId }).changes
 
     tracksUpdated = db
       .prepare(
         `UPDATE tracks
-            SET filepath = @newPrefix || substr(filepath, @cut),
+            SET filepath = @newPrefix || substr(filepath, length(@oldPrefix) + 1),
                 updated_at = datetime('now')
-          WHERE filepath LIKE @like`
+          WHERE ${UNDER_PREFIX('filepath')}`
       )
-      .run({ newPrefix, cut: oldPrefix.length + 1, like: `${oldPrefix}%` }).changes
+      .run({ newPrefix, oldPrefix }).changes
   })
   run()
 
@@ -2959,4 +2967,51 @@ export function getHealthQueue(checkId: HealthCheckId): number[] {
 
 export function getDuplicateSignals(): Record<number, DuplicateSignal[]> {
   return computeDuplicateSignals(db)
+}
+
+// ─── Local backups ─────────────────────────────────────────
+// The open handle's own online backup: a consistent copy taken while the
+// library stays in use (writes made meanwhile through this connection are
+// carried into the copy). The rest of backups lives in backup/ and never
+// touches the handle directly.
+export function backupLibraryTo(dest: string): Promise<unknown> {
+  return db.backup(dest)
+}
+
+// Shown next to a backup's counts before a restore.
+export function getLibraryCounts(): { tracks: number; crates: number } {
+  const count = (table: string): number =>
+    (db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get() as { n: number }).n
+  return { tracks: count('tracks'), crates: count('crates') }
+}
+
+// Where the library lives, for the backups folder beside it and the
+// free-space check.
+export function getLibraryLocation(): { dir: string; dbPath: string } {
+  return { dir: dbDir, dbPath }
+}
+
+// ─── Moved library folders (backup step 4) ─────────────────
+// Tracks under a folder (prefix ending in '/'), for checking a new place
+// and marking tracks found again after a library folder is repointed.
+export function getTrackPathsUnder(prefix: string): { id: number; filepath: string }[] {
+  return db
+    .prepare(`SELECT id, filepath FROM tracks WHERE ${UNDER_PREFIX('filepath')} ORDER BY id`)
+    .all({ oldPrefix: prefix }) as { id: number; filepath: string }[]
+}
+
+// Tracks under oldPrefix whose path under newPrefix is already another
+// track's. Repointing would break filepath's UNIQUE rule for those (the DJ
+// already imported the folder at its new place), so it is refused first.
+export function countRepointConflicts(oldPrefix: string, newPrefix: string): number {
+  return (
+    db
+      .prepare(
+        `SELECT COUNT(*) AS n FROM tracks t
+          WHERE ${UNDER_PREFIX('t.filepath')}
+            AND EXISTS (SELECT 1 FROM tracks u
+                         WHERE u.filepath = @newPrefix || substr(t.filepath, length(@oldPrefix) + 1))`
+      )
+      .get({ oldPrefix, newPrefix }) as { n: number }
+  ).n
 }

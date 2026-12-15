@@ -172,6 +172,24 @@ import {
 import { artistCleaner, processNewArtists, setArtistCleanSender } from './artist/runtime'
 import { startStatsUploader, flushStatsOnQuit, shouldFlushOnQuit } from './stats/runtime'
 import { analysisUpdate } from './analysisUpdate'
+import { listMissingRoots, planRelocate, relocateRoot } from './movedFolders'
+import {
+  backUp,
+  chooseSecondLocation,
+  clearSecondLocation,
+  confirmRescanAfterRestore,
+  copyToSecondLocation,
+  deleteManualBackup,
+  dismissRestoreNotice,
+  getBackupStatus,
+  pickBackupFile,
+  previewRestore,
+  restoreBackup,
+  revealBackupFolder,
+  shouldSuggestSecondLocation,
+  setAutoBackupEnabled,
+  startDailyBackups
+} from './backup/runtime'
 
 // Raise file handle limit for large libraries
 try {
@@ -1892,6 +1910,7 @@ async function handleAuthCallback(url: string): Promise<void> {
 // Some APIs can only be used after this event occurs.
 const appStartup = app.whenReady().then(() => {
   startStatsUploader()
+  startDailyBackups(() => mainWindow?.webContents.send('backup:changed'))
   setArtistCleanSender((channel, payload) => mainWindow?.webContents.send(channel, payload))
   startIdentityBackfill({
     send: (status) => mainWindow?.webContents.send('identity:progress', status),
@@ -3406,6 +3425,53 @@ const appStartup = app.whenReady().then(() => {
 
   ipcMain.handle('roots:all', () => getAllRoots())
 
+  // ── Library folders that moved (after a restore on another computer) ──
+  ipcMain.handle('roots:missing', () => listMissingRoots())
+
+  // Main's own folder dialog and confirmation; the renderer sends only the
+  // library folder's id. Repoints stored paths; no file moves or changes.
+  ipcMain.handle('roots:find-moved', async (_e, rootId: unknown) => {
+    if (!Number.isInteger(rootId)) return { ok: false, error: 'Invalid folder' }
+    const root = getAllRoots().find((r) => r.id === rootId)
+    if (!root) return { ok: false, error: 'That library folder no longer exists.' }
+    const owner = mainWindow ?? BrowserWindow.getFocusedWindow()
+    const pickOptions: Electron.OpenDialogOptions = {
+      title: `Where is "${root.name}" now?`,
+      buttonLabel: 'Use this folder',
+      properties: ['openDirectory']
+    }
+    const picked = await (owner
+      ? dialog.showOpenDialog(owner, pickOptions)
+      : dialog.showOpenDialog(pickOptions))
+    if (picked.canceled || picked.filePaths.length === 0) return { ok: false, cancelled: true }
+    const plan = planRelocate(root.id, picked.filePaths[0])
+    if (!plan.ok) return plan
+
+    const none = plan.found === 0
+    const confirmOptions: Electron.MessageBoxOptions = {
+      type: none ? 'warning' : 'question',
+      buttons: ['Use this folder', 'Cancel'],
+      defaultId: none ? 1 : 0,
+      cancelId: 1,
+      message: none
+        ? `None of the ${plan.checked} tracks checked are in that folder`
+        : `Found ${plan.found} of ${plan.checked} tracks checked in that folder`,
+      detail:
+        `DeepCrated will look for the ${plan.tracks} tracks of "${plan.name}" in ${plan.newPath}. ` +
+        'Your music files are not moved or changed.' +
+        (none ? ' It may be the wrong folder.' : '')
+    }
+    const answer = await (owner
+      ? dialog.showMessageBox(owner, confirmOptions)
+      : dialog.showMessageBox(confirmOptions))
+    if (answer.response !== 0) return { ok: false, cancelled: true }
+
+    await stopWatcher(root.id)
+    const result = relocateRoot(root.id, plan.newPath)
+    startWatcher(root.id, result.ok ? plan.newPath : root.path)
+    return result
+  })
+
   ipcMain.handle('roots:add', async (event, folderPath: string, importSeratoData?: boolean) => {
     try {
       await stat(folderPath) // confirm it exists
@@ -3539,6 +3605,47 @@ const appStartup = app.whenReady().then(() => {
     kickIdentity()
     return { ok: true }
   })
+
+  // ── Local backups ───────────────────────────────────────
+  // Free and offline. The renderer can read the list, start a copy, switch
+  // daily copies on or off, and delete a manual copy by id; it never passes
+  // a path, so it cannot point any of these at other files.
+
+  ipcMain.handle('backup:get-status', () => getBackupStatus())
+
+  ipcMain.handle('backup:create', () => backUp('manual'))
+
+  ipcMain.handle('backup:set-auto', (_e, enabled: unknown) => {
+    if (typeof enabled !== 'boolean') return { ok: false, error: 'Invalid value' }
+    setAutoBackupEnabled(enabled)
+    return { ok: true }
+  })
+
+  ipcMain.handle('backup:delete', (_e, id: unknown) => {
+    if (typeof id !== 'string') return { ok: false, error: 'Invalid backup' }
+    return deleteManualBackup(id)
+  })
+
+  ipcMain.handle('backup:reveal', () => revealBackupFolder())
+
+  // Restore: a backup id from the list, or a token from backup:pick-file.
+  ipcMain.handle('backup:preview-restore', (_e, ref: unknown) => {
+    if (typeof ref !== 'string') return { ok: false, error: 'Invalid backup' }
+    return previewRestore(ref)
+  })
+  ipcMain.handle('backup:pick-file', () => pickBackupFile())
+  ipcMain.handle('backup:restore', (_e, ref: unknown) => {
+    if (typeof ref !== 'string') return { ok: false, error: 'Invalid backup' }
+    return restoreBackup(ref)
+  })
+  ipcMain.handle('backup:dismiss-restore', () => dismissRestoreNotice())
+  ipcMain.handle('backup:confirm-rescan', () => confirmRescanAfterRestore())
+
+  // Second location: chosen in main's own folder dialog, never sent as a path.
+  ipcMain.handle('backup:choose-location', () => chooseSecondLocation())
+  ipcMain.handle('backup:clear-location', () => clearSecondLocation())
+  ipcMain.handle('backup:copy-now', () => copyToSecondLocation())
+  ipcMain.handle('backup:suggest-location', () => shouldSuggestSecondLocation())
 
   // ── Privacy / anonymous stats ────────────────────────────
   // The renderer can read the consent state and flip it, and mark items

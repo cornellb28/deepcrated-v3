@@ -13,6 +13,7 @@
 
 import { app } from 'electron'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
+import { join } from 'path'
 
 interface ProbeOp {
   fn: string
@@ -44,7 +45,13 @@ async function run(): Promise<void> {
   const ops: ProbeOp[] = JSON.parse(readFileSync(process.env.PROBE_OPS!, 'utf8'))
   const results: ProbeResult[] = []
 
+  // What boot.ts does before the library opens: apply a pending restore,
+  // then confirm it once db.ts has opened the result.
+  const restore = await import('../../src/main/backup/restore')
+  const libraryDir = join(app.getPath('userData'), 'cratecloud')
+  const restoreAction = await restore.applyPendingRestore(libraryDir)
   const db = await import('../../src/main/db')
+  if (restoreAction === 'swapped') restore.confirmRestoreOpened(libraryDir)
   const sidecar = await import('../../src/main/sidecar')
   const serato = await import('../../src/main/serato')
   const seratoImport = await import('../../src/main/serato/seratoImport')
@@ -59,6 +66,10 @@ async function run(): Promise<void> {
   const identityEngine = await import('../../src/main/identity/engine')
   const artistRuntime = await import('../../src/main/artist/runtime')
   const fileTagSync = await import('../../src/main/fileTagSync')
+  const backupRuntime = await import('../../src/main/backup/runtime')
+  const backupCore = await import('../../src/main/backup/core')
+  const backupMirror = await import('../../src/main/backup/mirror')
+  const movedFolders = await import('../../src/main/movedFolders')
 
   const registry: Record<string, (...args: never[]) => unknown> = {
     ...(db as unknown as Record<string, (...args: never[]) => unknown>),
@@ -217,6 +228,30 @@ async function run(): Promise<void> {
     // The real write path behind sidecar:write-tags — per-file
     // serialization plus the CRATECLOUD_ID conflict retry.
     writeTagsForFile: tagWrites.writeTagsForFile as unknown as (...args: never[]) => unknown,
+
+    // Library folders that moved: listMissingRoots, planRelocate, relocateRoot.
+    ...(movedFolders as unknown as Record<string, (...args: never[]) => unknown>),
+
+    // ── Local backups ──────────────────────────────────────────────────
+    // The real runtime against the probe's library: backUp, getBackupStatus,
+    // setAutoBackupEnabled, backupFolder. Plus the read-only check on a copy.
+    ...(backupRuntime as unknown as Record<string, (...args: never[]) => unknown>),
+    checkBackupFile: backupCore.checkBackupFile as unknown as (...args: never[]) => unknown,
+    // What picking a file in Restore from a file… and confirming does.
+    restorePickedFile: (async (path: string) =>
+      backupRuntime.prepareRestore(backupRuntime.previewPickedFile(path).ref)) as unknown as (
+      ...args: never[]
+    ) => unknown,
+    // The second location without its folder dialog.
+    setBackupLocation: ((path: string | null) =>
+      backupMirror.writeLocationState(join(app.getPath('userData'), 'cratecloud'), {
+        ...backupMirror.readLocationState(join(app.getPath('userData'), 'cratecloud')),
+        path
+      })) as unknown as (...args: never[]) => unknown,
+    readBackupLocation: (() =>
+      backupMirror.readLocationState(join(app.getPath('userData'), 'cratecloud'))) as unknown as (
+      ...args: never[]
+    ) => unknown,
 
     // ── Tags in your files (Serato) ────────────────────────────────────
     // The real check (real sidecar reader) and the real writes it plans.

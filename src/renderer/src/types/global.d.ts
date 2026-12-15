@@ -281,6 +281,14 @@ declare global {
           importSeratoData?: boolean
         ) => Promise<{ ok: boolean; id?: number; error?: string }>
         remove: (id: number) => Promise<{ ok: boolean; error?: string }>
+        missing: () => Promise<{ id: number; name: string; path: string; tracks: number }[]>
+        findMoved: (id: number) => Promise<{
+          ok: boolean
+          cancelled?: boolean
+          error?: string
+          tracksUpdated?: number
+          found?: number
+        }>
       }
 
       crates: {
@@ -353,6 +361,25 @@ declare global {
         kick: () => Promise<{ ok: boolean }>
         onProgress: (cb: (s: IdentityStatus) => void) => void
         offProgress: () => void
+      }
+
+      backup: {
+        getStatus: () => Promise<BackupStatus>
+        create: () => Promise<BackupOutcome>
+        setAuto: (enabled: boolean) => Promise<{ ok: boolean; error?: string }>
+        remove: (id: string) => Promise<{ ok: boolean; error?: string }>
+        reveal: () => Promise<void>
+        previewRestore: (ref: string) => Promise<RestorePreview>
+        pickFile: () => Promise<RestorePreview | null>
+        restore: (ref: string) => Promise<{ ok: boolean; error?: string }>
+        dismissRestore: () => Promise<void>
+        confirmRescan: () => Promise<boolean>
+        chooseLocation: () => Promise<{ ok: boolean; cancelled?: boolean; error?: string }>
+        clearLocation: () => Promise<void>
+        copyNow: () => Promise<void>
+        suggestLocation: () => Promise<boolean>
+        onChanged: (cb: () => void) => void
+        offChanged: () => void
       }
 
       privacy: {
@@ -666,6 +693,68 @@ declare global {
     // 'bundled' = shipped with the app, 'system' = found on PATH.
     fingerprintSource: 'bundled' | 'system' | null
     fingerprintVersion: string | null
+  }
+
+  // Mirrors src/main/backup (core.ts BackupEntry, runtime.ts BackupStatus).
+  interface BackupEntry {
+    id: string
+    kind: 'daily' | 'manual' | 'pre-restore'
+    createdAt: string
+    appVersion: string
+    schemaVersion: number
+    tracks: number
+    crates: number
+    bytes: number
+  }
+
+  interface BackupOutcome {
+    at: string
+    kind: 'daily' | 'manual' | 'pre-restore'
+    id?: string
+    status: 'created' | 'unchanged' | 'skipped-low-space' | 'failed'
+    error?: string
+    freeBytes?: number
+    neededBytes?: number
+  }
+
+  interface BackupStatus {
+    autoEnabled: boolean
+    running: boolean
+    folder: string
+    backups: BackupEntry[]
+    lastOutcome: BackupOutcome | null
+    lastRestore: RestoreResult | null
+    location: {
+      path: string | null
+      sameDrive: boolean
+      copying: boolean
+      lastCopyAt: string | null
+      // 'not-connected', 'low-space', or a message.
+      lastError: string | null
+      lastErrorAt: string | null
+    }
+  }
+
+  // Mirrors src/main/backup/restore.ts RestoreResult and runtime.ts RestorePreview.
+  interface RestoreResult {
+    status: 'restored' | 'rolled-back' | 'refused'
+    at: string
+    backupCreatedAt: string | null
+    undoBackupId: string | null
+    error?: string
+    keptPreviousAs?: string
+  }
+
+  interface RestorePreview {
+    ok: boolean
+    error?: string
+    newer?: boolean
+    ref: string
+    createdAt: string | null
+    kind: 'daily' | 'manual' | 'pre-restore' | 'file'
+    tracks: number
+    crates: number
+    current: { tracks: number; crates: number }
   }
 
   interface ConsentState {

@@ -382,7 +382,11 @@ const api = {
     all: () => ipcRenderer.invoke('roots:all'),
     add: (folderPath: string, importSeratoData?: boolean) =>
       ipcRenderer.invoke('roots:add', folderPath, importSeratoData),
-    remove: (id: number) => ipcRenderer.invoke('roots:remove', id)
+    remove: (id: number) => ipcRenderer.invoke('roots:remove', id),
+    // Library folders whose path is not on this computer, and pointing one
+    // at its new place (main shows the folder picker and confirmation).
+    missing: () => ipcRenderer.invoke('roots:missing'),
+    findMoved: (id: number) => ipcRenderer.invoke('roots:find-moved', id)
   },
 
   // Boards
@@ -432,6 +436,28 @@ const api = {
     onProgress: (cb: (s: IdentityStatus) => void) =>
       ipcRenderer.on('identity:progress', (_e, s) => cb(s)),
     offProgress: () => ipcRenderer.removeAllListeners('identity:progress')
+  },
+
+  // Local library backups (Settings > Backup). Ids only, never paths.
+  backup: {
+    getStatus: () => ipcRenderer.invoke('backup:get-status'),
+    create: () => ipcRenderer.invoke('backup:create'),
+    setAuto: (enabled: boolean) => ipcRenderer.invoke('backup:set-auto', enabled),
+    remove: (id: string) => ipcRenderer.invoke('backup:delete', id),
+    reveal: () => ipcRenderer.invoke('backup:reveal'),
+    previewRestore: (ref: string) => ipcRenderer.invoke('backup:preview-restore', ref),
+    pickFile: () => ipcRenderer.invoke('backup:pick-file'),
+    restore: (ref: string) => ipcRenderer.invoke('backup:restore', ref),
+    dismissRestore: () => ipcRenderer.invoke('backup:dismiss-restore'),
+    // Before any rescan: true to go ahead (asks once after a restore).
+    confirmRescan: () => ipcRenderer.invoke('backup:confirm-rescan'),
+    chooseLocation: () => ipcRenderer.invoke('backup:choose-location'),
+    clearLocation: () => ipcRenderer.invoke('backup:clear-location'),
+    copyNow: () => ipcRenderer.invoke('backup:copy-now'),
+    // True once, after an import, if no second location is set yet.
+    suggestLocation: () => ipcRenderer.invoke('backup:suggest-location'),
+    onChanged: (cb: () => void) => ipcRenderer.on('backup:changed', () => cb()),
+    offChanged: () => ipcRenderer.removeAllListeners('backup:changed')
   },
 
   // Anonymous stats consent and per-item privacy. Deliberately small: no

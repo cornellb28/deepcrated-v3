@@ -11,17 +11,21 @@
 //
 // Must not import db.ts or anything that does — boot.ts loads this before
 // the database is opened, so it can be on screen while that happens.
+// (backup/restore.ts is safe: it works on the files, never through db.ts.)
 //
 // TODO(launch): a first-run welcome variant, a "what's new" note after an
 // update, and a reward/badge teaser would all start from this window.
 
-import { app, BrowserWindow, ipcMain } from 'electron'
-import { join } from 'path'
+import { app, BrowserWindow, dialog, ipcMain } from 'electron'
+import { existsSync, readFileSync } from 'fs'
+import { basename, dirname, join } from 'path'
+import { checkForRestore, requestRestore } from './backup/restore'
 import splashPage from '../../resources/splash.html?asset'
 
-export type LaunchStage = 'library' | 'folders' | 'tracks'
+export type LaunchStage = 'restore' | 'library' | 'folders' | 'tracks'
 
 const STAGE_TEXT: Record<LaunchStage, string> = {
+  restore: 'Restoring your backup…',
   library: 'Opening your library…',
   folders: 'Watching your music folders…',
   tracks: 'Loading your tracks…'
@@ -91,6 +95,82 @@ export function openLaunchScreen(): void {
   ipcMain.handle('splash:quit', () => {
     app.quit()
   })
+  ipcMain.handle('splash:restore', () => restoreFromLaunchScreen())
+}
+
+// Same folder db.ts and backup/runtime.ts use (the 'cratecloud' literal is
+// explained in db.ts); computed here because this file cannot import db.ts.
+function libraryDir(): string {
+  return join(app.getPath('userData'), 'cratecloud')
+}
+
+function backupDate(backupPath: string): string | null {
+  // The details file beside a backup made by the app, if there is one.
+  const details = join(dirname(backupPath), basename(backupPath).replace(/\.db$/, '.json'))
+  if (!existsSync(details)) return null
+  try {
+    const parsed = JSON.parse(readFileSync(details, 'utf8')) as { createdAt?: unknown }
+    return typeof parsed.createdAt === 'string' ? parsed.createdAt : null
+  } catch {
+    return null
+  }
+}
+
+// For a library too damaged to open: pick a backup, check it, confirm, then
+// restart into the restore. The library that would not open is kept beside
+// it under a dated name (restore.ts), never deleted.
+async function restoreFromLaunchScreen(): Promise<void> {
+  const owner = splash ?? undefined
+  const backups = join(libraryDir(), 'backups')
+  const options: Electron.OpenDialogOptions = {
+    title: 'Choose a DeepCrated backup',
+    defaultPath: existsSync(backups) ? backups : app.getPath('home'),
+    filters: [{ name: 'DeepCrated backup', extensions: ['db'] }],
+    properties: ['openFile']
+  }
+  const picked = await (owner
+    ? dialog.showOpenDialog(owner, options)
+    : dialog.showOpenDialog(options))
+  if (picked.canceled || picked.filePaths.length === 0) return
+  const file = picked.filePaths[0]
+
+  const check = checkForRestore(file)
+  if (!check.ok) {
+    await dialog.showMessageBox({
+      type: 'error',
+      message: "This backup can't be restored",
+      detail: check.error ?? 'The file did not pass its check.'
+    })
+    return
+  }
+  const createdAt = backupDate(file)
+  const when = createdAt ? `from ${new Date(createdAt).toLocaleString()} ` : ''
+  const answer = await dialog.showMessageBox({
+    type: 'question',
+    buttons: ['Restore and restart', 'Cancel'],
+    defaultId: 0,
+    cancelId: 1,
+    message: `Restore the backup ${when}?`,
+    detail:
+      `It has ${check.tracks} tracks and ${check.crates} crates. ` +
+      'The library that would not open is kept, not deleted. Your music files are not changed.'
+  })
+  if (answer.response !== 0) return
+
+  const result = await requestRestore(libraryDir(), file, {
+    backupCreatedAt: createdAt,
+    undoBackupId: null
+  })
+  if (!result.ok) {
+    await dialog.showMessageBox({
+      type: 'error',
+      message: "The backup couldn't be restored",
+      detail: result.error
+    })
+    return
+  }
+  app.relaunch()
+  app.exit(0)
 }
 
 // Resolves once the splash has painted (or after a short cap), so the
