@@ -58,11 +58,13 @@ function describeOutcome(o: BackupOutcome): { text: string; warn: boolean } | nu
 
 function RestoreNotice({
   result,
+  missingFolders,
   canUndo,
   onUndo,
   onClose
 }: {
   result: RestoreResult
+  missingFolders: number
   canUndo: boolean
   onUndo: () => void
   onClose: () => void
@@ -81,6 +83,15 @@ function RestoreNotice({
             {result.keptPreviousAs &&
               ` The library that would not open was kept in DeepCrated's data folder as ${result.keptPreviousAs}.`}
           </div>
+          {missingFolders > 0 && (
+            <div style={{ ...muted, color: warn, marginTop: '4px' }}>
+              {missingFolders === 1
+                ? '1 of your music folders is not where the backup expects it.'
+                : `${missingFolders} of your music folders are not where the backup expects them.`}{' '}
+              Connect the drive they are on, or use Find… in Settings &gt; Library to show
+              DeepCrated where they are now.
+            </div>
+          )}
         </>
       ) : (
         <>
@@ -290,8 +301,15 @@ export function BackupSettings(): React.JSX.Element {
   const [preview, setPreview] = useState<RestorePreview | null>(null)
   const [restoring, setRestoring] = useState(false)
 
+  const [missingFolders, setMissingFolders] = useState(0)
+
   const refresh = useCallback(() => {
-    void window.api.backup.getStatus().then(setStatus)
+    void window.api.backup.getStatus().then((next) => {
+      setStatus(next)
+      if (next.lastRestore?.status === 'restored') {
+        void window.api.roots.missing().then((list) => setMissingFolders(list.length))
+      }
+    })
   }, [])
 
   useEffect(() => {
@@ -368,6 +386,7 @@ export function BackupSettings(): React.JSX.Element {
       {lastRestore && !preview && (
         <RestoreNotice
           result={lastRestore}
+          missingFolders={missingFolders}
           canUndo={canUndo}
           onUndo={() => undoId && void startRestore(undoId)}
           onClose={() => void dismissNotice()}

@@ -382,7 +382,11 @@ const api = {
     all: () => ipcRenderer.invoke('roots:all'),
     add: (folderPath: string, importSeratoData?: boolean) =>
       ipcRenderer.invoke('roots:add', folderPath, importSeratoData),
-    remove: (id: number) => ipcRenderer.invoke('roots:remove', id)
+    remove: (id: number) => ipcRenderer.invoke('roots:remove', id),
+    // Library folders whose path is not on this computer, and pointing one
+    // at its new place (main shows the folder picker and confirmation).
+    missing: () => ipcRenderer.invoke('roots:missing'),
+    findMoved: (id: number) => ipcRenderer.invoke('roots:find-moved', id)
   },
 
   // Boards

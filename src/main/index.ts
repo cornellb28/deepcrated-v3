@@ -172,6 +172,7 @@ import {
 import { artistCleaner, processNewArtists, setArtistCleanSender } from './artist/runtime'
 import { startStatsUploader, flushStatsOnQuit, shouldFlushOnQuit } from './stats/runtime'
 import { analysisUpdate } from './analysisUpdate'
+import { listMissingRoots, planRelocate, relocateRoot } from './movedFolders'
 import {
   backUp,
   chooseSecondLocation,
@@ -3423,6 +3424,53 @@ const appStartup = app.whenReady().then(() => {
   })
 
   ipcMain.handle('roots:all', () => getAllRoots())
+
+  // ── Library folders that moved (after a restore on another computer) ──
+  ipcMain.handle('roots:missing', () => listMissingRoots())
+
+  // Main's own folder dialog and confirmation; the renderer sends only the
+  // library folder's id. Repoints stored paths; no file moves or changes.
+  ipcMain.handle('roots:find-moved', async (_e, rootId: unknown) => {
+    if (!Number.isInteger(rootId)) return { ok: false, error: 'Invalid folder' }
+    const root = getAllRoots().find((r) => r.id === rootId)
+    if (!root) return { ok: false, error: 'That library folder no longer exists.' }
+    const owner = mainWindow ?? BrowserWindow.getFocusedWindow()
+    const pickOptions: Electron.OpenDialogOptions = {
+      title: `Where is "${root.name}" now?`,
+      buttonLabel: 'Use this folder',
+      properties: ['openDirectory']
+    }
+    const picked = await (owner
+      ? dialog.showOpenDialog(owner, pickOptions)
+      : dialog.showOpenDialog(pickOptions))
+    if (picked.canceled || picked.filePaths.length === 0) return { ok: false, cancelled: true }
+    const plan = planRelocate(root.id, picked.filePaths[0])
+    if (!plan.ok) return plan
+
+    const none = plan.found === 0
+    const confirmOptions: Electron.MessageBoxOptions = {
+      type: none ? 'warning' : 'question',
+      buttons: ['Use this folder', 'Cancel'],
+      defaultId: none ? 1 : 0,
+      cancelId: 1,
+      message: none
+        ? `None of the ${plan.checked} tracks checked are in that folder`
+        : `Found ${plan.found} of ${plan.checked} tracks checked in that folder`,
+      detail:
+        `DeepCrated will look for the ${plan.tracks} tracks of "${plan.name}" in ${plan.newPath}. ` +
+        'Your music files are not moved or changed.' +
+        (none ? ' It may be the wrong folder.' : '')
+    }
+    const answer = await (owner
+      ? dialog.showMessageBox(owner, confirmOptions)
+      : dialog.showMessageBox(confirmOptions))
+    if (answer.response !== 0) return { ok: false, cancelled: true }
+
+    await stopWatcher(root.id)
+    const result = relocateRoot(root.id, plan.newPath)
+    startWatcher(root.id, result.ok ? plan.newPath : root.path)
+    return result
+  })
 
   ipcMain.handle('roots:add', async (event, folderPath: string, importSeratoData?: boolean) => {
     try {

@@ -281,6 +281,14 @@ declare global {
           importSeratoData?: boolean
         ) => Promise<{ ok: boolean; id?: number; error?: string }>
         remove: (id: number) => Promise<{ ok: boolean; error?: string }>
+        missing: () => Promise<{ id: number; name: string; path: string; tracks: number }[]>
+        findMoved: (id: number) => Promise<{
+          ok: boolean
+          cancelled?: boolean
+          error?: string
+          tracksUpdated?: number
+          found?: number
+        }>
       }
 
       crates: {

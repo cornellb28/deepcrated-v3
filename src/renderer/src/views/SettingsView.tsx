@@ -184,6 +184,31 @@ export function SettingsView({
   } | null>(null)
   const [seratoOverride, setSeratoOverride] = useState<string | null>(null)
   const [overwriteExisting, setOverwriteExisting] = useState(true)
+  // Library folders whose path is not on this computer (moved, renamed, or
+  // on a drive that is not connected).
+  const [missingRoots, setMissingRoots] = useState<Set<number>>(new Set())
+
+  useEffect(() => {
+    let cancelled = false
+    void window.api.roots.missing().then((list) => {
+      if (!cancelled) setMissingRoots(new Set(list.map((r) => r.id)))
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [libraryRoots])
+
+  async function handleFindMoved(id: number): Promise<void> {
+    const result = await window.api.roots.findMoved(id)
+    if (result.ok) {
+      toast.success('Folder found', {
+        description: `${result.found ?? 0} of ${result.tracksUpdated ?? 0} tracks are there. Your music files were not changed.`
+      })
+      onRootsChanged()
+    } else if (!result.cancelled) {
+      toast.error('Could not use that folder', { description: result.error })
+    }
+  }
 
   // On mount now, not on an `open` prop — this is a page, and it only
   // mounts when the DJ navigates to it.
@@ -464,6 +489,15 @@ export function SettingsView({
                     <Card key={root.id}>
                       <div style={{ minWidth: 0 }}>
                         <div style={{ fontSize: '12px', color: '#c0c0d8' }}>{root.name}</div>
+                        {missingRoots.has(root.id) && (
+                          <div
+                            data-testid="root-missing"
+                            style={{ fontSize: '11px', color: '#ba7517', marginTop: '2px' }}
+                          >
+                            Can&apos;t find this folder. If it is on a drive, connect it. If it
+                            moved, show DeepCrated where it is now.
+                          </div>
+                        )}
                         <div
                           style={{
                             fontSize: '10px',
@@ -477,6 +511,15 @@ export function SettingsView({
                           {root.path}
                         </div>
                       </div>
+                      {missingRoots.has(root.id) && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => void handleFindMoved(root.id)}
+                        >
+                          Find…
+                        </Button>
+                      )}
                       <button
                         onClick={() => handleRemove(root.id)}
                         title="Remove folder"

@@ -69,6 +69,7 @@ async function run(): Promise<void> {
   const backupRuntime = await import('../../src/main/backup/runtime')
   const backupCore = await import('../../src/main/backup/core')
   const backupMirror = await import('../../src/main/backup/mirror')
+  const movedFolders = await import('../../src/main/movedFolders')
 
   const registry: Record<string, (...args: never[]) => unknown> = {
     ...(db as unknown as Record<string, (...args: never[]) => unknown>),
@@ -227,6 +228,9 @@ async function run(): Promise<void> {
     // The real write path behind sidecar:write-tags — per-file
     // serialization plus the CRATECLOUD_ID conflict retry.
     writeTagsForFile: tagWrites.writeTagsForFile as unknown as (...args: never[]) => unknown,
+
+    // Library folders that moved: listMissingRoots, planRelocate, relocateRoot.
+    ...(movedFolders as unknown as Record<string, (...args: never[]) => unknown>),
 
     // ── Local backups ──────────────────────────────────────────────────
     // The real runtime against the probe's library: backUp, getBackupStatus,
