@@ -17,6 +17,7 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 import { CALLBACK_PROTOCOLS } from './authCallback'
 import { receiveDeepLink, receiveSecondInstance } from './bootBridge'
+import { applyPendingRestore, confirmRestoreOpened, hasPendingRestore } from './backup/restore'
 import {
   focusLaunchScreen,
   launchScreenPainted,
@@ -93,16 +94,39 @@ protocol.registerSchemesAsPrivileged([
 if (gotSingleInstanceLock) {
   void app.whenReady().then(async () => {
     openLaunchScreen()
-    reportLaunchStage('library')
+    // A restore the DJ asked for swaps the library file here, while nothing
+    // has it open (backup/restore.ts). Same folder as db.ts's dbDir.
+    const libraryDir = join(app.getPath('userData'), 'cratecloud')
+    const restoring = hasPendingRestore(libraryDir)
+    reportLaunchStage(restoring ? 'restore' : 'library')
     // Let the splash paint before the synchronous database open blocks
     // this thread.
     await launchScreenPainted()
+    let restoreAction = 'none'
+    if (restoring) {
+      try {
+        restoreAction = await applyPendingRestore(libraryDir)
+        console.log(`[boot] restore: ${restoreAction}`)
+      } catch (err) {
+        console.error('[boot] restore failed before the library opened:', err)
+      }
+      reportLaunchStage('library')
+    }
     try {
       // Loads index.ts: db.ts opens and migrates the library as it loads,
       // then index.ts's own whenReady handler (already ready, so it runs
       // straight after) registers everything and creates the main window.
       await import('./index')
+      if (restoreAction === 'swapped') confirmRestoreOpened(libraryDir)
     } catch (err) {
+      if (restoreAction === 'swapped') {
+        // The restored library did not open. Start again with nothing
+        // holding it open; that start puts the previous library back.
+        console.error('[boot] restored library did not open; rolling back:', err)
+        app.relaunch()
+        app.exit(0)
+        return
+      }
       reportLaunchFailure("DeepCrated couldn't open your library", err)
     }
   })

@@ -114,3 +114,61 @@ test('a daily copy of an unchanged library is skipped; switching daily copies of
   expect(status.autoEnabled).toBe(false)
   expect(status.backups).toHaveLength(1)
 })
+
+test('restore brings the library back after a restart, and undo puts it back again', async () => {
+  const songPath = join(music, 'song.mp3')
+  writeFileSync(songPath, Buffer.alloc(4096, 5))
+  const before = fingerprint(songPath)
+
+  const [a] = await run<{ lastInsertRowid: number }>([
+    {
+      fn: 'insertTrack',
+      args: [{ filepath: songPath, filename: 'song.mp3', title: 'Song', artist: 'A' }]
+    }
+  ])
+  const id = a.lastInsertRowid
+  await run([
+    { fn: 'updateTrackMeta', args: [{ id, energy: 8, title: 'Song' }] },
+    { fn: 'insertCrate', args: ['Peak time', null] },
+    { fn: 'addTracksToCrate', args: [1, [id]] }
+  ])
+  const [made] = await run<{ status: string; id: string }>([{ fn: 'backUp', args: ['manual'] }])
+  expect(made.status).toBe('created')
+
+  // The mistake: a bad edit and a deleted crate.
+  await run([
+    { fn: 'updateTrackMeta', args: [{ id, energy: 1, title: 'WRONG' }] },
+    { fn: 'deleteCrate', args: [1] }
+  ])
+
+  const [prepared] = await run<{ ok: boolean }>([{ fn: 'prepareRestore', args: [made.id] }])
+  expect(prepared.ok).toBe(true)
+
+  // The next start swaps it in (the probe does what boot.ts does).
+  const [restored, crates, status] = await run<unknown>([
+    { fn: 'getTrackById', args: [id] },
+    { fn: 'getAllCrates' },
+    { fn: 'getBackupStatus' }
+  ])
+  expect(restored).toMatchObject({ energy: 8, title: 'Song' })
+  expect((crates as { name: string }[]).map((c) => c.name)).toEqual(['Peak time'])
+  const s = status as Status & {
+    lastRestore: { status: string; undoBackupId: string } | null
+    backups: { id: string; kind: string }[]
+  }
+  expect(s.lastRestore).toMatchObject({ status: 'restored' })
+  const undo = s.backups.find((b) => b.id === s.lastRestore!.undoBackupId)
+  expect(undo?.kind).toBe('pre-restore')
+
+  // Undo: restore the copy saved just before.
+  await run([{ fn: 'prepareRestore', args: [undo!.id] }])
+  const [undone, undoneCrates] = await run<unknown>([
+    { fn: 'getTrackById', args: [id] },
+    { fn: 'getAllCrates' }
+  ])
+  expect(undone).toMatchObject({ energy: 1, title: 'WRONG' })
+  expect(undoneCrates).toEqual([])
+
+  // Neither restore touched the music file.
+  expect(fingerprint(songPath)).toEqual(before)
+})

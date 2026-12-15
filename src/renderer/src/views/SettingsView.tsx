@@ -269,6 +269,7 @@ export function SettingsView({
   }
 
   async function handleRescan(): Promise<void> {
+    if (!(await window.api.backup.confirmRescan())) return
     setRescanning(true)
     try {
       const result = await window.api.rescanLibrary()

@@ -56,5 +56,9 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('quit')?.addEventListener('click', () => {
     void ipcRenderer.invoke('splash:quit')
   })
+  // Main opens its own file picker and confirmation; nothing is sent from here.
+  document.getElementById('restore')?.addEventListener('click', () => {
+    void ipcRenderer.invoke('splash:restore')
+  })
   render()
 })

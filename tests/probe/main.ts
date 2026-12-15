@@ -13,6 +13,7 @@
 
 import { app } from 'electron'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
+import { join } from 'path'
 
 interface ProbeOp {
   fn: string
@@ -44,7 +45,13 @@ async function run(): Promise<void> {
   const ops: ProbeOp[] = JSON.parse(readFileSync(process.env.PROBE_OPS!, 'utf8'))
   const results: ProbeResult[] = []
 
+  // What boot.ts does before the library opens: apply a pending restore,
+  // then confirm it once db.ts has opened the result.
+  const restore = await import('../../src/main/backup/restore')
+  const libraryDir = join(app.getPath('userData'), 'cratecloud')
+  const restoreAction = await restore.applyPendingRestore(libraryDir)
   const db = await import('../../src/main/db')
+  if (restoreAction === 'swapped') restore.confirmRestoreOpened(libraryDir)
   const sidecar = await import('../../src/main/sidecar')
   const serato = await import('../../src/main/serato')
   const seratoImport = await import('../../src/main/serato/seratoImport')

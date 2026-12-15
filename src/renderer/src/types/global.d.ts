@@ -361,6 +361,11 @@ declare global {
         setAuto: (enabled: boolean) => Promise<{ ok: boolean; error?: string }>
         remove: (id: string) => Promise<{ ok: boolean; error?: string }>
         reveal: () => Promise<void>
+        previewRestore: (ref: string) => Promise<RestorePreview>
+        pickFile: () => Promise<RestorePreview | null>
+        restore: (ref: string) => Promise<{ ok: boolean; error?: string }>
+        dismissRestore: () => Promise<void>
+        confirmRescan: () => Promise<boolean>
         onChanged: (cb: () => void) => void
         offChanged: () => void
       }
@@ -681,7 +686,7 @@ declare global {
   // Mirrors src/main/backup (core.ts BackupEntry, runtime.ts BackupStatus).
   interface BackupEntry {
     id: string
-    kind: 'daily' | 'manual'
+    kind: 'daily' | 'manual' | 'pre-restore'
     createdAt: string
     appVersion: string
     schemaVersion: number
@@ -692,7 +697,8 @@ declare global {
 
   interface BackupOutcome {
     at: string
-    kind: 'daily' | 'manual'
+    kind: 'daily' | 'manual' | 'pre-restore'
+    id?: string
     status: 'created' | 'unchanged' | 'skipped-low-space' | 'failed'
     error?: string
     freeBytes?: number
@@ -705,6 +711,29 @@ declare global {
     folder: string
     backups: BackupEntry[]
     lastOutcome: BackupOutcome | null
+    lastRestore: RestoreResult | null
+  }
+
+  // Mirrors src/main/backup/restore.ts RestoreResult and runtime.ts RestorePreview.
+  interface RestoreResult {
+    status: 'restored' | 'rolled-back' | 'refused'
+    at: string
+    backupCreatedAt: string | null
+    undoBackupId: string | null
+    error?: string
+    keptPreviousAs?: string
+  }
+
+  interface RestorePreview {
+    ok: boolean
+    error?: string
+    newer?: boolean
+    ref: string
+    createdAt: string | null
+    kind: 'daily' | 'manual' | 'pre-restore' | 'file'
+    tracks: number
+    crates: number
+    current: { tracks: number; crates: number }
   }
 
   interface ConsentState {

@@ -6,10 +6,17 @@
 // Imports db.ts, so it loads with index.ts (after the launch screen), never
 // from boot.ts.
 
-import { app, shell } from 'electron'
+import { app, BrowserWindow, dialog, shell } from 'electron'
+import { randomUUID } from 'crypto'
 import { existsSync, statSync } from 'fs'
 import { join } from 'path'
-import { backupLibraryTo, getLibraryLocation, getSetting, setSetting } from '../db'
+import {
+  backupLibraryTo,
+  getLibraryCounts,
+  getLibraryLocation,
+  getSetting,
+  setSetting
+} from '../db'
 import {
   createBackup,
   deleteBackupFiles,
@@ -20,6 +27,15 @@ import {
   type BackupKind,
   type CreateBackupResult
 } from './core'
+import {
+  cancelPendingRestore,
+  checkForRestore,
+  readRestoreResult,
+  requestRestore,
+  setPendingUndo,
+  updateRestoreResult,
+  type RestoreResult
+} from './restore'
 
 // Absent means on. Only an explicit 'off' turns daily copies off.
 export const BACKUP_AUTO_SETTING_KEY = 'backup_auto'
@@ -30,6 +46,8 @@ const CHECK_EVERY_MS = 30 * 60 * 1000
 export interface BackupOutcome {
   at: string
   kind: BackupKind
+  // The new backup's id, when one was made.
+  id?: string
   status: CreateBackupResult['status']
   error?: string
   freeBytes?: number
@@ -44,6 +62,8 @@ export interface BackupStatus {
   // The most recent attempt this session, so Settings can say why a backup
   // was skipped (low space, a failed check). Null until one has run.
   lastOutcome: BackupOutcome | null
+  // The last restore's outcome, until the DJ closes the notice.
+  lastRestore: RestoreResult | null
 }
 
 let inFlight: Promise<BackupOutcome> | null = null
@@ -100,6 +120,7 @@ async function run(kind: BackupKind): Promise<BackupOutcome> {
   return {
     at: new Date().toISOString(),
     kind,
+    id: result.status === 'created' ? result.backup.id : undefined,
     status: result.status,
     error: result.status === 'failed' ? result.error : undefined,
     freeBytes: result.status === 'skipped-low-space' ? result.freeBytes : undefined,
@@ -131,8 +152,14 @@ export function getBackupStatus(): BackupStatus {
     running: inFlight !== null,
     folder: backupFolder(),
     backups: listBackups(backupFolder()),
-    lastOutcome
+    lastOutcome,
+    lastRestore: visibleRestoreResult()
   }
+}
+
+function visibleRestoreResult(): RestoreResult | null {
+  const result = readRestoreResult(getLibraryLocation().dir)
+  return result && !result.dismissed ? result : null
 }
 
 function newestDailyAt(): Date | null {
@@ -186,4 +213,155 @@ export async function revealBackupFolder(): Promise<void> {
   const newest = listBackups(dir)[0]
   if (newest) shell.showItemInFolder(newest.path)
   else await shell.openPath(getLibraryLocation().dir)
+}
+
+// ── Restore ──────────────────────────────────────────────────────────────
+// The renderer names a backup by its id in the list, or by a one-time token
+// for a file the DJ picked in main's own file dialog. It never sends a path.
+
+const pickedFiles = new Map<string, string>()
+
+export interface RestorePreview {
+  ok: boolean
+  error?: string
+  newer?: boolean
+  ref: string
+  createdAt: string | null
+  kind: BackupKind | 'file'
+  tracks: number
+  crates: number
+  current: { tracks: number; crates: number }
+}
+
+function resolveRef(
+  ref: string
+): { path: string; createdAt: string | null; kind: RestorePreview['kind'] } | null {
+  const picked = pickedFiles.get(ref)
+  if (picked) {
+    const known = listBackups(backupFolder()).find((b) => b.path === picked)
+    return { path: picked, createdAt: known?.createdAt ?? null, kind: known?.kind ?? 'file' }
+  }
+  const entry = listBackups(backupFolder()).find((b) => b.id === ref)
+  return entry ? { path: entry.path, createdAt: entry.createdAt, kind: entry.kind } : null
+}
+
+export function previewRestore(ref: string): RestorePreview {
+  const current = getLibraryCounts()
+  const target = resolveRef(ref)
+  const base = { ref, current, createdAt: target?.createdAt ?? null, kind: target?.kind ?? 'file' }
+  if (!target) {
+    return { ...base, ok: false, error: 'That backup no longer exists.', tracks: 0, crates: 0 }
+  }
+  const check = checkForRestore(target.path)
+  return {
+    ...base,
+    ok: check.ok,
+    error: check.error,
+    newer: check.newer,
+    tracks: check.tracks ?? 0,
+    crates: check.crates ?? 0
+  }
+}
+
+// A backup kept anywhere: another drive, a folder copied from an old
+// computer. Returns a preview, or null if the DJ cancelled.
+export async function pickBackupFile(): Promise<RestorePreview | null> {
+  const owner = BrowserWindow.getFocusedWindow()
+  const options: Electron.OpenDialogOptions = {
+    title: 'Choose a DeepCrated backup',
+    defaultPath: backupFolder(),
+    filters: [{ name: 'DeepCrated backup', extensions: ['db'] }],
+    properties: ['openFile']
+  }
+  const picked = await (owner
+    ? dialog.showOpenDialog(owner, options)
+    : dialog.showOpenDialog(options))
+  if (picked.canceled || picked.filePaths.length === 0) return null
+  const ref = `file:${randomUUID()}`
+  pickedFiles.set(ref, picked.filePaths[0])
+  return previewRestore(ref)
+}
+
+// Saves the current library as a pre-restore backup (the undo), asks for
+// the swap, and restarts. Refuses if the undo copy cannot be made: a
+// restore is never done without one when the library can be read.
+export async function prepareRestore(ref: string): Promise<{ ok: boolean; error?: string }> {
+  const target = resolveRef(ref)
+  if (!target) return { ok: false, error: 'That backup no longer exists.' }
+  const check = checkForRestore(target.path)
+  if (!check.ok) return { ok: false, error: check.error }
+
+  const libraryDir = getLibraryLocation().dir
+  const requested = await requestRestore(libraryDir, target.path, {
+    backupCreatedAt: target.createdAt,
+    undoBackupId: null
+  })
+  if (!requested.ok) return requested
+
+  const undo = await backUp('pre-restore')
+  if (undo.status !== 'created' || !undo.id) {
+    cancelPendingRestore(libraryDir)
+    return {
+      ok: false,
+      error:
+        undo.status === 'skipped-low-space'
+          ? 'There is not enough free disk space to save your current library first. Nothing was changed.'
+          : `Your current library could not be saved first, so nothing was changed. ${undo.error ?? ''}`.trim()
+    }
+  }
+  setPendingUndo(libraryDir, undo.id)
+  return { ok: true }
+}
+
+// Settings' Restore and restart.
+export async function restoreBackup(ref: string): Promise<{ ok: boolean; error?: string }> {
+  const prepared = await prepareRestore(ref)
+  if (!prepared.ok) return prepared
+  const libraryDir = getLibraryLocation().dir
+  // Quit normally (watchers stop, stats flush) and start again; boot.ts
+  // does the swap before the library opens.
+  app.relaunch()
+  app.quit()
+  setTimeout(() => {
+    // If something cancelled the quit, drop the request rather than leave
+    // it to surprise the DJ at some later start.
+    cancelPendingRestore(libraryDir)
+    notify()
+  }, 60_000).unref()
+  return { ok: true }
+}
+
+export function dismissRestoreNotice(): void {
+  updateRestoreResult(getLibraryLocation().dir, { dismissed: true })
+  notify()
+}
+
+// A rescan after a restore can bring back what the restore undid: it
+// re-reads every music file changed since the backup and replaces the
+// restored title, artist, album, genre, BPM and key with what is in the
+// file. Before the first rescan after a restore, say so and let the DJ
+// stop. True means go ahead.
+export async function confirmRescanAfterRestore(): Promise<boolean> {
+  const libraryDir = getLibraryLocation().dir
+  const result = readRestoreResult(libraryDir)
+  if (!result || result.status !== 'restored' || result.rescanWarned) return true
+  const options: Electron.MessageBoxOptions = {
+    type: 'warning',
+    buttons: ['Rescan anyway', 'Cancel'],
+    defaultId: 1,
+    cancelId: 1,
+    message: 'A rescan may undo part of your restore',
+    detail:
+      'Your music files were not changed by the restore. A rescan re-reads every file changed ' +
+      'since the backup was made and replaces the restored title, artist, album, genre, BPM ' +
+      'and key with what is in the file. Crates, energy ratings and other DeepCrated-only ' +
+      'details are not affected.'
+  }
+  const owner = BrowserWindow.getFocusedWindow()
+  const answer = await (owner
+    ? dialog.showMessageBox(owner, options)
+    : dialog.showMessageBox(options))
+  if (answer.response !== 0) return false
+  updateRestoreResult(libraryDir, { rescanWarned: true })
+  return true
 }

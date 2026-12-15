@@ -441,6 +441,12 @@ const api = {
     setAuto: (enabled: boolean) => ipcRenderer.invoke('backup:set-auto', enabled),
     remove: (id: string) => ipcRenderer.invoke('backup:delete', id),
     reveal: () => ipcRenderer.invoke('backup:reveal'),
+    previewRestore: (ref: string) => ipcRenderer.invoke('backup:preview-restore', ref),
+    pickFile: () => ipcRenderer.invoke('backup:pick-file'),
+    restore: (ref: string) => ipcRenderer.invoke('backup:restore', ref),
+    dismissRestore: () => ipcRenderer.invoke('backup:dismiss-restore'),
+    // Before any rescan: true to go ahead (asks once after a restore).
+    confirmRescan: () => ipcRenderer.invoke('backup:confirm-rescan'),
     onChanged: (cb: () => void) => ipcRenderer.on('backup:changed', () => cb()),
     offChanged: () => ipcRenderer.removeAllListeners('backup:changed')
   },

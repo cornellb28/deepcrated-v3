@@ -32,8 +32,9 @@ export const BACKUP_FORMAT = 'deepcrated-backup'
 export const BACKUP_FORMAT_VERSION = 1
 
 // 'daily' copies are made by the schedule and pruned by keepPlan; 'manual'
-// ones (Back up now) stay until the DJ deletes them.
-export type BackupKind = 'daily' | 'manual'
+// ones (Back up now) stay until the DJ deletes them; 'pre-restore' ones are
+// the library as it was just before a restore (the undo), last 3 kept.
+export type BackupKind = 'daily' | 'manual' | 'pre-restore'
 
 export interface BackupDetails {
   format: typeof BACKUP_FORMAT
@@ -255,7 +256,7 @@ function isDetails(value: unknown): value is BackupDetails {
     !!v &&
     v.format === BACKUP_FORMAT &&
     typeof v.formatVersion === 'number' &&
-    (v.kind === 'daily' || v.kind === 'manual') &&
+    (v.kind === 'daily' || v.kind === 'manual' || v.kind === 'pre-restore') &&
     typeof v.createdAt === 'string' &&
     !Number.isNaN(Date.parse(v.createdAt)) &&
     typeof v.file === 'string' &&
@@ -294,8 +295,9 @@ export function deleteBackupFiles(entry: BackupEntry, dir: string): void {
 
 // ── Keeping ──────────────────────────────────────────────────────────────
 // Daily copies: the newest one from each of the last 7 days, then the newest
-// one from each of the 4 weeks before that. Manual copies are always kept,
-// and so is the newest backup of any kind, whatever its age.
+// one from each of the 4 weeks before that. The last 3 pre-restore copies.
+// Manual copies are always kept, and so is the newest backup of any kind,
+// whatever its age.
 //
 // Days and weeks are fixed calendar buckets (local time), not windows that
 // slide with `now`: a kept copy never loses its place to a newer one merely
@@ -304,6 +306,7 @@ export function deleteBackupFiles(entry: BackupEntry, dir: string): void {
 
 export const KEEP_DAILY_DAYS = 7
 export const KEEP_WEEKLY_WEEKS = 4
+export const KEEP_PRE_RESTORE = 3
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -322,7 +325,15 @@ export function keepPlan(
 
   const daysTaken = new Set<number>()
   const weeksTaken = new Set<number>()
+  let preRestoreKept = 0
   for (const b of newestFirst) {
+    if (b.kind === 'pre-restore') {
+      if (preRestoreKept < KEEP_PRE_RESTORE) {
+        preRestoreKept++
+        keep.add(b.id)
+      }
+      continue
+    }
     if (b.kind !== 'daily') {
       keep.add(b.id)
       continue

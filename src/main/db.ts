@@ -2970,6 +2970,13 @@ export function backupLibraryTo(dest: string): Promise<unknown> {
   return db.backup(dest)
 }
 
+// Shown next to a backup's counts before a restore.
+export function getLibraryCounts(): { tracks: number; crates: number } {
+  const count = (table: string): number =>
+    (db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get() as { n: number }).n
+  return { tracks: count('tracks'), crates: count('crates') }
+}
+
 // Where the library lives, for the backups folder beside it and the
 // free-space check.
 export function getLibraryLocation(): { dir: string; dbPath: string } {

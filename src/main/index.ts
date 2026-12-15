@@ -174,8 +174,13 @@ import { startStatsUploader, flushStatsOnQuit, shouldFlushOnQuit } from './stats
 import { analysisUpdate } from './analysisUpdate'
 import {
   backUp,
+  confirmRescanAfterRestore,
   deleteManualBackup,
+  dismissRestoreNotice,
   getBackupStatus,
+  pickBackupFile,
+  previewRestore,
+  restoreBackup,
   revealBackupFolder,
   setAutoBackupEnabled,
   startDailyBackups
@@ -3570,6 +3575,19 @@ const appStartup = app.whenReady().then(() => {
   })
 
   ipcMain.handle('backup:reveal', () => revealBackupFolder())
+
+  // Restore: a backup id from the list, or a token from backup:pick-file.
+  ipcMain.handle('backup:preview-restore', (_e, ref: unknown) => {
+    if (typeof ref !== 'string') return { ok: false, error: 'Invalid backup' }
+    return previewRestore(ref)
+  })
+  ipcMain.handle('backup:pick-file', () => pickBackupFile())
+  ipcMain.handle('backup:restore', (_e, ref: unknown) => {
+    if (typeof ref !== 'string') return { ok: false, error: 'Invalid backup' }
+    return restoreBackup(ref)
+  })
+  ipcMain.handle('backup:dismiss-restore', () => dismissRestoreNotice())
+  ipcMain.handle('backup:confirm-rescan', () => confirmRescanAfterRestore())
 
   // ── Privacy / anonymous stats ────────────────────────────
   // The renderer can read the consent state and flip it, and mark items

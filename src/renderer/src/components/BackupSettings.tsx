@@ -4,11 +4,18 @@ import { Button } from './ui/button'
 import { SwitchButton } from './SwitchButton'
 import { formatBytes } from '../lib/folderTree'
 
-// Settings > Backup. Daily copies of the library, Back up now, and the list
-// of copies on this computer. Restoring one is a later step; nothing here
-// changes the library or any music file.
+// Settings > Backup. Daily copies of the library, Back up now, the list of
+// copies, and restoring one (with undo). Nothing here changes a music file.
 
 const muted: React.CSSProperties = { fontSize: '11px', color: '#555', lineHeight: 1.6 }
+const warn = '#ba7517'
+
+const panel: React.CSSProperties = {
+  padding: '12px 14px',
+  background: '#1a1a26',
+  border: '0.5px solid #252535',
+  borderRadius: '6px'
+}
 
 function formatWhen(iso: string): string {
   return new Date(iso).toLocaleString(undefined, {
@@ -21,6 +28,13 @@ function plural(n: number, word: string): string {
   return `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`
 }
 
+const KIND_LABEL: Record<RestorePreview['kind'], string> = {
+  daily: 'Daily',
+  manual: 'Manual',
+  'pre-restore': 'Before restore',
+  file: 'From a file'
+}
+
 function describeOutcome(o: BackupOutcome): { text: string; warn: boolean } | null {
   switch (o.status) {
     case 'skipped-low-space':
@@ -31,21 +45,155 @@ function describeOutcome(o: BackupOutcome): { text: string; warn: boolean } | nu
     case 'failed':
       return { text: `The last backup did not finish: ${o.error ?? 'unknown error'}`, warn: true }
     case 'unchanged':
-      return o.kind === 'manual'
-        ? null
-        : {
+      return o.kind === 'daily'
+        ? {
             text: 'Nothing has changed since the last backup, so no new copy was needed.',
             warn: false
           }
+        : null
     default:
       return null
   }
+}
+
+function RestoreNotice({
+  result,
+  canUndo,
+  onUndo,
+  onClose
+}: {
+  result: RestoreResult
+  canUndo: boolean
+  onUndo: () => void
+  onClose: () => void
+}): React.JSX.Element {
+  const from = result.backupCreatedAt
+    ? `the backup from ${formatWhen(result.backupCreatedAt)}`
+    : 'a backup'
+  return (
+    <div style={{ ...panel, borderColor: result.status === 'restored' ? '#3a3760' : warn }}>
+      {result.status === 'restored' ? (
+        <>
+          <div style={{ fontSize: '12px', color: '#e8e8f0' }}>Library restored from {from}.</div>
+          <div style={{ ...muted, marginTop: '4px' }}>
+            Your music files were not changed. Check your library before rescanning: a rescan
+            re-reads files changed since the backup and can bring those details back.
+            {result.keptPreviousAs &&
+              ` The library that would not open was kept in DeepCrated's data folder as ${result.keptPreviousAs}.`}
+          </div>
+        </>
+      ) : (
+        <>
+          <div style={{ fontSize: '12px', color: warn }}>
+            {result.status === 'rolled-back'
+              ? 'The restore did not finish, so your library was put back as it was.'
+              : 'The restore was not started. Nothing was changed.'}
+          </div>
+          {result.error && <div style={{ ...muted, marginTop: '4px' }}>{result.error}</div>}
+        </>
+      )}
+      <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
+        {result.status === 'restored' && canUndo && (
+          <Button variant="outline" size="sm" onClick={onUndo}>
+            Undo restore
+          </Button>
+        )}
+        <Button variant="outline" size="sm" onClick={onClose}>
+          Close
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+function RestoreConfirm({
+  preview,
+  restoring,
+  onRestore,
+  onCancel
+}: {
+  preview: RestorePreview
+  restoring: boolean
+  onRestore: () => void
+  onCancel: () => void
+}): React.JSX.Element {
+  const cell: React.CSSProperties = {
+    fontSize: '11px',
+    color: '#c0c0d8',
+    padding: '2px 16px 2px 0'
+  }
+  return (
+    <div style={panel} data-testid="restore-confirm">
+      <div style={{ fontSize: '12px', color: '#e8e8f0' }}>
+        {preview.createdAt
+          ? `Restore the backup from ${formatWhen(preview.createdAt)}?`
+          : 'Restore this backup?'}
+      </div>
+      {!preview.ok ? (
+        <div style={{ ...muted, color: warn, marginTop: '6px' }}>
+          {preview.error ?? 'This backup cannot be restored.'}
+        </div>
+      ) : (
+        <>
+          <table style={{ marginTop: '8px', borderCollapse: 'collapse' }}>
+            <thead>
+              <tr>
+                <th />
+                <th style={{ ...cell, color: '#555', textAlign: 'right' }}>Backup</th>
+                <th style={{ ...cell, color: '#555', textAlign: 'right' }}>Now</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style={cell}>Tracks</td>
+                <td style={{ ...cell, textAlign: 'right' }}>{preview.tracks.toLocaleString()}</td>
+                <td style={{ ...cell, textAlign: 'right' }}>
+                  {preview.current.tracks.toLocaleString()}
+                </td>
+              </tr>
+              <tr>
+                <td style={cell}>Crates</td>
+                <td style={{ ...cell, textAlign: 'right' }}>{preview.crates.toLocaleString()}</td>
+                <td style={{ ...cell, textAlign: 'right' }}>
+                  {preview.current.crates.toLocaleString()}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <ul style={{ ...muted, margin: '8px 0 0', paddingLeft: '16px' }}>
+            <li>Your whole library is replaced with this backup.</li>
+            <li>Your current library is saved first, so you can undo this.</li>
+            <li>Your music files are not changed.</li>
+            <li>DeepCrated restarts to finish.</li>
+          </ul>
+        </>
+      )}
+      <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
+        {preview.ok && (
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={restoring}
+            onClick={onRestore}
+            data-testid="restore-go"
+          >
+            {restoring ? 'Saving your library…' : 'Restore and restart'}
+          </Button>
+        )}
+        <Button variant="outline" size="sm" disabled={restoring} onClick={onCancel}>
+          Cancel
+        </Button>
+      </div>
+    </div>
+  )
 }
 
 export function BackupSettings(): React.JSX.Element {
   const [status, setStatus] = useState<BackupStatus | null>(null)
   const [busy, setBusy] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null)
+  const [preview, setPreview] = useState<RestorePreview | null>(null)
+  const [restoring, setRestoring] = useState(false)
 
   const refresh = useCallback(() => {
     void window.api.backup.getStatus().then(setStatus)
@@ -87,12 +235,59 @@ export function BackupSettings(): React.JSX.Element {
     refresh()
   }
 
+  async function startRestore(ref: string): Promise<void> {
+    setPreview(await window.api.backup.previewRestore(ref))
+  }
+
+  async function pickFile(): Promise<void> {
+    const picked = await window.api.backup.pickFile()
+    if (picked) setPreview(picked)
+  }
+
+  async function restore(): Promise<void> {
+    if (!preview) return
+    setRestoring(true)
+    const result = await window.api.backup.restore(preview.ref)
+    if (!result.ok) {
+      setRestoring(false)
+      toast.error('The backup was not restored', { description: result.error })
+      refresh()
+    }
+    // On success the app quits and restarts; keep the button disabled.
+  }
+
+  async function dismissNotice(): Promise<void> {
+    await window.api.backup.dismissRestore()
+    refresh()
+  }
+
   const running = busy || !!status?.running
   const outcome = status?.lastOutcome ? describeOutcome(status.lastOutcome) : null
   const backups = status?.backups ?? []
+  const lastRestore = status?.lastRestore ?? null
+  const undoId = lastRestore?.undoBackupId ?? null
+  const canUndo = !!undoId && backups.some((b) => b.id === undoId)
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      {lastRestore && !preview && (
+        <RestoreNotice
+          result={lastRestore}
+          canUndo={canUndo}
+          onUndo={() => undoId && void startRestore(undoId)}
+          onClose={() => void dismissNotice()}
+        />
+      )}
+
+      {preview && (
+        <RestoreConfirm
+          preview={preview}
+          restoring={restoring}
+          onRestore={() => void restore()}
+          onCancel={() => setPreview(null)}
+        />
+      )}
+
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
         <SwitchButton
           checked={status?.autoEnabled ?? true}
@@ -106,8 +301,8 @@ export function BackupSettings(): React.JSX.Element {
             Back up the library every day
           </div>
           <div style={{ ...muted, marginTop: '2px' }}>
-            Once a day while DeepCrated is open, if anything changed. Keeps one a day for a week and
-            one a week for four weeks.
+            Once a day while DeepCrated is open. Keeps one a day for a week and one a week for four
+            weeks.
           </div>
         </div>
       </div>
@@ -115,12 +310,15 @@ export function BackupSettings(): React.JSX.Element {
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
         <Button
           onClick={() => void backUpNow()}
-          disabled={running}
+          disabled={running || restoring}
           variant="outline"
           size="sm"
           data-testid="backup-now"
         >
           {running ? 'Backing up…' : 'Back up now'}
+        </Button>
+        <Button onClick={() => void pickFile()} disabled={restoring} variant="outline" size="sm">
+          Restore from a file…
         </Button>
         <Button onClick={() => void window.api.backup.reveal()} variant="outline" size="sm">
           Show backups folder
@@ -128,7 +326,7 @@ export function BackupSettings(): React.JSX.Element {
       </div>
 
       {outcome && (
-        <div style={{ ...muted, color: outcome.warn ? '#ba7517' : '#555' }}>{outcome.text}</div>
+        <div style={{ ...muted, color: outcome.warn ? warn : '#555' }}>{outcome.text}</div>
       )}
 
       <div>
@@ -141,21 +339,19 @@ export function BackupSettings(): React.JSX.Element {
                 key={b.id}
                 data-testid="backup-row"
                 style={{
+                  ...panel,
+                  padding: '10px 14px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  gap: '12px',
-                  padding: '10px 14px',
-                  background: '#1a1a26',
-                  border: '0.5px solid #252535',
-                  borderRadius: '6px'
+                  gap: '12px'
                 }}
               >
                 <div>
                   <div style={{ fontSize: '12px', color: '#e8e8f0' }}>
                     {formatWhen(b.createdAt)}
                     <span style={{ color: '#555', marginLeft: '8px', fontSize: '11px' }}>
-                      {b.kind === 'manual' ? 'Manual' : 'Daily'}
+                      {KIND_LABEL[b.kind]}
                     </span>
                   </div>
                   <div style={{ fontSize: '11px', color: '#555', marginTop: '2px' }}>
@@ -163,21 +359,34 @@ export function BackupSettings(): React.JSX.Element {
                     {formatBytes(b.bytes)}
                   </div>
                 </div>
-                {b.kind === 'manual' &&
-                  (confirmDelete === b.id ? (
-                    <div style={{ display: 'flex', gap: '6px' }}>
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  {confirmDelete === b.id ? (
+                    <>
                       <Button variant="outline" size="sm" onClick={() => void remove(b.id)}>
                         Move to Trash
                       </Button>
                       <Button variant="outline" size="sm" onClick={() => setConfirmDelete(null)}>
                         Cancel
                       </Button>
-                    </div>
+                    </>
                   ) : (
-                    <Button variant="outline" size="sm" onClick={() => setConfirmDelete(b.id)}>
-                      Delete
-                    </Button>
-                  ))}
+                    <>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={restoring}
+                        onClick={() => void startRestore(b.id)}
+                      >
+                        Restore
+                      </Button>
+                      {b.kind === 'manual' && (
+                        <Button variant="outline" size="sm" onClick={() => setConfirmDelete(b.id)}>
+                          Delete
+                        </Button>
+                      )}
+                    </>
+                  )}
+                </div>
               </div>
             ))}
           </div>
