@@ -59,6 +59,8 @@ async function run(): Promise<void> {
   const identityEngine = await import('../../src/main/identity/engine')
   const artistRuntime = await import('../../src/main/artist/runtime')
   const fileTagSync = await import('../../src/main/fileTagSync')
+  const backupRuntime = await import('../../src/main/backup/runtime')
+  const backupCore = await import('../../src/main/backup/core')
 
   const registry: Record<string, (...args: never[]) => unknown> = {
     ...(db as unknown as Record<string, (...args: never[]) => unknown>),
@@ -217,6 +219,12 @@ async function run(): Promise<void> {
     // The real write path behind sidecar:write-tags — per-file
     // serialization plus the CRATECLOUD_ID conflict retry.
     writeTagsForFile: tagWrites.writeTagsForFile as unknown as (...args: never[]) => unknown,
+
+    // ── Local backups ──────────────────────────────────────────────────
+    // The real runtime against the probe's library: backUp, getBackupStatus,
+    // setAutoBackupEnabled, backupFolder. Plus the read-only check on a copy.
+    ...(backupRuntime as unknown as Record<string, (...args: never[]) => unknown>),
+    checkBackupFile: backupCore.checkBackupFile as unknown as (...args: never[]) => unknown,
 
     // ── Tags in your files (Serato) ────────────────────────────────────
     // The real check (real sidecar reader) and the real writes it plans.

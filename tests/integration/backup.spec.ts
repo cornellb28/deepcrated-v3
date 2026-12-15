@@ -1,0 +1,116 @@
+import { test, expect } from '@playwright/test'
+import Database from 'better-sqlite3'
+import { createHash } from 'crypto'
+import { readFileSync, rmSync, statSync, writeFileSync } from 'fs'
+import { join } from 'path'
+import { hasElectron } from '../helpers/paths'
+import { makeTempDir } from '../helpers/audio'
+import { createProbeSession, unwrap, type ProbeOp, type ProbeSession } from '../helpers/probe'
+
+// Back up now and the backup status, through the real runtime against the
+// real library schema (db.ts), in a headless Electron.
+
+test.skip(!hasElectron(), 'electron/esbuild not installed')
+
+let probe: ProbeSession
+let music: string
+test.beforeEach(() => {
+  probe = createProbeSession()
+  music = makeTempDir('deepcrated-backup-music-')
+})
+test.afterEach(() => {
+  probe.cleanup()
+  rmSync(music, { recursive: true, force: true })
+})
+
+async function run<T = unknown>(ops: ProbeOp[]): Promise<T[]> {
+  return unwrap<T>(await probe.run(ops), ops)
+}
+
+interface Status {
+  autoEnabled: boolean
+  folder: string
+  backups: { id: string; kind: string; tracks: number; crates: number; schemaVersion: number }[]
+  lastOutcome: { status: string } | null
+}
+
+function fingerprint(path: string): { sha: string; mtimeMs: number } {
+  return {
+    sha: createHash('sha256').update(readFileSync(path)).digest('hex'),
+    mtimeMs: statSync(path).mtimeMs
+  }
+}
+
+test('Back up now copies the library, with its tags, crates and energy, and no music file changes', async () => {
+  const songPath = join(music, 'song.mp3')
+  writeFileSync(songPath, Buffer.alloc(4096, 3))
+  const before = fingerprint(songPath)
+
+  const [a] = await run<{ lastInsertRowid: number }>([
+    {
+      fn: 'insertTrack',
+      args: [{ filepath: songPath, filename: 'song.mp3', title: 'Song', artist: 'A' }]
+    }
+  ])
+  const id = a.lastInsertRowid
+  await run([
+    { fn: 'updateTrackMeta', args: [{ id, energy: 8 }] },
+    { fn: 'insertCrate', args: ['Peak time', null] },
+    { fn: 'addTracksToCrate', args: [1, [id]] }
+  ])
+  const [tagId] = await run<number>([{ fn: 'findOrCreateTag', args: ['mood', 'Dark'] }])
+  await run([{ fn: 'applyTag', args: [id, tagId] }])
+
+  const [outcome, status] = await run<{ status: string }>([
+    { fn: 'backUp', args: ['manual'] },
+    { fn: 'getBackupStatus' }
+  ])
+  expect(outcome.status).toBe('created')
+  const s = status as unknown as Status
+  expect(s.autoEnabled).toBe(true)
+  expect(s.folder).toBe(join(probe.userDataDir, 'cratecloud', 'backups'))
+  expect(s.backups).toHaveLength(1)
+  expect(s.backups[0]).toMatchObject({ kind: 'manual', tracks: 1, crates: 1, schemaVersion: 2 })
+
+  const path = join(s.folder, `${s.backups[0].id}.db`)
+  const [check] = await run<{ ok: boolean }>([{ fn: 'checkBackupFile', args: [path] }])
+  expect(check.ok).toBe(true)
+
+  const copy = new Database(path, { readonly: true })
+  try {
+    expect(copy.prepare('SELECT energy, title FROM tracks WHERE id = ?').get(id)).toEqual({
+      energy: 8,
+      title: 'Song'
+    })
+    expect(copy.prepare('SELECT name FROM crates').all()).toEqual([{ name: 'Peak time' }])
+    expect(
+      copy
+        .prepare(
+          `SELECT t.value FROM track_tags tt JOIN tags t ON t.id = tt.tag_id WHERE tt.track_id = ?`
+        )
+        .all(id)
+    ).toEqual([{ value: 'Dark' }])
+  } finally {
+    copy.close()
+  }
+
+  // Backups never read or write a music file.
+  expect(fingerprint(songPath)).toEqual(before)
+})
+
+test('a daily copy of an unchanged library is skipped; switching daily copies off is remembered', async () => {
+  // In one session, as the schedule runs. (Across launches the copy differs
+  // anyway: db.ts's startup seeding advances AUTOINCREMENT counters, so the
+  // first daily check after a launch always makes a copy.)
+  const [first, second] = await run<{ status: string }>([
+    { fn: 'backUp', args: ['daily'] },
+    { fn: 'backUp', args: ['daily'] }
+  ])
+  expect(first.status).toBe('created')
+  expect(second.status).toBe('unchanged')
+
+  await run([{ fn: 'setAutoBackupEnabled', args: [false] }])
+  const [status] = await run<Status>([{ fn: 'getBackupStatus' }])
+  expect(status.autoEnabled).toBe(false)
+  expect(status.backups).toHaveLength(1)
+})

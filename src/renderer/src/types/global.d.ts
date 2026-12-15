@@ -355,6 +355,16 @@ declare global {
         offProgress: () => void
       }
 
+      backup: {
+        getStatus: () => Promise<BackupStatus>
+        create: () => Promise<BackupOutcome>
+        setAuto: (enabled: boolean) => Promise<{ ok: boolean; error?: string }>
+        remove: (id: string) => Promise<{ ok: boolean; error?: string }>
+        reveal: () => Promise<void>
+        onChanged: (cb: () => void) => void
+        offChanged: () => void
+      }
+
       privacy: {
         getConsent: () => Promise<ConsentState>
         setConsent: (
@@ -666,6 +676,35 @@ declare global {
     // 'bundled' = shipped with the app, 'system' = found on PATH.
     fingerprintSource: 'bundled' | 'system' | null
     fingerprintVersion: string | null
+  }
+
+  // Mirrors src/main/backup (core.ts BackupEntry, runtime.ts BackupStatus).
+  interface BackupEntry {
+    id: string
+    kind: 'daily' | 'manual'
+    createdAt: string
+    appVersion: string
+    schemaVersion: number
+    tracks: number
+    crates: number
+    bytes: number
+  }
+
+  interface BackupOutcome {
+    at: string
+    kind: 'daily' | 'manual'
+    status: 'created' | 'unchanged' | 'skipped-low-space' | 'failed'
+    error?: string
+    freeBytes?: number
+    neededBytes?: number
+  }
+
+  interface BackupStatus {
+    autoEnabled: boolean
+    running: boolean
+    folder: string
+    backups: BackupEntry[]
+    lastOutcome: BackupOutcome | null
   }
 
   interface ConsentState {

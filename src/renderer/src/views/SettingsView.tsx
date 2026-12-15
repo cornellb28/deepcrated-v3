@@ -15,6 +15,7 @@ import { useLibraryStore } from '../store/useLibraryStore'
 import { FilenameTemplateEditor } from '../components/FilenameTemplateEditor'
 import { describePlan } from '../lib/plan'
 import { SeePlans } from '../components/SeePlans'
+import { BackupSettings } from '../components/BackupSettings'
 
 // Settings as a full page rather than a modal. A modal was wrong for this:
 // it capped the content at 440px with everything stacked in one scroll, and
@@ -46,11 +47,12 @@ const SERATO_OVERWRITE_KEY = 'serato_overwrite_existing'
 // whichever tab was open last.
 export const SETTINGS_TAB_KEY = 'settings_tab'
 
-type TabId = 'account' | 'plan' | 'library' | 'serato' | 'privacy' | 'about'
+type TabId = 'account' | 'plan' | 'library' | 'backup' | 'serato' | 'privacy' | 'about'
 const TABS: { id: TabId; label: string }[] = [
   { id: 'account', label: 'Account' },
   { id: 'plan', label: 'Plan' },
   { id: 'library', label: 'Library' },
+  { id: 'backup', label: 'Backup' },
   { id: 'serato', label: 'Serato' },
   { id: 'privacy', label: 'Privacy' },
   { id: 'about', label: 'About' }
@@ -61,6 +63,7 @@ function isTabId(value: string | null): value is TabId {
     value === 'account' ||
     value === 'plan' ||
     value === 'library' ||
+    value === 'backup' ||
     value === 'serato' ||
     value === 'privacy' ||
     value === 'about'
@@ -684,6 +687,17 @@ export function SettingsView({
                 </div>
                 Overwrite existing crate of the same name
               </label>
+            </Section>
+          </TabsContent>
+
+          {/* ── Backup ──────────────────────────────────────────────── */}
+          <TabsContent value="backup">
+            <Section
+              title="Backups"
+              description="Copies of your library: tags, crates, energy ratings, play history and library settings. Your music files are not included, so keep your own copy of those. Backups list your track names and folder paths, so keep them somewhere private."
+              last
+            >
+              <BackupSettings />
             </Section>
           </TabsContent>
 

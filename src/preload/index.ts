@@ -434,6 +434,17 @@ const api = {
     offProgress: () => ipcRenderer.removeAllListeners('identity:progress')
   },
 
+  // Local library backups (Settings > Backup). Ids only, never paths.
+  backup: {
+    getStatus: () => ipcRenderer.invoke('backup:get-status'),
+    create: () => ipcRenderer.invoke('backup:create'),
+    setAuto: (enabled: boolean) => ipcRenderer.invoke('backup:set-auto', enabled),
+    remove: (id: string) => ipcRenderer.invoke('backup:delete', id),
+    reveal: () => ipcRenderer.invoke('backup:reveal'),
+    onChanged: (cb: () => void) => ipcRenderer.on('backup:changed', () => cb()),
+    offChanged: () => ipcRenderer.removeAllListeners('backup:changed')
+  },
+
   // Anonymous stats consent and per-item privacy. Deliberately small: no
   // canCollect, no install id, no queue access from the renderer.
   privacy: {

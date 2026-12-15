@@ -172,6 +172,14 @@ import {
 import { artistCleaner, processNewArtists, setArtistCleanSender } from './artist/runtime'
 import { startStatsUploader, flushStatsOnQuit, shouldFlushOnQuit } from './stats/runtime'
 import { analysisUpdate } from './analysisUpdate'
+import {
+  backUp,
+  deleteManualBackup,
+  getBackupStatus,
+  revealBackupFolder,
+  setAutoBackupEnabled,
+  startDailyBackups
+} from './backup/runtime'
 
 // Raise file handle limit for large libraries
 try {
@@ -1892,6 +1900,7 @@ async function handleAuthCallback(url: string): Promise<void> {
 // Some APIs can only be used after this event occurs.
 const appStartup = app.whenReady().then(() => {
   startStatsUploader()
+  startDailyBackups(() => mainWindow?.webContents.send('backup:changed'))
   setArtistCleanSender((channel, payload) => mainWindow?.webContents.send(channel, payload))
   startIdentityBackfill({
     send: (status) => mainWindow?.webContents.send('identity:progress', status),
@@ -3539,6 +3548,28 @@ const appStartup = app.whenReady().then(() => {
     kickIdentity()
     return { ok: true }
   })
+
+  // ── Local backups ───────────────────────────────────────
+  // Free and offline. The renderer can read the list, start a copy, switch
+  // daily copies on or off, and delete a manual copy by id; it never passes
+  // a path, so it cannot point any of these at other files.
+
+  ipcMain.handle('backup:get-status', () => getBackupStatus())
+
+  ipcMain.handle('backup:create', () => backUp('manual'))
+
+  ipcMain.handle('backup:set-auto', (_e, enabled: unknown) => {
+    if (typeof enabled !== 'boolean') return { ok: false, error: 'Invalid value' }
+    setAutoBackupEnabled(enabled)
+    return { ok: true }
+  })
+
+  ipcMain.handle('backup:delete', (_e, id: unknown) => {
+    if (typeof id !== 'string') return { ok: false, error: 'Invalid backup' }
+    return deleteManualBackup(id)
+  })
+
+  ipcMain.handle('backup:reveal', () => revealBackupFolder())
 
   // ── Privacy / anonymous stats ────────────────────────────
   // The renderer can read the consent state and flip it, and mark items

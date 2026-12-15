@@ -2960,3 +2960,18 @@ export function getHealthQueue(checkId: HealthCheckId): number[] {
 export function getDuplicateSignals(): Record<number, DuplicateSignal[]> {
   return computeDuplicateSignals(db)
 }
+
+// ─── Local backups ─────────────────────────────────────────
+// The open handle's own online backup: a consistent copy taken while the
+// library stays in use (writes made meanwhile through this connection are
+// carried into the copy). The rest of backups lives in backup/ and never
+// touches the handle directly.
+export function backupLibraryTo(dest: string): Promise<unknown> {
+  return db.backup(dest)
+}
+
+// Where the library lives, for the backups folder beside it and the
+// free-space check.
+export function getLibraryLocation(): { dir: string; dbPath: string } {
+  return { dir: dbDir, dbPath }
+}
