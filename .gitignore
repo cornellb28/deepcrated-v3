@@ -1,6 +1,8 @@
 node_modules
 dist
 out
+# DeepCrated Dev.app, built by scripts/dev-app.mjs (macOS dev only)
+.electron-dev/
 .DS_Store
 .eslintcache
 .next

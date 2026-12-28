@@ -8,6 +8,7 @@ import { saveSession, loadSession, clearSession, isPersistenceAvailable } from '
 import {
   CALLBACK_PROTOCOL,
   CALLBACK_PROTOCOLS,
+  LEGACY_CALLBACK_PROTOCOL,
   parseCallbackUrl,
   beginFlow,
   clearFlow,
@@ -15,6 +16,7 @@ import {
   runHandoff,
   validRedeemUrl
 } from './authCallback'
+import { claimScheme } from './protocolClient'
 import { refreshDelayMs, NETWORK_RETRY_DELAY_MS } from './sessionRefresh'
 
 export { CALLBACK_PROTOCOL, CALLBACK_PROTOCOLS, parseCallbackUrl }
@@ -271,6 +273,17 @@ export async function openAuthDestination(
   }
 }
 
+// Opens the sign-in page, first making this build the one that receives the
+// cratecloud:// link it ends with: a dev and a packaged DeepCrated can both be
+// installed. A failed claim is not fatal, since the OS may already have the
+// right app on record.
+async function openSignInPage(url: string): Promise<void> {
+  if (!claimScheme(LEGACY_CALLBACK_PROTOCOL)) {
+    console.warn('[auth] could not register to receive the sign-in link')
+  }
+  await shell.openExternal(url)
+}
+
 async function beginBrowserAuth(
   destination: 'signIn' | 'createAccount'
 ): Promise<{ ok: boolean; state: AuthState; error?: string }> {
@@ -286,7 +299,7 @@ async function beginBrowserAuth(
   expired = false
   onAuthStateChange?.(getAuthState())
   try {
-    await shell.openExternal(flow.url)
+    await openSignInPage(flow.url)
     return { ok: true, state: getAuthState() }
   } catch (error) {
     clearFlow()
@@ -311,7 +324,7 @@ export async function reopenAuthBrowser(): Promise<{ ok: boolean; error?: string
   const flow = getPendingFlow()
   if (!flow) return { ok: false, error: 'There is no browser sign-in to reopen.' }
   try {
-    await shell.openExternal(flow.url)
+    await openSignInPage(flow.url)
     return { ok: true }
   } catch (error) {
     return { ok: false, error: (error as Error).message }

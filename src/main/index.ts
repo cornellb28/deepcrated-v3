@@ -1,5 +1,5 @@
 import { app, shell, BrowserWindow, ipcMain, dialog, nativeImage, protocol } from 'electron'
-import { join, extname, basename, dirname, relative, resolve } from 'path'
+import { join, extname, basename, dirname, relative } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
 import { execSync } from 'child_process'
@@ -24,6 +24,7 @@ import {
   setAuthStateListener,
   stopSessionRefresh
 } from './auth'
+import { claimScheme } from './protocolClient'
 import { sweepTracks, sweepFolders } from './rescanSweep'
 import {
   storeArtwork,
@@ -1849,19 +1850,9 @@ setSecondInstanceHandler(() => {
   }
 })
 
-// In dev the executable is Electron itself, so the OS has to be told which
-// binary and which script to hand deepcrated:// back to; packaged builds
-// need neither argument. Without this branch, deep links silently never
-// arrive during development, which looks exactly like broken OAuth code.
-for (const scheme of CALLBACK_PROTOCOLS) {
-  if (process.defaultApp) {
-    if (process.argv.length >= 2) {
-      app.setAsDefaultProtocolClient(scheme, process.execPath, [resolve(process.argv[1])])
-    }
-  } else {
-    app.setAsDefaultProtocolClient(scheme)
-  }
-}
+// Claimed again right before a sign-in opens the browser (auth.ts), which is
+// where a failure is reported.
+for (const scheme of CALLBACK_PROTOCOLS) claimScheme(scheme)
 
 // Redeems the one-time key and tells the renderer, which is waiting on a
 // spinner after having opened the browser. A link that is not a valid answer
