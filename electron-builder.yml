@@ -64,6 +64,16 @@ nsis:
   uninstallDisplayName: ${productName}
   createDesktopShortcut: always
 mac:
+  # dmg for first installs (the website download); zip is what the
+  # auto-updater downloads and installs. Both are uploaded by
+  # scripts/publish-release.mjs together with latest-mac.yml.
+  # TODO(release): the auto-updater is not wired into the main process yet,
+  # and macOS only applies updates to a Developer ID signed app.
+  target:
+    - dmg
+    - zip
+  # e.g. DeepCrated-1.0.0-arm64.zip (without this the zip gets a -mac suffix).
+  artifactName: ${productName}-${version}-${arch}.${ext}
   # Ad-hoc signature: enough for testers on Apple Silicon (they open it once
   # with right-click > Open). TODO(release): replace with a Developer ID
   # Application identity and turn notarize on before any public download.
@@ -90,4 +100,4 @@ appImage:
 npmRebuild: false
 publish:
   provider: generic
-  url: https://example.com/auto-updates
+  url: https://deepcrated-release.s3.us-east-005.backblazeb2.com/mac
