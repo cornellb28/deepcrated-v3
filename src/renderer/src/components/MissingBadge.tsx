@@ -29,8 +29,10 @@ export function MissingBadge({ size = 16 }: { size?: number }): React.JSX.Elemen
         fontSize: `${Math.round(size * 0.6)}px`,
         fontWeight: 800,
         lineHeight: 1,
-        fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif",
-        cursor: 'help'
+        fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif"
+        // No cursor: 'help'. When the badge disappears under the pointer
+        // (track relinked or removed), macOS can keep showing the "?"
+        // pointer and drag it around until something sets a new cursor.
       }}
     >
       M
