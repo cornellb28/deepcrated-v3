@@ -33,7 +33,7 @@ export function IdentityProgressRow(): React.JSX.Element | null {
 
   return (
     <div style={{ marginBottom: '1rem' }} data-testid="identity-progress">
-      <div style={{ color: '#555', marginBottom: showBar ? '4px' : 0, fontSize: '11px' }}>
+      <div style={{ color: '#9a9ab0', marginBottom: showBar ? '4px' : 0, fontSize: '11px' }}>
         {label(status)}
       </div>
       {showBar && (

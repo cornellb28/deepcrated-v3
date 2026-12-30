@@ -38,7 +38,7 @@ export function SeePlans({ signedIn, onSeePlans }: SeePlansProps): React.JSX.Ele
         <Button onClick={onSeePlans} disabled={!onSeePlans} variant="outline" size="sm">
           {onSeePlans ? (signedIn ? 'See plans on deepcrated.com' : 'See plans') : 'Coming soon'}
         </Button>
-        <div style={{ fontSize: '10px', color: '#555', marginTop: '6px' }}>
+        <div style={{ fontSize: '10px', color: '#9a9ab0', marginTop: '6px' }}>
           {/* TODO(checkout-link): per-plan deep links (/pricing?plan=library) once the website's pricing page is live. */}
           Plans are bought and managed on the website, not in the app.
         </div>

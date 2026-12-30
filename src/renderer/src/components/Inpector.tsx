@@ -255,7 +255,7 @@ export function Inspector(): React.JSX.Element {
               </button>
 
               {/* Position */}
-              <span style={{ fontSize: '10px', color: '#333' }}>
+              <span style={{ fontSize: '10px', color: '#808096' }}>
                 {currentIndex >= 0 ? `${currentIndex + 1} / ${tracks.length}` : ''}
               </span>
 
@@ -287,7 +287,7 @@ export function Inspector(): React.JSX.Element {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#444',
+                  color: '#808096',
                   cursor: 'pointer',
                   fontSize: '16px',
                   padding: '2px 4px',
@@ -406,7 +406,7 @@ export function Inspector(): React.JSX.Element {
                   fontWeight: 500,
                   letterSpacing: '0.6px',
                   textTransform: 'uppercase',
-                  color: '#444',
+                  color: '#808096',
                 }}>
                   {STAGE_NOUN}
                 </span>
@@ -471,7 +471,7 @@ export function Inspector(): React.JSX.Element {
                     border: '0.5px solid #252535',
                     borderRadius: '5px',
                     padding: '5px 8px',
-                    color: track.key_camelot ? '#c0c0d8' : '#555',
+                    color: track.key_camelot ? '#c0c0d8' : '#9a9ab0',
                     fontSize: '12px',
                     fontFamily: 'monospace',
                     outline: 'none',
@@ -515,7 +515,7 @@ export function Inspector(): React.JSX.Element {
                   fontWeight: 500,
                   letterSpacing: '0.8px',
                   textTransform: 'uppercase',
-                  color: '#333',
+                  color: '#808096',
                   marginBottom: '3px',
                 }}>
                   Year
@@ -533,7 +533,7 @@ export function Inspector(): React.JSX.Element {
                     border: '0.5px solid #252535',
                     borderRadius: '5px',
                     padding: '5px 8px',
-                    color: track.year ? '#c0c0d8' : '#555',
+                    color: track.year ? '#c0c0d8' : '#9a9ab0',
                     fontSize: '12px',
                     fontFamily: 'monospace',
                     outline: 'none',
@@ -567,7 +567,7 @@ export function Inspector(): React.JSX.Element {
             <ReadField label="Key full" value={track.key_full} />
             {track.artist_raw && track.artist_raw !== track.artist && (
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '11px', color: '#555' }}>
+                <span style={{ fontSize: '11px', color: '#9a9ab0' }}>
                   Imported as <span style={{ color: '#c0c0d8' }}>{track.artist_raw}</span>
                 </span>
                 <button
@@ -622,14 +622,14 @@ export function Inspector(): React.JSX.Element {
                 fontWeight: 500,
                 letterSpacing: '0.8px',
                 textTransform: 'uppercase',
-                color: '#333',
+                color: '#808096',
                 marginBottom: '4px',
               }}>
                 File path
               </div>
               <div style={{
                 fontSize: '10px',
-                color: '#444',
+                color: '#808096',
                 wordBreak: 'break-all',
                 lineHeight: 1.5,
               }}>
@@ -691,7 +691,7 @@ function ReadField({
         fontWeight: 500,
         letterSpacing: '0.6px',
         textTransform: 'uppercase',
-        color: '#444',
+        color: '#808096',
       }}>
         {label}
       </span>

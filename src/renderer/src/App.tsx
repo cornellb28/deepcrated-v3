@@ -852,7 +852,7 @@ function App(): React.JSX.Element {
           <span style={{ fontSize: '14px', color: '#e8e8f0', fontFamily: 'inherit' }}>
             Drop to add to your library
           </span>
-          <span style={{ fontSize: '12px', color: '#6a6a80', fontFamily: 'inherit' }}>
+          <span style={{ fontSize: '12px', color: '#9a9ab0', fontFamily: 'inherit' }}>
             Files or folders — they will appear in All Tracks
           </span>
         </div>
@@ -1021,7 +1021,7 @@ function App(): React.JSX.Element {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '12px',
-                  color: '#333'
+                  color: '#808096'
                 }}
               >
                 <span style={{ fontSize: '48px' }}>⊟</span>
@@ -1077,7 +1077,7 @@ function App(): React.JSX.Element {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  color: '#333',
+                  color: '#808096',
                   fontSize: '14px'
                 }}
               >

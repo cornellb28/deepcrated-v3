@@ -140,7 +140,7 @@ export function RenameFilesDialog({
             <FilePen size={15} />
             <span style={{ fontSize: '14px', fontWeight: 500 }}>Rename files</span>
           </div>
-          <div style={{ fontSize: '11px', color: '#555', lineHeight: 1.5 }}>
+          <div style={{ fontSize: '11px', color: '#9a9ab0', lineHeight: 1.5 }}>
             {scopeLabel} · using{' '}
             <code style={{ color: '#7fe3ab', fontFamily: 'ui-monospace, monospace' }}>
               {template}
@@ -152,7 +152,7 @@ export function RenameFilesDialog({
 
         <div style={{ flex: 1, overflowY: 'auto', padding: '10px 18px' }}>
           {busy && !preview && (
-            <div style={{ fontSize: '12px', color: '#555', padding: '20px 0' }}>
+            <div style={{ fontSize: '12px', color: '#9a9ab0', padding: '20px 0' }}>
               Building preview…
             </div>
           )}
@@ -167,7 +167,7 @@ export function RenameFilesDialog({
             <div key={r.trackId} style={{ fontSize: '11px', lineHeight: 1.6, marginBottom: '7px' }}>
               <div
                 style={{
-                  color: '#555',
+                  color: '#9a9ab0',
                   fontFamily: 'ui-monospace, monospace',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -195,7 +195,7 @@ export function RenameFilesDialog({
               something the DJ may want to fix rather than silently leave. */}
           {skipped.length > 0 && (
             <div style={{ marginTop: '12px', borderTop: '0.5px solid #1e1e2a', paddingTop: '10px' }}>
-              <div style={{ fontSize: '10px', textTransform: 'uppercase', color: '#444', marginBottom: '6px' }}>
+              <div style={{ fontSize: '10px', textTransform: 'uppercase', color: '#808096', marginBottom: '6px' }}>
                 Skipped — {skipped.length}
               </div>
               {skipped.slice(0, 8).map((r) => (
@@ -222,7 +222,7 @@ export function RenameFilesDialog({
             gap: '10px'
           }}
         >
-          <div style={{ flex: 1, fontSize: '11px', color: '#5a5a70' }}>
+          <div style={{ flex: 1, fontSize: '11px', color: '#9a9ab0' }}>
             {preview
               ? `${willRename.length} to rename` +
                 (unchanged ? `, ${unchanged} already correct` : '') +

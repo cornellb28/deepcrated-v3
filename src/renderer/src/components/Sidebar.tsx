@@ -158,7 +158,7 @@ export function Sidebar({
           fontWeight: 500,
           letterSpacing: '1px',
           textTransform: 'uppercase',
-          color: '#333',
+          color: '#808096',
           margin: '0',
           padding: '6px 12px 4px'
         }}
@@ -203,7 +203,7 @@ export function Sidebar({
               fontWeight: 500,
               letterSpacing: '1px',
               textTransform: 'uppercase',
-              color: '#333',
+              color: '#808096',
               margin: 0
             }}
           >
@@ -462,7 +462,7 @@ function CratesSection({
             background: isSelected ? '#1a1a26' : isDropTarget ? '#13291d' : 'none',
             border: isDropTarget ? '1px dashed #4ed58a' : '1px solid transparent',
             borderRadius: '6px',
-            color: isSelected ? '#7fe3ab' : '#666',
+            color: isSelected ? '#7fe3ab' : '#9a9ab0',
             fontSize: '12px',
             cursor: 'pointer',
             opacity: draggingId === node.id ? 0.4 : 1
@@ -472,7 +472,7 @@ function CratesSection({
             if (!isSelected) e.currentTarget.style.color = '#999'
           }}
           onMouseLeave={(e) => {
-            if (!isSelected) e.currentTarget.style.color = '#666'
+            if (!isSelected) e.currentTarget.style.color = '#9a9ab0'
           }}
         >
           {/* Crate icon: an open folder when it has sub-crates (they always
@@ -543,7 +543,7 @@ function CratesSection({
           )}
           {!isRenaming && (
             <>
-              <span style={{ fontSize: '10px', color: '#444', flexShrink: 0 }}>
+              <span style={{ fontSize: '10px', color: '#808096', flexShrink: 0 }}>
                 {node.track_count ?? 0}
               </span>
               <div style={{ position: 'relative', flexShrink: 0 }}>
@@ -558,7 +558,7 @@ function CratesSection({
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#444',
+                    color: '#808096',
                     cursor: 'pointer',
                     padding: '2px',
                     display: 'flex'
@@ -625,7 +625,7 @@ function CratesSection({
             gap: '4px',
             background: 'none',
             border: 'none',
-            color: '#333',
+            color: '#808096',
             fontSize: '10px',
             fontWeight: 500,
             letterSpacing: '1px',
@@ -649,7 +649,7 @@ function CratesSection({
             style={{
               background: 'none',
               border: 'none',
-              color: '#444',
+              color: '#808096',
               cursor: exportingAll || crates.length === 0 ? 'default' : 'pointer',
               display: 'flex',
               opacity: exportingAll || crates.length === 0 ? 0.4 : 1
@@ -664,7 +664,7 @@ function CratesSection({
             style={{
               background: 'none',
               border: 'none',
-              color: '#444',
+              color: '#808096',
               cursor: 'pointer',
               display: 'flex'
             }}

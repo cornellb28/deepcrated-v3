@@ -536,7 +536,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
               fontWeight: 500,
               letterSpacing: '1px',
               textTransform: 'uppercase',
-              color: '#444',
+              color: '#808096',
               marginBottom: '14px'
             }}
           >
@@ -602,7 +602,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#333'
+          color: '#808096'
         }}
       >
         Loading...
@@ -738,7 +738,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
           style={{
             background: 'none',
             border: 'none',
-            color: '#555',
+            color: '#9a9ab0',
             fontSize: '12px',
             cursor: 'pointer',
             padding: 0,
@@ -749,12 +749,12 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
             flexShrink: 0
           }}
           onMouseEnter={(e) => (e.currentTarget.style.color = '#7fe3ab')}
-          onMouseLeave={(e) => (e.currentTarget.style.color = '#555')}
+          onMouseLeave={(e) => (e.currentTarget.style.color = '#9a9ab0')}
         >
           <Library size={12} />
           All folders
         </button>
-        <span style={{ color: '#333', fontSize: '11px', flexShrink: 0 }}>/</span>
+        <span style={{ color: '#808096', fontSize: '11px', flexShrink: 0 }}>/</span>
 
         {breadcrumbs.map((crumb, i) => {
           const isLast = i === breadcrumbs.length - 1
@@ -770,7 +770,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#555',
+                    color: '#9a9ab0',
                     fontSize: '12px',
                     cursor: 'pointer',
                     padding: 0,
@@ -820,7 +820,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
                 fontWeight: 500,
                 letterSpacing: '1px',
                 textTransform: 'uppercase',
-                color: isDraggingFiles ? '#7fe3ab' : '#555',
+                color: isDraggingFiles ? '#7fe3ab' : '#9a9ab0',
                 marginBottom: '6px'
               }}
             >
@@ -837,7 +837,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
             >
               {folderName}
             </h1>
-            <div style={{ fontSize: '12px', color: '#555', marginBottom: '10px' }}>
+            <div style={{ fontSize: '12px', color: '#9a9ab0', marginBottom: '10px' }}>
               {totalTracks} track{totalTracks !== 1 ? 's' : ''}
               {subfolders.length > 0 && (
                 <span>
@@ -954,7 +954,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
                   fontWeight: 500,
                   letterSpacing: '1px',
                   textTransform: 'uppercase',
-                  color: '#444',
+                  color: '#808096',
                   margin: 0
                 }}
               >
@@ -1027,7 +1027,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
                   fontWeight: 500,
                   letterSpacing: '1px',
                   textTransform: 'uppercase',
-                  color: '#444',
+                  color: '#808096',
                   marginBottom: '14px'
                 }}
               >
@@ -1086,7 +1086,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
               alignItems: 'center',
               justifyContent: 'center',
               gap: '8px',
-              color: '#333'
+              color: '#808096'
             }}
           >
             <span style={{ fontSize: '32px' }}>⊟</span>
@@ -1155,7 +1155,7 @@ function IconButton({
         borderRadius: '6px',
         background: 'none',
         border: '0.5px solid #252535',
-        color: disabled ? '#333' : '#777',
+        color: disabled ? '#808096' : '#9a9ab0',
         cursor: disabled ? 'default' : 'pointer',
         fontFamily: 'inherit',
         transition: 'color 0.12s ease, border-color 0.12s ease'
@@ -1167,7 +1167,7 @@ function IconButton({
       }}
       onMouseLeave={(e) => {
         if (disabled) return
-        e.currentTarget.style.color = '#777'
+        e.currentTarget.style.color = '#9a9ab0'
         e.currentTarget.style.borderColor = '#252535'
       }}
     >

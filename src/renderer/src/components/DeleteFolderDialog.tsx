@@ -85,7 +85,7 @@ export function DeleteFolderDialog({
         <div style={{ fontSize: '14px', fontWeight: 500, marginBottom: '4px' }}>
           {isWatchedFolder ? 'Remove watched folder' : 'Remove folder'} “{folderName}”
         </div>
-        <div style={{ fontSize: '12px', color: '#555', marginBottom: '16px', lineHeight: 1.5 }}>
+        <div style={{ fontSize: '12px', color: '#9a9ab0', marginBottom: '16px', lineHeight: 1.5 }}>
           {summary}
         </div>
 
@@ -256,7 +256,7 @@ function Option({
                 fontSize: '9px',
                 textTransform: 'uppercase',
                 letterSpacing: '0.5px',
-                color: '#444',
+                color: '#808096',
                 width: '42px',
                 flexShrink: 0,
                 lineHeight: '15px'

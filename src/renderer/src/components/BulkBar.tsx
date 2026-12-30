@@ -302,7 +302,7 @@ export function BulkBar({
           disabled={busy}
           onClick={onClearSelect}
           className="text-xs ml-auto"
-          style={{ color: '#555' }}
+          style={{ color: '#9a9ab0' }}
         >
           Deselect all
         </Button>

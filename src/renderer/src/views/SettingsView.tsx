@@ -94,7 +94,7 @@ const sectionLabel: React.CSSProperties = {
   fontWeight: 500,
   letterSpacing: '0.8px',
   textTransform: 'uppercase',
-  color: '#444',
+  color: '#808096',
   marginBottom: '4px'
 }
 
@@ -119,7 +119,7 @@ function Section({
         <div
           style={{
             fontSize: '11px',
-            color: '#555',
+            color: '#9a9ab0',
             lineHeight: 1.6,
             marginBottom: SPACE.betweenBlocks,
             maxWidth: '48ch'
@@ -350,7 +350,7 @@ export function SettingsView({
       >
         <div>
           <h1 style={{ fontSize: '20px', fontWeight: 500, margin: 0 }}>Settings</h1>
-          <div style={{ fontSize: '11px', color: '#555', marginTop: '4px' }}>
+          <div style={{ fontSize: '11px', color: '#9a9ab0', marginTop: '4px' }}>
             Account, library folders and Serato
           </div>
         </div>
@@ -412,7 +412,7 @@ export function SettingsView({
                 {/* Account controls live only in the top bar chip; these point to it.
                     No sign-in line when the chip has no Sign in button to point at. */}
                 {auth?.configured && auth.links.signIn && auth.status === 'signedOut' && (
-                  <div style={{ fontSize: '11px', color: '#555', lineHeight: 1.5 }}>
+                  <div style={{ fontSize: '11px', color: '#9a9ab0', lineHeight: 1.5 }}>
                     Not signed in. Use Sign in in the top bar to connect an account.
                   </div>
                 )}
@@ -422,7 +422,7 @@ export function SettingsView({
                   </div>
                 )}
                 {auth?.status === 'awaitingBrowser' && (
-                  <div style={{ fontSize: '11px', color: '#555', lineHeight: 1.5 }}>
+                  <div style={{ fontSize: '11px', color: '#9a9ab0', lineHeight: 1.5 }}>
                     Finishing sign-in in your browser. You can reopen or cancel it from the top bar.
                   </div>
                 )}
@@ -450,7 +450,7 @@ export function SettingsView({
                       ? describePlan(auth.entitlement).name
                       : 'Plan unavailable'}
                   </div>
-                  <div style={{ fontSize: '10px', color: '#555', marginTop: '3px' }}>
+                  <div style={{ fontSize: '10px', color: '#9a9ab0', marginTop: '3px' }}>
                     {auth?.user && auth.entitlement
                       ? auth.entitlement.status
                       : auth?.user
@@ -484,7 +484,7 @@ export function SettingsView({
               description="The folders DeepCrated watches. Each is scanned on import and kept current by the live watcher."
             >
               {libraryRoots.length === 0 ? (
-                <div style={{ fontSize: '12px', color: '#444' }}>No folders registered yet.</div>
+                <div style={{ fontSize: '12px', color: '#808096' }}>No folders registered yet.</div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: SPACE.betweenItems }}>
                   {libraryRoots.map((root) => (
@@ -503,7 +503,7 @@ export function SettingsView({
                         <div
                           style={{
                             fontSize: '10px',
-                            color: '#444',
+                            color: '#808096',
                             marginTop: '2px',
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
@@ -528,7 +528,7 @@ export function SettingsView({
                         style={{
                           background: 'none',
                           border: 'none',
-                          color: '#555',
+                          color: '#9a9ab0',
                           cursor: 'pointer',
                           fontSize: '13px',
                           flexShrink: 0,
@@ -664,7 +664,7 @@ export function SettingsView({
                 {seratoOverride ?? 'Default'}
               </div>
               {!seratoOverride && (
-                <div style={{ fontSize: '10px', color: '#444', marginBottom: SPACE.betweenBlocks }}>
+                <div style={{ fontSize: '10px', color: '#808096', marginBottom: SPACE.betweenBlocks }}>
                   ~/Music/_Serato_, or the volume root for tracks on another drive
                 </div>
               )}
@@ -683,7 +683,7 @@ export function SettingsView({
                     onClick={() => void handleClearSeratoFolder()}
                     variant="ghost"
                     size="sm"
-                    style={{ color: '#555' }}
+                    style={{ color: '#9a9ab0' }}
                   >
                     Reset to default
                   </Button>

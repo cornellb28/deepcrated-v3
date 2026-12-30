@@ -65,7 +65,7 @@ export function Toolbar({ onImportFolder, activeView, onImportFiles }: ToolbarPr
               placeholder="Search title or tag..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-[#1a1a26] border-[#252535] text-[#e8e8f0] placeholder:text-[#444] h-7 text-xs font-mono"
+              className="bg-[#1e1e2c] border-[#3a3a52] text-[#f0f0f6] placeholder:text-[#9a9ab0] h-8 text-[13px] font-mono focus-visible:border-[#4ed58a]"
             />
             {searchQuery && (
               <button
@@ -80,9 +80,9 @@ export function Toolbar({ onImportFolder, activeView, onImportFiles }: ToolbarPr
                   transform: 'translateY(-50%)',
                   background: 'none',
                   border: 'none',
-                  color: '#444',
+                  color: '#9a9ab0',
                   cursor: 'pointer',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   padding: 0
                 }}
               >
@@ -94,7 +94,7 @@ export function Toolbar({ onImportFolder, activeView, onImportFiles }: ToolbarPr
           {/* BPM range buttons */}
           <div style={{
             display: 'flex',
-            gap: '3px',
+            gap: '5px',
             flex: 1,
             flexWrap: 'wrap',
           }}>
@@ -105,17 +105,18 @@ export function Toolbar({ onImportFolder, activeView, onImportFiles }: ToolbarPr
                   key={label}
                   onClick={() => toggleBpmRange(range)}
                   style={{
-                    background: isActive ? '#4ed58a' : '#1a1a26',
-                    border: `0.5px solid ${isActive ? '#4ed58a' : '#252535'}`,
-                    borderRadius: '4px',
-                    color: isActive ? '#fff' : '#555',
-                    fontSize: '10px',
+                    background: isActive ? '#4ed58a' : '#1e1e2c',
+                    border: `1px solid ${isActive ? '#4ed58a' : '#3a3a52'}`,
+                    borderRadius: '5px',
+                    color: isActive ? '#0e0e12' : '#c0c0d8',
+                    fontSize: '11px',
+                    fontWeight: isActive ? 700 : 500,
                     fontFamily: 'monospace',
-                    padding: '3px 7px',
+                    padding: '3px 8px',
                     cursor: 'pointer',
                     transition: 'all 0.1s',
                     whiteSpace: 'nowrap',
-                    height: '22px'
+                    height: '24px'
                   }}
                 >
                   {label}
@@ -129,13 +130,13 @@ export function Toolbar({ onImportFolder, activeView, onImportFiles }: ToolbarPr
                 onClick={() => setBpmRange(null)}
                 style={{
                   background: 'none',
-                  border: '0.5px solid #333',
-                  borderRadius: '4px',
-                  color: '#555',
-                  fontSize: '10px',
-                  padding: '3px 7px',
+                  border: '1px solid #3a3a52',
+                  borderRadius: '5px',
+                  color: '#c0c0d8',
+                  fontSize: '11px',
+                  padding: '3px 8px',
                   cursor: 'pointer',
-                  height: '22px'
+                  height: '24px'
                 }}
               >
                 ✕ clear
@@ -144,7 +145,7 @@ export function Toolbar({ onImportFolder, activeView, onImportFiles }: ToolbarPr
           </div>
         </div>
       )}
-      <span style={{ color: '#444', fontSize: '12px', marginLeft: 'auto' }}>
+      <span style={{ color: '#808096', fontSize: '12px', marginLeft: 'auto' }}>
         {tracks.length} tracks
       </span>
 

@@ -39,7 +39,7 @@ export function LockedView({
       <Lock size={16} aria-hidden="true" style={{ marginTop: '2px' }} />
       <div style={{ flex: 1 }}>
         <div style={{ fontSize: '12px', color: '#c0c0d8' }}>{title}</div>
-        <div style={{ fontSize: '11px', color: '#777', lineHeight: 1.6, marginTop: '3px' }}>
+        <div style={{ fontSize: '11px', color: '#9a9ab0', lineHeight: 1.6, marginTop: '3px' }}>
           {description}
         </div>
         <div style={{ fontSize: '10px', color: '#7fe3ab', marginTop: '6px' }}>

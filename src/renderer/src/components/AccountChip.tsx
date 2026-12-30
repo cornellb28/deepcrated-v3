@@ -129,7 +129,7 @@ export function AccountChip({
         <Button variant="ghost" size="sm" onClick={() => void handleReopen()} className="text-xs" style={{ color: ACCENT }}>
           Reopen browser
         </Button>
-        <Button variant="ghost" size="sm" onClick={() => void handleCancel()} className="text-xs" style={{ color: '#777' }}>
+        <Button variant="ghost" size="sm" onClick={() => void handleCancel()} className="text-xs" style={{ color: '#9a9ab0' }}>
           Cancel
         </Button>
       </div>
@@ -149,10 +149,10 @@ export function AccountChip({
         )}
         {hasCreate && <button type="button" onClick={() => void begin('createAccount')} style={linkStyle}>Create account</button>}
         {!hasSignIn && !hasCreate && (
-          <span title="Website sign-in URL is not configured" style={{ fontSize: '11px', color: '#444' }}>Account</span>
+          <span title="Website sign-in URL is not configured" style={{ fontSize: '11px', color: '#808096' }}>Account</span>
         )}
         {auth.links.passwordReset && (
-          <button type="button" onClick={() => void openDestination('passwordReset')} style={{ ...linkStyle, color: '#555' }}>Forgot password?</button>
+          <button type="button" onClick={() => void openDestination('passwordReset')} style={{ ...linkStyle, color: '#9a9ab0' }}>Forgot password?</button>
         )}
       </div>
     )
@@ -193,7 +193,7 @@ export function AccountChip({
 
       {menuOpen && (
         <div role="menu" aria-label="Account menu" style={menuStyle}>
-          <div style={{ padding: '9px 12px', borderBottom: '0.5px solid #252535', fontSize: '11px', color: '#777', overflowWrap: 'anywhere' }}>
+          <div style={{ padding: '9px 12px', borderBottom: '0.5px solid #252535', fontSize: '11px', color: '#9a9ab0', overflowWrap: 'anywhere' }}>
             {user?.email ?? displayName}
           </div>
           {menuItems.map((item) => (

@@ -22,9 +22,9 @@ export function OpenSourceNotices(): React.JSX.Element {
     }
   }, [])
 
-  if (notices === null) return <div style={{ fontSize: '12px', color: '#555' }}>Loading…</div>
+  if (notices === null) return <div style={{ fontSize: '12px', color: '#9a9ab0' }}>Loading…</div>
   if (notices.length === 0) {
-    return <div style={{ fontSize: '12px', color: '#555' }}>No notices found.</div>
+    return <div style={{ fontSize: '12px', color: '#9a9ab0' }}>No notices found.</div>
   }
 
   return (

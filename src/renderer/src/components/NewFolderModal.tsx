@@ -195,7 +195,7 @@ export function NewFolderModal({
         {/* ── Name ─────────────────────────────────────── */}
         <div style={{ padding: '18px 18px 14px', borderBottom: '0.5px solid #23232e' }}>
           <div style={{ fontSize: '13px', fontWeight: 500, marginBottom: '2px' }}>New folder</div>
-          <div style={{ fontSize: '11px', color: '#555', marginBottom: '12px' }}>
+          <div style={{ fontSize: '11px', color: '#9a9ab0', marginBottom: '12px' }}>
             Inside {parentName}
           </div>
 
@@ -233,7 +233,7 @@ export function NewFolderModal({
               fontWeight: 500,
               letterSpacing: '0.8px',
               textTransform: 'uppercase',
-              color: '#444',
+              color: '#808096',
               marginBottom: '8px'
             }}
           >
@@ -248,7 +248,7 @@ export function NewFolderModal({
                 left: '9px',
                 top: '50%',
                 transform: 'translateY(-50%)',
-                color: '#444',
+                color: '#808096',
                 pointerEvents: 'none'
               }}
             />
@@ -275,7 +275,7 @@ export function NewFolderModal({
         {/* ── Results ──────────────────────────────────── */}
         <div style={{ flex: 1, overflowY: 'auto', padding: '0 10px', minHeight: '120px' }}>
           {results.length === 0 ? (
-            <div style={{ padding: '22px 8px', fontSize: '12px', color: '#444', textAlign: 'center' }}>
+            <div style={{ padding: '22px 8px', fontSize: '12px', color: '#808096', textAlign: 'center' }}>
               {candidates.length === 0 ? 'No tracks in your library yet' : 'Nothing matches that'}
             </div>
           ) : (
@@ -335,7 +335,7 @@ export function NewFolderModal({
                       style={{
                         display: 'block',
                         fontSize: '10px',
-                        color: '#555',
+                        color: '#9a9ab0',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis'
@@ -350,7 +350,7 @@ export function NewFolderModal({
           )}
 
           {totalMatches > results.length && (
-            <div style={{ padding: '8px', fontSize: '10px', color: '#3a3a48', textAlign: 'center' }}>
+            <div style={{ padding: '8px', fontSize: '10px', color: '#808096', textAlign: 'center' }}>
               Showing {results.length} of {totalMatches} — search to narrow it down
             </div>
           )}
@@ -366,7 +366,7 @@ export function NewFolderModal({
             gap: '10px'
           }}
         >
-          <div style={{ flex: 1, minWidth: 0, fontSize: '11px', color: '#555' }}>
+          <div style={{ flex: 1, minWidth: 0, fontSize: '11px', color: '#9a9ab0' }}>
             {chosen.size > 0 ? (
               <>
                 {chosen.size} track{chosen.size !== 1 ? 's' : ''} will be{' '}

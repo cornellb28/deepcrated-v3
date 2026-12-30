@@ -69,7 +69,7 @@ export function FilenameTemplateEditor(): React.JSX.Element {
     toast.success('Filename template saved')
   }
 
-  if (loading) return <div style={{ fontSize: '12px', color: '#555' }}>Loading…</div>
+  if (loading) return <div style={{ fontSize: '12px', color: '#9a9ab0' }}>Loading…</div>
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -135,7 +135,7 @@ export function FilenameTemplateEditor(): React.JSX.Element {
                 background: template === preset.template ? `${ACCENT}22` : 'none',
                 border: `0.5px solid ${template === preset.template ? `${ACCENT}66` : '#252535'}`,
                 borderRadius: '4px',
-                color: template === preset.template ? '#7fe3ab' : '#6a6a80',
+                color: template === preset.template ? '#7fe3ab' : '#9a9ab0',
                 fontSize: '10px',
                 padding: '3px 8px',
                 cursor: 'pointer',
@@ -152,7 +152,7 @@ export function FilenameTemplateEditor(): React.JSX.Element {
       <div>
         <Label>Preview, against your own tracks</Label>
         {samples.length === 0 ? (
-          <div style={{ fontSize: '11px', color: '#444' }}>
+          <div style={{ fontSize: '11px', color: '#808096' }}>
             Import some tracks to see a preview.
           </div>
         ) : (
@@ -174,7 +174,7 @@ export function FilenameTemplateEditor(): React.JSX.Element {
                 <div key={track.id} style={{ fontSize: '11px', lineHeight: 1.5 }}>
                   <div
                     style={{
-                      color: '#444',
+                      color: '#808096',
                       fontFamily: 'ui-monospace, monospace',
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
@@ -204,9 +204,9 @@ export function FilenameTemplateEditor(): React.JSX.Element {
 
       <div style={{ fontSize: '10px', color: '#4a4a58', lineHeight: 1.6 }}>
         A field with no value drops out, and takes any punctuation left beside it — a track with
-        no year gets a shorter name, not <code style={{ color: '#5a5a70' }}>Title ()</code>.
+        no year gets a shorter name, not <code style={{ color: '#9a9ab0' }}>Title ()</code>.
         Characters a filename cannot hold ( / \ : * ? &quot; &lt; &gt; | ) become
-        <code style={{ color: '#5a5a70' }}> -</code>.
+        <code style={{ color: '#9a9ab0' }}> -</code>.
       </div>
     </div>
   )
@@ -220,7 +220,7 @@ function Label({ children }: { children: React.ReactNode }): React.JSX.Element {
         fontWeight: 500,
         letterSpacing: '0.6px',
         textTransform: 'uppercase',
-        color: '#444',
+        color: '#808096',
         marginBottom: '6px'
       }}
     >

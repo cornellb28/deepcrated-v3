@@ -22,6 +22,9 @@ import { StagePill } from './StagePill'
 import { TagBadge } from './TagBadge'
 import { DefaultArtwork } from './DefaultArtwork'
 
+// The sidebar's "All tracks" color; also .dc-track-row:hover in main.css.
+const TRACK_HOVER_BORDER = '#5d9fd8'
+
 // Two fits beside the board pill and the crate count at three columns
 // without any of them being squeezed to an ellipsis. The rest become "+N",
 // which is still a signal that there is more.
@@ -110,12 +113,13 @@ export function TrackCard({
     handlePlayTrack()
   }
 
+  // Hover border: the "All tracks" blue, shared with TrackRow (.dc-track-row).
   const borderColor = isActive
     ? '#4ed58a'
     : isSelected
       ? '#1f4a33'
       : hovered
-        ? '#2a2a40'
+        ? TRACK_HOVER_BORDER
         : '#1e1e2a'
   const bgColor = isSelected ? '#13291d' : isActive ? '#122319' : hovered ? '#1b1b28' : '#13131b'
 
@@ -136,7 +140,7 @@ export function TrackCard({
         maxWidth: `${TRACK_CARD_MAX_WIDTH}px`,
         boxSizing: 'border-box',
         background: bgColor,
-        border: `0.5px solid ${borderColor}`,
+        border: `1px solid ${borderColor}`,
         borderRadius: '10px',
         display: 'flex',
         gap: '12px',
@@ -325,7 +329,7 @@ export function TrackCard({
               title={metaParts.join(' · ')}
               style={{
                 fontSize: '10px',
-                color: '#55556a',
+                color: '#808096',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -371,7 +375,7 @@ export function TrackCard({
           {crateCount > 0 && (
             <span
               title={`In ${crateCount} crate${crateCount === 1 ? '' : 's'}`}
-              style={{ fontSize: '9px', color: '#4a4a5c', flexShrink: 0 }}
+              style={{ fontSize: '9px', color: '#808096', flexShrink: 0 }}
             >
               ▣ {crateCount}
             </span>
@@ -394,7 +398,7 @@ export function TrackCard({
             {ownTags.length > MAX_TAGS && (
               <span
                 title={ownTags.map((t) => t.value).join(', ')}
-                style={{ fontSize: '9px', color: '#4a4a5c', lineHeight: '15px', flexShrink: 0 }}
+                style={{ fontSize: '9px', color: '#808096', lineHeight: '15px', flexShrink: 0 }}
               >
                 +{ownTags.length - MAX_TAGS}
               </span>
@@ -467,7 +471,7 @@ function StatCell({ stat }: { stat: TrackStat }): React.JSX.Element {
         style={{
           fontSize: '8px',
           letterSpacing: '0.6px',
-          color: '#3f3f4e',
+          color: '#808096',
           marginTop: '2px'
         }}
       >

@@ -44,7 +44,7 @@ function TabsTrigger({
       data-slot="tabs-trigger"
       className={cn(
         'px-3 py-1.5 text-xs rounded-md transition-colors cursor-pointer',
-        'text-[#555] hover:text-[#c0c0d8]',
+        'text-[#9a9ab0] hover:text-[#c0c0d8]',
         'data-[state=active]:bg-[#1a1a26] data-[state=active]:text-[#7fe3ab]',
         'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#4ed58a]',
         className

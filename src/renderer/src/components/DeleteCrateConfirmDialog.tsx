@@ -56,7 +56,7 @@ export function DeleteCrateConfirmDialog({
         <div
           style={{
             fontSize: '12px',
-            color: '#555',
+            color: '#9a9ab0',
             textAlign: 'center',
             marginBottom: '20px',
             lineHeight: 1.5
@@ -72,7 +72,7 @@ export function DeleteCrateConfirmDialog({
             size="sm"
             onClick={onCancel}
             className="flex-1 text-xs"
-            style={{ color: '#555' }}
+            style={{ color: '#9a9ab0' }}
           >
             Cancel
           </Button>

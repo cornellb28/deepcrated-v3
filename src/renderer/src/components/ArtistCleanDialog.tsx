@@ -107,19 +107,19 @@ function ReviewTab(): React.JSX.Element {
     await load()
   }
 
-  if (groups === null) return <div style={{ color: '#555', fontSize: '12px' }}>Loading…</div>
+  if (groups === null) return <div style={{ color: '#9a9ab0', fontSize: '12px' }}>Loading…</div>
 
   return (
     <div>
       {mode !== 'auto' && (
-        <div style={{ fontSize: '11px', color: '#555', marginBottom: '10px' }}>
+        <div style={{ fontSize: '11px', color: '#9a9ab0', marginBottom: '10px' }}>
           {mode === 'suggest'
             ? 'Suggest-only mode: nothing is changed unless you accept it here.'
             : 'Auto-clean is off. Imports are not checked against your existing artists.'}
         </div>
       )}
       {groups.length === 0 ? (
-        <div style={{ color: '#555', fontSize: '12px', padding: '16px 0' }}>
+        <div style={{ color: '#9a9ab0', fontSize: '12px', padding: '16px 0' }}>
           Nothing to review. New imports that look like an artist you already have will appear here.
         </div>
       ) : (
@@ -147,7 +147,7 @@ function ReviewTab(): React.JSX.Element {
                   Change <strong>{g.raw}</strong> to <strong>{g.suggested}</strong>?
                 </span>
                 <TierBadge tier={g.confidence} />
-                <span style={{ fontSize: '11px', color: '#555' }}>
+                <span style={{ fontSize: '11px', color: '#9a9ab0' }}>
                   {g.trackCount} track{g.trackCount === 1 ? '' : 's'}
                   {g.reason === 'write-failed' ? ' · file could not be written last time' : ''}
                 </span>
@@ -282,7 +282,7 @@ function RecleanTab({ onReview }: { onReview: () => void }): React.JSX.Element {
 
   return (
     <div>
-      <div style={{ fontSize: '12px', color: '#555', marginBottom: '12px', lineHeight: 1.6 }}>
+      <div style={{ fontSize: '12px', color: '#9a9ab0', marginBottom: '12px', lineHeight: 1.6 }}>
         Checks every artist in your library against the names you already use. This is a preview:
         nothing changes until you approve it.
       </div>
@@ -319,14 +319,14 @@ function RecleanTab({ onReview }: { onReview: () => void }): React.JSX.Element {
 
       {preview && (
         <>
-          <div style={{ fontSize: '11px', color: '#555', marginBottom: '8px' }}>
+          <div style={{ fontSize: '11px', color: '#9a9ab0', marginBottom: '8px' }}>
             {preview.distinctNames.toLocaleString()} names checked · {preview.tracksAffected} tracks
             would change
             {' · '}
             {preview.byTier.high} high · {preview.byTier.medium} medium · {preview.byTier.low} low
           </div>
           {preview.groups.length === 0 ? (
-            <div style={{ color: '#555', fontSize: '12px' }}>
+            <div style={{ color: '#9a9ab0', fontSize: '12px' }}>
               Your artist names are already consistent.
             </div>
           ) : (
@@ -352,9 +352,9 @@ function RecleanTab({ onReview }: { onReview: () => void }): React.JSX.Element {
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <TierBadge tier={g.tier} />
                     <span style={{ fontSize: '12px', color: '#c0c0d8' }}>{g.canonical}</span>
-                    <span style={{ fontSize: '11px', color: '#555' }}>{g.trackCount} tracks</span>
+                    <span style={{ fontSize: '11px', color: '#9a9ab0' }}>{g.trackCount} tracks</span>
                   </div>
-                  <div style={{ fontSize: '11px', color: '#555', marginTop: '4px' }}>
+                  <div style={{ fontSize: '11px', color: '#9a9ab0', marginTop: '4px' }}>
                     {g.items.map((i) => `${i.raw} ×${i.trackIds.length}`).join('  ·  ')}
                   </div>
                 </div>

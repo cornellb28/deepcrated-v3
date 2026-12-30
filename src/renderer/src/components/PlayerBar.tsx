@@ -230,7 +230,7 @@ export function PlayerBar(): React.JSX.Element | null {
         <div
           style={{
             fontSize: '11px',
-            color: '#666',
+            color: '#9a9ab0',
             whiteSpace: 'nowrap',
             overflow: 'hidden',
             textOverflow: 'ellipsis'
@@ -272,7 +272,7 @@ export function PlayerBar(): React.JSX.Element | null {
       <div
         style={{
           fontSize: '11px',
-          color: '#666',
+          color: '#9a9ab0',
           fontVariantNumeric: 'tabular-nums',
           flexShrink: 0,
           display: 'flex',
@@ -280,14 +280,14 @@ export function PlayerBar(): React.JSX.Element | null {
         }}
       >
         <span>{formatTime(currentTime)}</span>
-        <span style={{ color: '#333' }}>/</span>
+        <span style={{ color: '#808096' }}>/</span>
         <span>{formatTime(duration)}</span>
       </div>
 
       <div
         style={{ display: 'flex', alignItems: 'center', gap: '6px', width: '110px', flexShrink: 0 }}
       >
-        <span style={{ fontSize: '13px', color: '#555' }}>
+        <span style={{ fontSize: '13px', color: '#9a9ab0' }}>
           {volume === 0 ? '🔇' : volume < 0.4 ? '🔉' : '🔊'}
         </span>
         <Slider
@@ -307,7 +307,7 @@ function playerBtnStyle(enabled: boolean): React.CSSProperties {
   return {
     background: 'none',
     border: 'none',
-    color: enabled ? '#aaa' : '#333',
+    color: enabled ? '#aaa' : '#808096',
     fontSize: '15px',
     cursor: enabled ? 'pointer' : 'default',
     padding: '4px',

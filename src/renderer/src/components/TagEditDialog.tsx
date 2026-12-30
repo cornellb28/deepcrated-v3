@@ -73,7 +73,7 @@ export function TagEditDialog({
           </span>
         </div>
 
-        <div style={{ fontSize: '11px', color: '#555', marginBottom: '14px', lineHeight: 1.6 }}>
+        <div style={{ fontSize: '11px', color: '#9a9ab0', marginBottom: '14px', lineHeight: 1.6 }}>
           <span
             style={{
               display: 'inline-block',
@@ -88,7 +88,7 @@ export function TagEditDialog({
           >
             {tag.value}
           </span>
-          <span style={{ fontSize: '10px', textTransform: 'uppercase', color: '#444' }}>
+          <span style={{ fontSize: '10px', textTransform: 'uppercase', color: '#808096' }}>
             {tag.field}
           </span>
           <br />

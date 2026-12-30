@@ -97,7 +97,7 @@ export function RenameFolderDialog({
           <FolderPen size={15} />
           <span style={{ fontSize: '14px', fontWeight: 500 }}>Rename folder</span>
         </div>
-        <div style={{ fontSize: '11px', color: '#555', marginBottom: '14px', lineHeight: 1.5 }}>
+        <div style={{ fontSize: '11px', color: '#9a9ab0', marginBottom: '14px', lineHeight: 1.5 }}>
           {isWatchedFolder
             ? 'This renames the watched folder on your drive and follows it there — DeepCrated keeps watching it under the new name.'
             : 'This renames the folder on your drive, not just here.'}

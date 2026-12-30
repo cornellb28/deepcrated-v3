@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 import { useArtworkUrl } from '../hooks/useArtworkUrl'
 import { DefaultArtwork } from './DefaultArtwork'
 import { FolderInput, ChevronRight } from '@renderer/components/icons'
+import { solidPill } from '../lib/pill'
 
 interface ReconciliationModalProps {
   open: boolean
@@ -169,7 +170,7 @@ export function ReconciliationModal({
           <div style={{ fontSize: '15px', fontWeight: 500, marginBottom: '4px' }}>
             Library changes detected
           </div>
-          <div style={{ fontSize: '12px', color: '#555' }}>
+          <div style={{ fontSize: '12px', color: '#9a9ab0' }}>
             {pending.length > 0
               ? `${pending.length} change${pending.length !== 1 ? 's' : ''} need your review`
               : 'All changes resolved'}
@@ -177,13 +178,13 @@ export function ReconciliationModal({
         </div>
 
         {loading && (
-          <div style={{ padding: '24px', textAlign: 'center', color: '#444', fontSize: '13px' }}>
+          <div style={{ padding: '24px', textAlign: 'center', color: '#808096', fontSize: '13px' }}>
             Loading changes...
           </div>
         )}
 
         {!loading && changes.length === 0 && (
-          <div style={{ padding: '24px', textAlign: 'center', color: '#444', fontSize: '13px' }}>
+          <div style={{ padding: '24px', textAlign: 'center', color: '#808096', fontSize: '13px' }}>
             No pending changes
           </div>
         )}
@@ -195,7 +196,7 @@ export function ReconciliationModal({
             {heldFiles.length > 0 && (
               <Section title="Which track is this?" icon="?" color="#c9a227" count={heldPending}>
                 <div
-                  style={{ fontSize: '11px', color: '#666', lineHeight: 1.5, marginBottom: '4px' }}
+                  style={{ fontSize: '11px', color: '#9a9ab0', lineHeight: 1.5, marginBottom: '4px' }}
                 >
                   These files probably match a missing track (same ISRC or recording ID), but more
                   than one could fit, or the length differs. Nothing was imported or linked. Pick
@@ -224,7 +225,7 @@ export function ReconciliationModal({
                         accepting={accepting === change.id}
                         acceptLabel="This one"
                         description={
-                          <span style={{ color: '#555' }}>was at {shortPath(change.old_path)}</span>
+                          <span style={{ color: '#9a9ab0' }}>was at {shortPath(change.old_path)}</span>
                         }
                       />
                     ))}
@@ -258,7 +259,7 @@ export function ReconciliationModal({
                     accepting={accepting === change.id}
                     description={
                       <span>
-                        <span style={{ color: '#555' }}>{shortPath(change.old_path)}</span>
+                        <span style={{ color: '#9a9ab0' }}>{shortPath(change.old_path)}</span>
                         <ChevronRight size={11} style={{ verticalAlign: '-2px', margin: '0 6px' }} />
                         <span style={{ color: '#c0c0d8' }}>{shortPath(change.new_path)}</span>
                       </span>
@@ -299,7 +300,7 @@ export function ReconciliationModal({
                     onIgnore={ignore}
                     accepting={accepting === change.id}
                     description={
-                      <span style={{ color: '#555' }}>
+                      <span style={{ color: '#9a9ab0' }}>
                         {shortPath(change.old_path)}
                       </span>
                     }
@@ -325,7 +326,7 @@ export function ReconciliationModal({
               size="sm"
               onClick={ignoreAll}
               className="text-xs"
-              style={{ color: '#555' }}
+              style={{ color: '#9a9ab0' }}
             >
               Ignore all
             </Button>
@@ -407,8 +408,8 @@ function Section({
           {title}
         </span>
         <Badge variant="outline" style={{
-          fontSize: '10px', padding: '0 5px',
-          background: color + '22', color, borderColor: color + '44',
+          fontSize: '10px', padding: '0 9px',
+          ...solidPill(color), fontWeight: 700,
         }}>
           {count}
         </Badge>
@@ -503,7 +504,7 @@ function ChangeRow({
                 background: 'none',
                 border: '0.5px solid #333',
                 borderRadius: '4px',
-                color: '#555',
+                color: '#9a9ab0',
                 fontSize: '11px',
                 padding: '3px 8px',
                 cursor: 'pointer'
@@ -530,7 +531,7 @@ function ChangeRow({
           </button>
         </div>
       ) : (
-        <span style={{ fontSize: '11px', color: '#444' }}>
+        <span style={{ fontSize: '11px', color: '#808096' }}>
           {change.change_type === 'possible_relink'
             ? change.status === 'accepted'
               ? 'linked'

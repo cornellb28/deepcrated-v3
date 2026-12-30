@@ -14,6 +14,7 @@ import { useLibraryStore } from '../store/useLibraryStore'
 import { queueStageWrite } from '../lib/stageCommit'
 import { cycleHint, nextStageId, stageById, STAGE_NOUN } from '../lib/stages'
 import { displayColor } from '../lib/legacyColor'
+import { PILL_TEXT, solidPill } from '../lib/pill'
 
 type StageVariant = 'pill' | 'inline'
 type StageSize = 'sm' | 'md'
@@ -78,10 +79,11 @@ export function StageCycler({
   const chrome: React.CSSProperties =
     variant === 'pill'
       ? {
-          background: color + '22',
-          border: `0.5px solid ${color}44`,
-          borderRadius: '4px',
-          padding: size === 'md' ? '3px 9px' : '2px 7px'
+          ...solidPill(color),
+          borderWidth: '1px',
+          borderStyle: 'solid',
+          borderRadius: '999px',
+          padding: size === 'md' ? '4px 12px 4px 10px' : '2px 9px 2px 8px'
         }
       : {
           background: 'none',
@@ -106,7 +108,9 @@ export function StageCycler({
           width: dot,
           height: dot,
           borderRadius: '50%',
-          background: color,
+          // On the solid pill the dot is white like the text, or it would
+          // vanish into the fill.
+          background: variant === 'pill' ? PILL_TEXT : color,
           flexShrink: 0,
           transition: 'background 0.12s ease'
         }}
@@ -114,8 +118,8 @@ export function StageCycler({
       <span
         style={{
           fontSize,
-          color: variant === 'pill' ? color : '#6a6a80',
-          fontWeight: variant === 'pill' ? 500 : 400,
+          color: variant === 'pill' ? PILL_TEXT : '#9a9ab0',
+          fontWeight: variant === 'pill' ? 700 : 400,
           whiteSpace: 'nowrap'
         }}
       >

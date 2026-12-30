@@ -384,7 +384,7 @@ export function MoveToModal({
           <div
             style={{
               fontSize: '11px',
-              color: '#5a5a70',
+              color: '#9a9ab0',
               marginTop: '3px',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -406,7 +406,7 @@ export function MoveToModal({
                 left: '9px',
                 top: '50%',
                 transform: 'translateY(-50%)',
-                color: '#444',
+                color: '#808096',
                 pointerEvents: 'none'
               }}
             />
@@ -449,7 +449,7 @@ export function MoveToModal({
           }}
         >
           {loading && (
-            <div style={{ padding: '24px', fontSize: '11px', color: '#444', textAlign: 'center' }}>
+            <div style={{ padding: '24px', fontSize: '11px', color: '#808096', textAlign: 'center' }}>
               Reading folders…
             </div>
           )}
@@ -459,7 +459,7 @@ export function MoveToModal({
               style={{
                 padding: '24px 12px',
                 fontSize: '11px',
-                color: '#4a4a5c',
+                color: '#808096',
                 textAlign: 'center',
                 lineHeight: 1.6
               }}
@@ -533,14 +533,14 @@ export function MoveToModal({
               style={{
                 padding: '24px 12px',
                 fontSize: '11px',
-                color: '#4a4a5c',
+                color: '#808096',
                 textAlign: 'center',
                 lineHeight: 1.6
               }}
             >
               No folder matches “{query.trim()}”.
               <br />
-              <span style={{ color: '#3a3a48' }}>
+              <span style={{ color: '#808096' }}>
                 Deeply nested folders are only searched once you open them.
               </span>
             </div>
@@ -603,12 +603,12 @@ export function MoveToModal({
                       border: 'none',
                       padding: 0,
                       fontSize: '10px',
-                      color: '#6a6a80',
+                      color: '#9a9ab0',
                       cursor: 'pointer',
                       flexShrink: 0
                     }}
                     onMouseEnter={(e) => (e.currentTarget.style.color = '#7fe3ab')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = '#6a6a80')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = '#9a9ab0')}
                   >
                     <FolderPlus size={11} />
                     New subfolder
@@ -660,7 +660,7 @@ export function MoveToModal({
                   </Button>
                 </div>
               ) : (
-                <div style={{ fontSize: '10px', color: crossDevice ? '#d8b87a' : '#4a4a5c' }}>
+                <div style={{ fontSize: '10px', color: crossDevice ? '#d8b87a' : '#808096' }}>
                   {crossDevice
                     ? `Different drive — ${formatBytes(crossDevice.bytes) || 'these files'} will be copied across, which takes time.`
                     : 'Same drive — moves instantly.'}
@@ -668,7 +668,7 @@ export function MoveToModal({
               )}
             </>
           ) : (
-            <div style={{ fontSize: '11px', color: '#4a4a5c' }}>
+            <div style={{ fontSize: '11px', color: '#808096' }}>
               Pick a destination folder. You can add a subfolder once one is picked.
             </div>
           )}
@@ -686,7 +686,7 @@ export function MoveToModal({
             flexShrink: 0
           }}
         >
-          <Button variant="ghost" size="sm" className="text-xs" onClick={onClose} style={{ color: '#6a6a80' }}>
+          <Button variant="ghost" size="sm" className="text-xs" onClick={onClose} style={{ color: '#9a9ab0' }}>
             Cancel
           </Button>
           <Button
@@ -697,7 +697,7 @@ export function MoveToModal({
             onClick={() => void commitMove()}
             style={{
               borderColor: selectedPath ? ACCENT : '#252535',
-              color: selectedPath ? '#7fe3ab' : '#3f3f4e'
+              color: selectedPath ? '#7fe3ab' : '#808096'
             }}
           >
             {moving
@@ -723,7 +723,7 @@ function SectionLabel({ icon, text }: { icon: React.ReactNode; text: string }): 
         fontSize: '9px',
         letterSpacing: '0.8px',
         textTransform: 'uppercase',
-        color: '#3f3f4e'
+        color: '#808096'
       }}
     >
       {icon}
@@ -777,7 +777,7 @@ function Row({
         paddingLeft: `${8 + depth * 14}px`,
         borderRadius: '6px',
         fontSize: '12px',
-        color: disabled ? '#4a4a5c' : selected ? '#e8e8f0' : '#c0c0d8',
+        color: disabled ? '#808096' : selected ? '#e8e8f0' : '#c0c0d8',
         cursor: disabled ? 'default' : 'pointer',
         background,
         border: selected ? `0.5px solid ${ACCENT}` : '0.5px solid transparent'
@@ -801,7 +801,7 @@ function Row({
           background: 'none',
           border: 'none',
           padding: 0,
-          color: '#4a4a60',
+          color: '#808096',
           cursor: expandable ? 'pointer' : 'default',
           visibility: expandable ? 'visible' : 'hidden'
         }}
@@ -833,7 +833,7 @@ function Row({
             style={{
               display: 'block',
               fontSize: '9px',
-              color: '#3f3f4e',
+              color: '#808096',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap'
@@ -844,9 +844,9 @@ function Row({
         )}
       </span>
 
-      {loading && <span style={{ fontSize: '9px', color: '#4a4a5c', flexShrink: 0 }}>…</span>}
+      {loading && <span style={{ fontSize: '9px', color: '#808096', flexShrink: 0 }}>…</span>}
       {badge && (
-        <span style={{ fontSize: '9px', color: '#4a4a5c', flexShrink: 0 }}>{badge}</span>
+        <span style={{ fontSize: '9px', color: '#808096', flexShrink: 0 }}>{badge}</span>
       )}
     </div>
   )

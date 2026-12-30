@@ -129,7 +129,7 @@ export function ImportDropzone({ onImportFolder, onImportFiles, disabled = false
         {/* Icon */}
         <span style={{
           fontSize: '14px',
-          color: dragging ? '#7fe3ab' : '#555',
+          color: dragging ? '#7fe3ab' : '#9a9ab0',
           transition: 'color 0.15s',
         }}>
           {dragging ? <ChevronDown size={14} tone="success" style={{ display: 'block' }} /> : '⊕'}
@@ -140,7 +140,7 @@ export function ImportDropzone({ onImportFolder, onImportFiles, disabled = false
           <div style={{
             fontSize: '11px',
             fontWeight: 500,
-            color: dragging ? '#7fe3ab' : disabled ? '#444' : '#c0c0d8',
+            color: dragging ? '#7fe3ab' : disabled ? '#808096' : '#c0c0d8',
             transition: 'color 0.15s',
           }}>
             {disabled
@@ -150,7 +150,7 @@ export function ImportDropzone({ onImportFolder, onImportFiles, disabled = false
                 : 'Import music'}
           </div>
           {!disabled && !dragging && (
-            <div style={{ fontSize: '9px', color: '#444', marginTop: '1px' }}>
+            <div style={{ fontSize: '9px', color: '#808096', marginTop: '1px' }}>
               Drop folder or files · click to browse
             </div>
           )}
@@ -160,7 +160,7 @@ export function ImportDropzone({ onImportFolder, onImportFiles, disabled = false
         {!disabled && !dragging && (
           <span style={{
             fontSize: '10px',
-            color: '#444',
+            color: '#808096',
             transform: open ? 'rotate(180deg)' : 'none',
             transition: 'transform 0.15s',
           }}>
@@ -197,7 +197,7 @@ export function ImportDropzone({ onImportFolder, onImportFiles, disabled = false
               <div style={{ fontSize: '12px', color: '#c0c0d8', fontWeight: 500 }}>
                 Import folder
               </div>
-              <div style={{ fontSize: '10px', color: '#444', marginTop: '1px' }}>
+              <div style={{ fontSize: '10px', color: '#808096', marginTop: '1px' }}>
                 Scans all audio files recursively
               </div>
             </div>
@@ -216,7 +216,7 @@ export function ImportDropzone({ onImportFolder, onImportFiles, disabled = false
               <div style={{ fontSize: '12px', color: '#c0c0d8', fontWeight: 500 }}>
                 Add files
               </div>
-              <div style={{ fontSize: '10px', color: '#444', marginTop: '1px' }}>
+              <div style={{ fontSize: '10px', color: '#808096', marginTop: '1px' }}>
                 Pick individual tracks
               </div>
             </div>

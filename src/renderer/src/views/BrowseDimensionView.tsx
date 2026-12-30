@@ -380,7 +380,7 @@ function ValueRow({
       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {value.label}
       </span>
-      <span style={{ fontSize: '11px', color: '#555', flexShrink: 0 }}>
+      <span style={{ fontSize: '11px', color: '#9a9ab0', flexShrink: 0 }}>
         {value.count.toLocaleString()}
       </span>
     </button>
@@ -392,7 +392,7 @@ function chip(active: boolean): React.CSSProperties {
     background: active ? '#4ed58a22' : 'none',
     border: `0.5px solid ${active ? '#4ed58a88' : '#252535'}`,
     borderRadius: '999px',
-    color: active ? '#7fe3ab' : '#666',
+    color: active ? '#7fe3ab' : '#9a9ab0',
     fontSize: '11px',
     padding: '4px 10px',
     cursor: 'pointer',

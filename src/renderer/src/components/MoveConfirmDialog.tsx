@@ -64,7 +64,7 @@ export function MoveConfirmDialog({
         {/* Description */}
         <div style={{
           fontSize: '12px',
-          color: '#555',
+          color: '#9a9ab0',
           textAlign: 'center',
           marginBottom: '20px',
           lineHeight: 1.5
@@ -102,7 +102,7 @@ export function MoveConfirmDialog({
               <span style={{ color: '#0e0e12', fontSize: '10px' }}>✓</span>
             )}
           </div>
-          <span style={{ fontSize: '12px', color: '#555' }}>
+          <span style={{ fontSize: '12px', color: '#9a9ab0' }}>
             Don&apos;t ask me again
           </span>
         </div>
@@ -114,7 +114,7 @@ export function MoveConfirmDialog({
             size="sm"
             onClick={onCancel}
             className="flex-1 text-xs"
-            style={{ color: '#555' }}
+            style={{ color: '#9a9ab0' }}
           >
             Cancel
           </Button>

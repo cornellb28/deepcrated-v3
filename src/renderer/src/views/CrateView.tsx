@@ -267,7 +267,7 @@ export function CrateView({ crateId }: CrateViewProps): React.JSX.Element {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#333',
+          color: '#808096',
           fontSize: '13px'
         }}
       >
@@ -298,11 +298,11 @@ export function CrateView({ crateId }: CrateViewProps): React.JSX.Element {
           style={{ flexShrink: 0 }}
         />
         <span style={{ fontSize: '14px', fontWeight: 500, color: '#e8e8f0' }}>{crate.name}</span>
-        <span style={{ fontSize: '12px', color: '#555' }}>
+        <span style={{ fontSize: '12px', color: '#9a9ab0' }}>
           {orderedTracks.length} track{orderedTracks.length !== 1 ? 's' : ''}
         </span>
         {lastExportedLabel && (
-          <span style={{ fontSize: '11px', color: '#444' }}>Last exported {lastExportedLabel}</span>
+          <span style={{ fontSize: '11px', color: '#808096' }}>Last exported {lastExportedLabel}</span>
         )}
 
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -363,7 +363,7 @@ export function CrateView({ crateId }: CrateViewProps): React.JSX.Element {
                   gap: '3px',
                   background: 'none',
                   border: 'none',
-                  color: active ? '#7fe3ab' : '#555',
+                  color: active ? '#7fe3ab' : '#9a9ab0',
                   fontSize: '10px',
                   fontWeight: 500,
                   letterSpacing: '0.5px',
@@ -392,7 +392,7 @@ export function CrateView({ crateId }: CrateViewProps): React.JSX.Element {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#333',
+            color: '#808096',
             fontSize: '13px'
           }}
         >
@@ -405,7 +405,7 @@ export function CrateView({ crateId }: CrateViewProps): React.JSX.Element {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#333',
+            color: '#808096',
             fontSize: '13px'
           }}
         >

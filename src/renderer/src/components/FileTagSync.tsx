@@ -78,7 +78,7 @@ export function FileTagSync(): React.JSX.Element {
     setJobId(res.jobId)
   }
 
-  const muted = { fontSize: '11px', color: '#666', lineHeight: 1.6 } as const
+  const muted = { fontSize: '11px', color: '#9a9ab0', lineHeight: 1.6 } as const
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -161,7 +161,7 @@ export function FileTagSync(): React.JSX.Element {
             <div key={t.trackId} style={{ padding: '4px 0', borderBottom: '0.5px solid #1a1a24' }}>
               <div style={{ fontSize: '11px', color: '#c0c0d8' }}>{t.title}</div>
               {t.differences.map((d) => (
-                <div key={d.field} style={{ fontSize: '10px', color: '#666', paddingLeft: '8px' }}>
+                <div key={d.field} style={{ fontSize: '10px', color: '#9a9ab0', paddingLeft: '8px' }}>
                   {FIELD_LABELS[d.field] ?? d.field}: <s>{d.inFile || '(empty)'}</s>{' '}
                   <ChevronRight size={10} style={{ verticalAlign: '-1px' }} />{' '}
                   <span style={{ color: '#7fe3ab' }}>{d.deepcrated}</span>

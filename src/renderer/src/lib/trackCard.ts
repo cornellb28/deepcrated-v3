@@ -87,7 +87,7 @@ export function trackStats(track: {
   const duration = trackDuration(track)
   if (duration) stats.push({ value: duration, label: 'TIME', color: '#8a8aa0' })
   const format = fileFormat(track.filepath)
-  if (format) stats.push({ value: format, label: 'FILE', color: '#6a6a80' })
+  if (format) stats.push({ value: format, label: 'FILE', color: '#9a9ab0' })
   return stats
 }
 

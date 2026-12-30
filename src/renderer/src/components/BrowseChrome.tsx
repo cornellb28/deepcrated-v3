@@ -41,7 +41,7 @@ export function Shell({
           Browse by {dimension.label}
         </h1>
         {summary && (
-          <span style={{ marginLeft: 'auto', fontSize: '12px', color: '#555' }}>{summary}</span>
+          <span style={{ marginLeft: 'auto', fontSize: '12px', color: '#9a9ab0' }}>{summary}</span>
         )}
       </div>
       {children}
@@ -73,7 +73,7 @@ export function Message({
       }}
     >
       <span style={{ fontSize: '14px', color: '#8a8a9a' }}>{title}</span>
-      <span style={{ fontSize: '12px', color: '#555', maxWidth: '420px' }}>{detail}</span>
+      <span style={{ fontSize: '12px', color: '#9a9ab0', maxWidth: '420px' }}>{detail}</span>
       {action}
     </div>
   )
@@ -83,7 +83,7 @@ const backButtonStyle: React.CSSProperties = {
   background: 'none',
   border: '0.5px solid #252535',
   borderRadius: '6px',
-  color: '#555',
+  color: '#9a9ab0',
   fontSize: '12px',
   cursor: 'pointer',
   padding: '4px 10px',

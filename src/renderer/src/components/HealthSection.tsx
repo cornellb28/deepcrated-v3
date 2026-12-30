@@ -153,7 +153,7 @@ export function HealthSection(): React.JSX.Element {
             fontWeight: 500,
             letterSpacing: '0.8px',
             textTransform: 'uppercase',
-            color: '#444'
+            color: '#808096'
           }}
         >
           Crate health
@@ -175,7 +175,7 @@ export function HealthSection(): React.JSX.Element {
       </div>
 
       {failed && !summary && (
-        <div style={{ fontSize: '12px', color: '#555', marginBottom: '24px' }}>
+        <div style={{ fontSize: '12px', color: '#9a9ab0', marginBottom: '24px' }}>
           Could not read crate health.
         </div>
       )}
@@ -223,7 +223,7 @@ export function HealthSection(): React.JSX.Element {
                 <div
                   style={{
                     fontSize: '12px',
-                    color: isOpen ? '#c0c0d8' : '#555',
+                    color: isOpen ? '#c0c0d8' : '#9a9ab0',
                     textAlign: 'left',
                     flex: 1
                   }}
@@ -235,7 +235,7 @@ export function HealthSection(): React.JSX.Element {
                     aria-hidden
                     style={{
                       fontSize: '10px',
-                      color: isOpen ? '#ba7517' : '#3a3a48',
+                      color: isOpen ? '#ba7517' : '#808096',
                       transform: isOpen ? 'rotate(180deg)' : 'none',
                       transition: 'transform 0.15s ease, color 0.15s ease',
                       flexShrink: 0
@@ -301,7 +301,7 @@ export function HealthSection(): React.JSX.Element {
               <div style={{ fontSize: '12px', color: '#c0c0d8' }}>
                 {openCheck.count.toLocaleString()} · {openCheck.label.toLowerCase()}
               </div>
-              <div style={{ fontSize: '11px', color: '#555', marginTop: '3px' }}>
+              <div style={{ fontSize: '11px', color: '#9a9ab0', marginTop: '3px' }}>
                 {openCheck.hint}
               </div>
             </div>
@@ -333,7 +333,7 @@ export function HealthSection(): React.JSX.Element {
                 background: 'none',
                 border: '0.5px solid #252535',
                 borderRadius: '6px',
-                color: '#555',
+                color: '#9a9ab0',
                 fontSize: '11px',
                 cursor: 'pointer',
                 padding: '4px 10px',
@@ -408,7 +408,7 @@ export function HealthSection(): React.JSX.Element {
                 padding: '10px 14px',
                 borderTop: '0.5px solid #1e1e2a',
                 fontSize: '11px',
-                color: '#444'
+                color: '#808096'
               }}
             >
               Showing the first {PANEL_LIMIT} of {queueTracks.length.toLocaleString()} — Select all

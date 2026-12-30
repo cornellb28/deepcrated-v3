@@ -51,7 +51,7 @@ export function ArtistCleanSettings(): React.JSX.Element {
           <div id="artist-clean-label" style={{ fontSize: '12px', color: '#c0c0d8' }}>
             Auto-clean on import
           </div>
-          <div style={{ fontSize: '11px', color: '#555', lineHeight: 1.6, marginTop: '2px' }}>
+          <div style={{ fontSize: '11px', color: '#9a9ab0', lineHeight: 1.6, marginTop: '2px' }}>
             Names that match an artist you already have (differing only in case, punctuation or a
             leading &quot;The&quot;) are changed to match, in the file too. Anything less certain is
             offered for review instead.
@@ -78,7 +78,7 @@ export function ArtistCleanSettings(): React.JSX.Element {
           <div id="artist-suggest-label" style={{ fontSize: '12px', color: '#c0c0d8' }}>
             Suggest only
           </div>
-          <div style={{ fontSize: '11px', color: '#555', lineHeight: 1.6, marginTop: '2px' }}>
+          <div style={{ fontSize: '11px', color: '#9a9ab0', lineHeight: 1.6, marginTop: '2px' }}>
             Never change anything automatically. Every suggestion waits for you in Review.
           </div>
         </div>

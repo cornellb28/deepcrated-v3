@@ -158,7 +158,7 @@ export function FolderCard({
         >
           {name}
         </div>
-        <div style={{ fontSize: '11px', color: '#555' }}>{countLabel}</div>
+        <div style={{ fontSize: '11px', color: '#9a9ab0' }}>{countLabel}</div>
       </div>
     </div>
   )

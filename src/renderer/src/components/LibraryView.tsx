@@ -162,7 +162,7 @@ export function LibraryView(): React.JSX.Element {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#333',
+          color: '#808096',
           fontSize: '14px'
         }}
       >
@@ -215,7 +215,7 @@ export function LibraryView(): React.JSX.Element {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#333',
+              color: '#808096',
               fontSize: '14px'
             }}
           >

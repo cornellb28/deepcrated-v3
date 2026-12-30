@@ -7,6 +7,7 @@ import { BrowseCard } from '../components/BrowseCard'
 import { BROWSE_CARD_COLORS } from '../lib/browse/cardStyle'
 import { TagBadge } from '../components/TagBadge'
 import { ChevronRight } from '@renderer/components/icons'
+import { solidPill } from '../lib/pill'
 
 
 interface DashboardStats {
@@ -150,7 +151,7 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
           {
             label: 'Missing files',
             value: stats.missing.toLocaleString(),
-            color: stats.missing > 0 ? '#d85a30' : '#555',
+            color: stats.missing > 0 ? '#d85a30' : '#9a9ab0',
           },
           {
             label: 'Total duration',
@@ -169,7 +170,7 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
           >
             <div style={{
               fontSize: '11px',
-              color: '#444',
+              color: '#808096',
               marginBottom: '6px',
               fontWeight: 500,
               letterSpacing: '0.6px',
@@ -186,7 +187,7 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
               {metric.value}
             </div>
             {metric.sub && (
-              <div style={{ fontSize: '11px', color: '#555', marginTop: '4px' }}>
+              <div style={{ fontSize: '11px', color: '#9a9ab0', marginTop: '4px' }}>
                 {metric.sub} complete
               </div>
             )}
@@ -227,7 +228,7 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
           padding: '16px',
           marginBottom: '24px',
           fontSize: '12px',
-          color: '#555',
+          color: '#9a9ab0',
         }}>
           No genres tagged yet
         </div>
@@ -255,7 +256,7 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
         <div
           style={{
             fontSize: '10px',
-            color: '#5a5a70',
+            color: '#9a9ab0',
             marginTop: '-16px',
             marginBottom: '24px',
             lineHeight: 1.5
@@ -288,13 +289,13 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
             fontWeight: 500,
             letterSpacing: '0.6px',
             textTransform: 'uppercase',
-            color: '#444',
+            color: '#808096',
             marginBottom: '12px',
           }}>
             Most used tags
           </div>
           {stats.topTags.length === 0 ? (
-            <div style={{ fontSize: '12px', color: '#333' }}>
+            <div style={{ fontSize: '12px', color: '#808096' }}>
               No tags applied yet
             </div>
           ) : (
@@ -305,7 +306,7 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                 >
                   <TagBadge tag={tag} />
-                  <span style={{ fontSize: '10px', color: '#444' }}>{count}</span>
+                  <span style={{ fontSize: '10px', color: '#808096' }}>{count}</span>
                 </span>
               ))}
             </div>
@@ -327,7 +328,7 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
               background: 'none',
               border: '0.5px solid #252535',
               borderRadius: '5px',
-              color: '#6a6a80',
+              color: '#9a9ab0',
               fontSize: '10px',
               letterSpacing: '0.3px',
               padding: '3px 10px',
@@ -341,7 +342,7 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
               e.currentTarget.style.borderColor = '#1f4a33'
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.color = '#6a6a80'
+              e.currentTarget.style.color = '#9a9ab0'
               e.currentTarget.style.borderColor = '#252535'
             }}
           >
@@ -401,7 +402,7 @@ function SectionTitle({
         fontWeight: 500,
         letterSpacing: '0.8px',
         textTransform: 'uppercase',
-        color: '#444',
+        color: '#808096',
       }}>
         {children}
       </span>
@@ -438,7 +439,7 @@ function RecentTrackRow({
       {/* Track number */}
       <span style={{
         fontSize: '11px',
-        color: '#333',
+        color: '#808096',
         minWidth: '20px',
         textAlign: 'right',
       }}>
@@ -464,7 +465,7 @@ function RecentTrackRow({
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         ) : (
-          <span style={{ fontSize: '14px', color: '#333' }}>♪</span>
+          <span style={{ fontSize: '14px', color: '#808096' }}>♪</span>
         )}
       </div>
 
@@ -482,7 +483,7 @@ function RecentTrackRow({
         </div>
         <div style={{
           fontSize: '11px',
-          color: '#555',
+          color: '#9a9ab0',
           whiteSpace: 'nowrap',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
@@ -496,9 +497,8 @@ function RecentTrackRow({
         {track.bpm && (
           <Badge variant="outline" style={{
             fontSize: '10px',
-            background: '#1a2535',
-            color: '#5d9fd8',
-            borderColor: '#1a2535',
+            ...solidPill('#5d9fd8'),
+            fontWeight: 700,
           }}>
             {track.bpm}
           </Badge>
@@ -506,9 +506,8 @@ function RecentTrackRow({
         {track.key_camelot && (
           <Badge variant="outline" style={{
             fontSize: '10px',
-            background: '#1a2830',
-            color: '#3db88a',
-            borderColor: '#1a2830',
+            ...solidPill('#3db88a'),
+            fontWeight: 700,
           }}>
             {track.key_camelot}
           </Badge>
@@ -518,7 +517,7 @@ function RecentTrackRow({
       {/* Added date */}
       <span style={{
         fontSize: '11px',
-        color: '#333',
+        color: '#808096',
         flexShrink: 0
       }}>
         {new Date(track.added_at).toLocaleDateString('en-US', {

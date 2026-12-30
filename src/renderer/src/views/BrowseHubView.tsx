@@ -36,7 +36,7 @@ export function BrowseHubView(): React.JSX.Element {
     return (
       <div style={centered}>
         <span style={{ fontSize: '14px', color: '#8a8a9a' }}>Your library is empty</span>
-        <span style={{ fontSize: '12px', color: '#555' }}>
+        <span style={{ fontSize: '12px', color: '#9a9ab0' }}>
           Import some music, then browse it by genre, tag or artist.
         </span>
       </div>
@@ -48,7 +48,7 @@ export function BrowseHubView(): React.JSX.Element {
       <h1 style={{ fontSize: '20px', fontWeight: 500, color: '#e8e8f0', margin: '0 0 6px' }}>
         Browse all
       </h1>
-      <p style={{ fontSize: '12px', color: '#555', margin: '0 0 20px' }}>
+      <p style={{ fontSize: '12px', color: '#9a9ab0', margin: '0 0 20px' }}>
         Pick a way to explore your library.
       </p>
 

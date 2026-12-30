@@ -11,7 +11,8 @@
 
 const LEGACY_TO_BRAND: Record<string, string> = {
   '#7f77dd': '#4ed58a', // old brand purple: crate default, seeded genre tags, Gig ready
-  '#534ab7': '#2f9e62' // old dark purple: seeded "Dubstep" tag
+  '#534ab7': '#2f9e62', // old dark purple: seeded "Dubstep" tag
+  '#9b8ed4': '#7fe3ab' // old light purple, still saved on some tags
 }
 
 export function displayColor(color: string): string

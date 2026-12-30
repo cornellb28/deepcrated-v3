@@ -70,7 +70,7 @@ export function BrowseTrackListView({ dimension, valueKey, label }: Props): Reac
       >
         <BackButton onClick={back}>{dimension.label}</BackButton>
         <h1 style={{ fontSize: '13px', fontWeight: 500, color: '#e8e8f0', margin: 0 }}>{label}</h1>
-        <span style={{ marginLeft: 'auto', fontSize: '12px', color: '#555' }}>
+        <span style={{ marginLeft: 'auto', fontSize: '12px', color: '#9a9ab0' }}>
           {visible.length.toLocaleString()} track{visible.length !== 1 ? 's' : ''}
         </span>
       </div>

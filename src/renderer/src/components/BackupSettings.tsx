@@ -7,7 +7,7 @@ import { formatBytes } from '../lib/folderTree'
 // Settings > Backup. Daily copies of the library, Back up now, the list of
 // copies, and restoring one (with undo). Nothing here changes a music file.
 
-const muted: React.CSSProperties = { fontSize: '11px', color: '#555', lineHeight: 1.6 }
+const muted: React.CSSProperties = { fontSize: '11px', color: '#9a9ab0', lineHeight: 1.6 }
 const warn = '#ba7517'
 
 const panel: React.CSSProperties = {
@@ -150,8 +150,8 @@ function RestoreConfirm({
             <thead>
               <tr>
                 <th />
-                <th style={{ ...cell, color: '#555', textAlign: 'right' }}>Backup</th>
-                <th style={{ ...cell, color: '#555', textAlign: 'right' }}>Now</th>
+                <th style={{ ...cell, color: '#9a9ab0', textAlign: 'right' }}>Backup</th>
+                <th style={{ ...cell, color: '#9a9ab0', textAlign: 'right' }}>Now</th>
               </tr>
             </thead>
             <tbody>
@@ -442,7 +442,7 @@ export function BackupSettings(): React.JSX.Element {
       </div>
 
       {outcome && (
-        <div style={{ ...muted, color: outcome.warn ? warn : '#555' }}>{outcome.text}</div>
+        <div style={{ ...muted, color: outcome.warn ? warn : '#9a9ab0' }}>{outcome.text}</div>
       )}
 
       <div>
@@ -466,11 +466,11 @@ export function BackupSettings(): React.JSX.Element {
                 <div>
                   <div style={{ fontSize: '12px', color: '#e8e8f0' }}>
                     {formatWhen(b.createdAt)}
-                    <span style={{ color: '#555', marginLeft: '8px', fontSize: '11px' }}>
+                    <span style={{ color: '#9a9ab0', marginLeft: '8px', fontSize: '11px' }}>
                       {KIND_LABEL[b.kind]}
                     </span>
                   </div>
-                  <div style={{ fontSize: '11px', color: '#555', marginTop: '2px' }}>
+                  <div style={{ fontSize: '11px', color: '#9a9ab0', marginTop: '2px' }}>
                     {plural(b.tracks, 'track')} · {plural(b.crates, 'crate')} ·{' '}
                     {formatBytes(b.bytes)}
                   </div>

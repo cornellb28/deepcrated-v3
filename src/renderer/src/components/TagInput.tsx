@@ -4,6 +4,7 @@ import { useLibraryStore } from '../store/useLibraryStore'
 import { Badge } from './ui/badge'
 import { fieldToMetaKey, withTrackIdentity } from '../lib/tagMeta'
 import { displayColor } from '../lib/legacyColor'
+import { PILL_TEXT, solidPill } from '../lib/pill'
 
 interface TagInputProps {
   trackId: number
@@ -208,7 +209,7 @@ export function TagInput({ trackId, field, label, color = '#4ed58a' }: TagInputP
         fontWeight: 500,
         letterSpacing: '0.8px',
         textTransform: 'uppercase',
-        color: '#444',
+        color: '#808096',
         marginBottom: '6px'
       }}>
         {label}
@@ -227,11 +228,9 @@ export function TagInput({ trackId, field, label, color = '#4ed58a' }: TagInputP
               key={tag.id}
               variant="outline"
               style={{
-                background: displayColor(tag.color) + '22',
-                color: displayColor(tag.color),
-                borderColor: displayColor(tag.color) + '44',
+                ...solidPill(displayColor(tag.color)),
                 fontSize: '11px',
-                fontWeight: 500,
+                fontWeight: 700,
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '4px',
@@ -247,7 +246,7 @@ export function TagInput({ trackId, field, label, color = '#4ed58a' }: TagInputP
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: displayColor(tag.color),
+                  color: PILL_TEXT,
                   cursor: 'pointer',
                   padding: '0 2px',
                   fontSize: '12px',

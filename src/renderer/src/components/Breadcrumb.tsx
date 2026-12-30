@@ -70,7 +70,7 @@ export function Breadcrumb({
                 border: 'none',
                 padding: '0',
                 fontSize: '12px',
-                color: isLast ? '#e8e8f0' : '#555',
+                color: isLast ? '#e8e8f0' : '#9a9ab0',
                 cursor: isLast ? 'default' : 'pointer',
                 fontFamily: 'inherit',
                 fontWeight: isLast ? 500 : 400,
@@ -84,7 +84,7 @@ export function Breadcrumb({
                 if (!isLast) e.currentTarget.style.color = '#7fe3ab'
               }}
               onMouseLeave={(e) => {
-                if (!isLast) e.currentTarget.style.color = '#555'
+                if (!isLast) e.currentTarget.style.color = '#9a9ab0'
               }}
             >
               {isHome && <span style={{ fontSize: '11px' }}>⌂</span>}
@@ -95,7 +95,7 @@ export function Breadcrumb({
             {!isLast && (
               <span
                 style={{
-                  color: '#333',
+                  color: '#808096',
                   fontSize: '11px',
                   userSelect: 'none'
                 }}

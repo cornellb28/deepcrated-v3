@@ -87,17 +87,17 @@ export function NotificationBell(): React.JSX.Element {
           borderRadius: '6px',
           background: 'none',
           border: 'none',
-          color: has ? ACCENT : '#444',
+          color: has ? ACCENT : '#808096',
           cursor: 'pointer',
           fontFamily: 'inherit',
           flexShrink: 0,
           transition: 'color 0.12s ease'
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.color = has ? ACCENT : '#777'
+          e.currentTarget.style.color = has ? ACCENT : '#9a9ab0'
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.color = has ? ACCENT : '#444'
+          e.currentTarget.style.color = has ? ACCENT : '#808096'
         }}
       >
         <Bell size={15} />

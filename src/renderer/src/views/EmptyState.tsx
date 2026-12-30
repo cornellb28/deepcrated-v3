@@ -84,7 +84,7 @@ export function EmptyState({
           <p
             style={{
               fontSize: '14px',
-              color: '#555',
+              color: '#9a9ab0',
               marginBottom: '40px',
               maxWidth: '340px',
               lineHeight: 1.6
@@ -130,7 +130,7 @@ export function EmptyState({
                 >
                   {f.label}
                 </div>
-                <div style={{ fontSize: '11px', color: '#444' }}>{f.desc}</div>
+                <div style={{ fontSize: '11px', color: '#808096' }}>{f.desc}</div>
               </div>
             ))}
           </div>
@@ -157,7 +157,7 @@ export function EmptyState({
           <p
             style={{
               fontSize: '11px',
-              color: '#333',
+              color: '#808096',
               marginTop: '12px'
             }}
           >

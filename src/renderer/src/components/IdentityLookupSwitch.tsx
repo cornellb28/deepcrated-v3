@@ -52,7 +52,7 @@ export function IdentityLookupSwitch(): React.JSX.Element {
         <div id="identity-lookup-label" style={{ fontSize: '12px', color: '#c0c0d8' }}>
           Identify tracks online
         </div>
-        <div style={{ fontSize: '11px', color: '#555', lineHeight: 1.6, marginTop: '2px' }}>
+        <div style={{ fontSize: '11px', color: '#9a9ab0', lineHeight: 1.6, marginTop: '2px' }}>
           {available ? IDENTITY_LOOKUP_COPY : 'Not available in this build.'}
         </div>
       </div>

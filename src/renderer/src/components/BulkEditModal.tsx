@@ -14,6 +14,7 @@ import { reanalyzeTrack } from '../lib/reanalyze'
 import { flushStageWrites } from '../lib/stageCommit'
 import { STAGE_NOUN } from '../lib/stages'
 import { DefaultArtwork } from './DefaultArtwork'
+import { solidPill } from '../lib/pill'
 
 // ─── Types ───────────────────────────────────────────────
 
@@ -526,7 +527,7 @@ export function BulkEditModal({
                 {isBulk ? `Track ${currentIndex + 1} of ${bulkCount}` : 'Edit labels'}
               </div>
               {isBulk && (
-                <div style={{ fontSize: '10px', color: '#4a4a5c', marginTop: '2px' }}>
+                <div style={{ fontSize: '10px', color: '#808096', marginTop: '2px' }}>
                   {savedCount === 0
                     ? 'None saved yet'
                     : `${savedCount} of ${bulkCount} saved`}
@@ -657,7 +658,7 @@ export function BulkEditModal({
                     background: 'none',
                     border: `0.5px solid ${fileMissing ? '#3a2422' : '#1f4a33'}`,
                     borderRadius: '999px',
-                    color: fileMissing ? '#6a4a46' : analyzing ? '#5a5a70' : '#7fe3ab',
+                    color: fileMissing ? '#6a4a46' : analyzing ? '#9a9ab0' : '#7fe3ab',
                     fontSize: '10px',
                     padding: '2px 9px',
                     height: '20px',
@@ -680,9 +681,8 @@ export function BulkEditModal({
                   variant="outline"
                   style={{
                     fontSize: '10px',
-                    background: '#1a2830',
-                    color: '#3db88a',
-                    borderColor: '#1a2830'
+                    fontWeight: 700,
+                    ...solidPill('#3db88a')
                   }}
                 >
                   {currentTrack.key_camelot}
@@ -693,9 +693,8 @@ export function BulkEditModal({
                   variant="outline"
                   style={{
                     fontSize: '10px',
-                    background: '#1b2a22',
-                    color: '#3db88a',
-                    borderColor: '#1b2a22',
+                    ...solidPill('#3db88a'),
+                    fontWeight: 700,
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '3px'
@@ -715,7 +714,7 @@ export function BulkEditModal({
           <div
             style={{
               fontSize: '11px',
-              color: '#6a6a80',
+              color: '#9a9ab0',
               marginBottom: '14px',
               padding: '8px 10px',
               background: '#1a1a26',
@@ -730,7 +729,7 @@ export function BulkEditModal({
                 only change this one.
               </div>
             )}
-            <div style={{ color: '#55556a' }}>
+            <div style={{ color: '#808096' }}>
               Tag badges, stage and energy save as soon as you change them. Year saves a
               moment after you pick it.
             </div>
@@ -847,7 +846,7 @@ export function BulkEditModal({
           }}
         >
           {/* Left: what a bulk apply would do, if anything is ticked. */}
-          <div style={{ fontSize: '11px', color: '#5a5a70', minWidth: 0 }}>
+          <div style={{ fontSize: '11px', color: '#9a9ab0', minWidth: 0 }}>
             {checkedFields.size > 0 ? (
               <span style={{ color: '#7fe3ab' }}>
                 {checkedFields.size} field{checkedFields.size > 1 ? 's' : ''} ready to apply to all{' '}
@@ -925,7 +924,7 @@ function InlineLabel({ text, dirty }: { text: string; dirty: boolean }): React.J
         fontWeight: 500,
         letterSpacing: '0.8px',
         textTransform: 'uppercase',
-        color: dirty ? '#7fe3ab' : '#444',
+        color: dirty ? '#7fe3ab' : '#808096',
         minWidth: '52px',
         flexShrink: 0
       }}
@@ -1047,7 +1046,7 @@ function SaveIndicator({ state }: { state: 'idle' | 'saving' | 'saved' | 'error'
 
   const { text, color } =
     state === 'saving'
-      ? { text: 'Saving…', color: '#6a6a80' }
+      ? { text: 'Saving…', color: '#9a9ab0' }
       : state === 'saved'
         ? { text: '✓ Saved', color: '#1d9e75' }
         : { text: '⚠ Not saved', color: '#d8695d' }

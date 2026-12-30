@@ -91,7 +91,7 @@ export function TagPageView({
             background: 'none',
             border: '0.5px solid #252535',
             borderRadius: '6px',
-            color: '#555',
+            color: '#9a9ab0',
             fontSize: '12px',
             cursor: 'pointer',
             padding: '4px 10px',
@@ -110,7 +110,7 @@ export function TagPageView({
           {tags.length === 1 ? tags[0].value : `${tags.length} tags`}
         </span>
 
-        <span style={{ marginLeft: 'auto', fontSize: '12px', color: '#555' }}>
+        <span style={{ marginLeft: 'auto', fontSize: '12px', color: '#9a9ab0' }}>
           {visibleTracks.length} track{visibleTracks.length !== 1 ? 's' : ''}
         </span>
       </div>
@@ -220,7 +220,7 @@ export function TagPageView({
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#555',
+                color: '#9a9ab0',
                 fontSize: '11px',
                 cursor: 'pointer',
                 fontFamily: 'inherit',
@@ -249,7 +249,7 @@ export function TagPageView({
             alignItems: 'center',
             justifyContent: 'center',
             gap: '8px',
-            color: '#333',
+            color: '#808096',
             fontSize: '13px'
           }}
         >
@@ -322,7 +322,7 @@ function SectionLabel({ children }: { children: React.ReactNode }): React.JSX.El
         fontWeight: 500,
         letterSpacing: '0.8px',
         textTransform: 'uppercase',
-        color: '#444',
+        color: '#808096',
         marginBottom: '7px'
       }}
     >

@@ -126,7 +126,7 @@ export function AccountProfile({
           >
             {user.displayName || user.email || 'Signed in'}
           </div>
-          <div style={{ fontSize: '11px', color: '#555', marginTop: '3px' }}>
+          <div style={{ fontSize: '11px', color: '#9a9ab0', marginTop: '3px' }}>
             {providerLabel(user.provider)}
             {since ? ` · ${since}` : ''}
           </div>
@@ -157,7 +157,7 @@ export function AccountProfile({
                 fontWeight: 500,
                 letterSpacing: '0.8px',
                 textTransform: 'uppercase',
-                color: '#444',
+                color: '#808096',
                 marginBottom: '6px'
               }}
             >
@@ -181,7 +181,7 @@ export function AccountProfile({
                 </span>
               )}
             </div>
-            <div style={{ fontSize: '11px', color: '#555', marginTop: '5px', lineHeight: 1.6 }}>
+            <div style={{ fontSize: '11px', color: '#9a9ab0', marginTop: '5px', lineHeight: 1.6 }}>
               {plan.tagline}
             </div>
             {plan.note && (
@@ -196,7 +196,7 @@ export function AccountProfile({
             disabled={refreshing}
             variant="ghost"
             size="sm"
-            style={{ color: '#555', flexShrink: 0 }}
+            style={{ color: '#9a9ab0', flexShrink: 0 }}
             title="Re-read your plan — use this after buying or changing a plan on the website."
           >
             {refreshing ? 'Checking…' : 'Refresh'}

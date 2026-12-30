@@ -126,7 +126,7 @@ export function TrackTabBar({
                 // directly above the list it describes, so the line reads
                 // as a join between the two.
                 borderBottom: `2px solid ${isActive ? '#4ed58a' : 'transparent'}`,
-                color: isActive ? '#e0e0f0' : '#555',
+                color: isActive ? '#e0e0f0' : '#9a9ab0',
                 fontSize: '12px',
                 fontFamily: 'inherit',
                 fontWeight: isActive ? 500 : 400,
@@ -156,7 +156,7 @@ export function TrackTabBar({
                   style={{
                     fontSize: '10px',
                     background: isActive ? '#13291d' : '#16161e',
-                    color: isActive ? '#7fe3ab' : '#444',
+                    color: isActive ? '#7fe3ab' : '#808096',
                     padding: '1px 6px',
                     borderRadius: '9px',
                     fontVariantNumeric: 'tabular-nums'

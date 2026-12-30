@@ -93,7 +93,7 @@ export function SeratoImportConfirmDialog({
             size="sm"
             onClick={onCancel}
             className="flex-1 text-xs"
-            style={{ color: '#555' }}
+            style={{ color: '#9a9ab0' }}
           >
             Cancel
           </Button>

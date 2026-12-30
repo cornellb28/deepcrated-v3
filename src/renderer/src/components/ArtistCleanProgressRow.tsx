@@ -15,7 +15,7 @@ export function ArtistCleanProgressRow(): React.JSX.Element | null {
   const pct = progress.total > 0 ? Math.round((progress.done / progress.total) * 100) : 0
   return (
     <div style={{ marginBottom: '1rem' }} data-testid="artist-clean-progress">
-      <div style={{ color: '#555', marginBottom: '4px', fontSize: '11px' }}>
+      <div style={{ color: '#9a9ab0', marginBottom: '4px', fontSize: '11px' }}>
         {LABELS[progress.phase]}
         {progress.total > 0 ? ` — ${progress.done} of ${progress.total}` : '…'}
       </div>

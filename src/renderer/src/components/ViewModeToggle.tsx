@@ -28,7 +28,7 @@ export function ViewModeToggle({ mode, onChange }: ViewModeToggleProps): React.J
           borderRadius: '3px',
           padding: '2px 5px',
           cursor: 'pointer',
-          color: mode === 'list' ? '#7fe3ab' : '#444',
+          color: mode === 'list' ? '#7fe3ab' : '#808096',
           fontSize: '11px',
           lineHeight: 1
         }}
@@ -45,7 +45,7 @@ export function ViewModeToggle({ mode, onChange }: ViewModeToggleProps): React.J
           borderRadius: '3px',
           padding: '2px 5px',
           cursor: 'pointer',
-          color: mode === 'grid' ? '#7fe3ab' : '#444',
+          color: mode === 'grid' ? '#7fe3ab' : '#808096',
           fontSize: '11px',
           lineHeight: 1
         }}

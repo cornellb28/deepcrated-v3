@@ -9,6 +9,7 @@ import { StagePill } from './StagePill'
 import { TagBadge } from './TagBadge'
 import type { SelectModifiers } from '../lib/selection'
 import { DefaultArtwork } from './DefaultArtwork'
+import { solidPill } from '../lib/pill'
 
 interface TrackRowProps {
   track: Track
@@ -77,13 +78,15 @@ export function TrackRow({
     handlePlayTrack()
   }
 
-  //const borderColor = isActive ? '#4ed58a' : 'transparent'
+  // Active and selected rows keep their own border; otherwise the border is
+  // transparent and turns "All tracks" blue on hover (.dc-track-row).
+  const borderColor = isActive ? '#4ed58a' : isSelected ? '#1f4a33' : undefined
   const bgColor = isActive ? '#122319' : isSelected ? '#13291d' : '#1a1a26'
 
   return (
     <div
       data-testid={`track-row-${track.id}`}
-      className="focus-visible:outline-2 focus-visible:outline-[#4ed58a] focus-visible:outline-offset-2"
+      className="dc-track-row focus-visible:outline-2 focus-visible:outline-[#4ed58a] focus-visible:outline-offset-2"
       onClick={handleRowClick}
       onDoubleClick={handleRowDoubleClick}
       onKeyDown={handleRowKeyDown}
@@ -97,7 +100,7 @@ export function TrackRow({
         background: bgColor,
         borderRadius: '6px',
         cursor: 'pointer',
-        border: '0.5px solid ${borderColor}',
+        borderColor,
         transition: 'all 0.1s',
         display: 'flex',
         opacity: isMissing ? 0.6 : 1,
@@ -208,7 +211,7 @@ export function TrackRow({
         </div>
         <div style={{
           fontSize: '11px',
-          color: '#555',
+          color: '#9a9ab0',
           whiteSpace: 'nowrap',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
@@ -225,19 +228,19 @@ export function TrackRow({
         flexShrink: 0,
       }}>
         {track.bpm && (
-          <Badge variant="outline" className="text-[10px] h-5 px-1.5 bg-[#1a2535] text-[#5d9fd8] border-[#1a2535] font-mono">
+          <Badge variant="outline" className="text-[10px] h-5 px-2.5 font-mono font-bold" style={solidPill('#5d9fd8')}>
             {track.bpm}
           </Badge>
         )}
         {track.key_camelot && (
-          <Badge variant="outline" className="text-[10px] h-5 px-1.5 bg-[#1a2830] text-[#3db88a] border-[#1a2830] font-mono">
+          <Badge variant="outline" className="text-[10px] h-5 px-2.5 font-mono font-bold" style={solidPill('#3db88a')}>
             {track.key_camelot}
           </Badge>
         )}
         {track.energy && (
           <Badge variant="outline" style={{
-            fontSize: '10px', height: '20px', padding: '0 6px',
-            background: '#261a1a', color: '#d4537e', borderColor: '#261a1a',
+            fontSize: '10px', height: '20px', padding: '0 10px',
+            ...solidPill('#d4537e'), fontWeight: 700,
           }}>
             E{track.energy}
           </Badge>
@@ -259,12 +262,12 @@ export function TrackRow({
         minWidth: '60px',
       }}>
         {track.duration_str && (
-          <div style={{ fontSize: '11px', color: '#555', fontVariantNumeric: 'tabular-nums' }}>
+          <div style={{ fontSize: '11px', color: '#9a9ab0', fontVariantNumeric: 'tabular-nums' }}>
             {track.duration_str}
           </div>
         )}
         {track.format && (
-          <div style={{ fontSize: '9px', color: '#333', textTransform: 'uppercase', marginTop: '1px' }}>
+          <div style={{ fontSize: '9px', color: '#808096', textTransform: 'uppercase', marginTop: '1px' }}>
             {track.format}
           </div>
         )}

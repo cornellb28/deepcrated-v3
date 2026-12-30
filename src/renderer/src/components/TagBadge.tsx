@@ -10,6 +10,7 @@
 import React from 'react'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { displayColor } from '../lib/legacyColor'
+import { solidPill } from '../lib/pill'
 
 type TagBadgeSize = 'xs' | 'sm'
 
@@ -39,15 +40,16 @@ export function TagBadge({
       }}
       onMouseDown={(e) => e.stopPropagation()}
       style={{
-        fontSize: xs ? '9px' : '10px',
-        fontWeight: 500,
-        lineHeight: xs ? '15px' : '18px',
-        height: xs ? '15px' : '20px',
-        padding: xs ? '0 6px' : '0 6px',
-        borderRadius: '4px',
-        background: `${displayColor(tag.color)}22`,
-        color: displayColor(tag.color),
-        border: `0.5px solid ${displayColor(tag.color)}44`,
+        // Pill shape shared by every badge: fully rounded, roomy sides.
+        fontSize: xs ? '9.5px' : '10.5px',
+        fontWeight: 700,
+        lineHeight: xs ? '15px' : '20px',
+        height: xs ? '17px' : '22px',
+        padding: xs ? '0 8px' : '0 10px',
+        borderRadius: '999px',
+        ...solidPill(displayColor(tag.color)),
+        borderWidth: '1px',
+        borderStyle: 'solid',
         whiteSpace: 'nowrap',
         overflow: 'hidden',
         textOverflow: 'ellipsis',
@@ -55,15 +57,13 @@ export function TagBadge({
         cursor: 'pointer',
         fontFamily: 'inherit',
         flexShrink: 0,
-        transition: 'background 0.12s ease, border-color 0.12s ease'
+        transition: 'filter 0.12s ease'
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.background = `${displayColor(tag.color)}38`
-        e.currentTarget.style.borderColor = `${displayColor(tag.color)}88`
+        e.currentTarget.style.filter = 'brightness(1.12)'
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.background = `${displayColor(tag.color)}22`
-        e.currentTarget.style.borderColor = `${displayColor(tag.color)}44`
+        e.currentTarget.style.filter = 'none'
       }}
     >
       {tag.value}

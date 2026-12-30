@@ -343,7 +343,7 @@ export function TrackRowMenu({ track, crateId }: TrackRowMenuProps): React.JSX.E
         onMouseLeave={e => {
           scheduleCloseMenu()
           e.currentTarget.style.background = 'none'
-          e.currentTarget.style.color = '#555'
+          e.currentTarget.style.color = '#9a9ab0'
         }}
         onFocus={openMenu}
         onBlur={handleFocusLeave}
@@ -355,7 +355,7 @@ export function TrackRowMenu({ track, crateId }: TrackRowMenuProps): React.JSX.E
         aria-label={`More options for ${trackTitle}`}
         aria-expanded={menuOpen}
         style={{
-          border: 'none', background: 'none', color: '#555',
+          border: 'none', background: 'none', color: '#9a9ab0',
           cursor: busy ? 'default' : 'pointer', padding: '4px',
           borderRadius: '4px', display: 'flex',
           alignItems: 'center', justifyContent: 'center',
@@ -417,7 +417,7 @@ function MenuItem({ onClick, icon, indent = false, danger = false, children }: {
       onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
     >
       {icon && (
-        <span style={{ flexShrink: 0, fontSize: '13px', color: danger ? '#e08a80' : '#555' }}>
+        <span style={{ flexShrink: 0, fontSize: '13px', color: danger ? '#e08a80' : '#9a9ab0' }}>
           {icon}
         </span>
       )}
@@ -434,7 +434,7 @@ function Label({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
     <div style={{
       fontSize: '10px', fontWeight: 500, letterSpacing: '0.8px',
-      textTransform: 'uppercase', color: '#444', padding: '6px 12px 2px',
+      textTransform: 'uppercase', color: '#808096', padding: '6px 12px 2px',
     }}>
       {children}
     </div>

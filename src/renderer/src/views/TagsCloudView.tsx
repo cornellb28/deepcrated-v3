@@ -5,6 +5,7 @@ import { useLibraryStore } from '../store/useLibraryStore'
 import { Badge } from '@renderer/components/ui/badge'
 import { TagEditDialog } from '../components/TagEditDialog'
 import { displayColor } from '../lib/legacyColor'
+import { solidPill } from '../lib/pill'
 
 // Fields in alphabetical order
 const FIELD_ORDER = [
@@ -186,7 +187,7 @@ export function TagsCloudView({ onTagSelect }: TagsCloudViewProps): React.JSX.El
                     style={{
                       fontSize: '10px',
                       background: '#1e1e2a',
-                      color: '#555',
+                      color: '#9a9ab0',
                       padding: '1px 6px',
                       borderRadius: '10px'
                     }}
@@ -197,7 +198,7 @@ export function TagsCloudView({ onTagSelect }: TagsCloudViewProps): React.JSX.El
                 <span
                   style={{
                     fontSize: '10px',
-                    color: '#444',
+                    color: '#808096',
                     transform: isOpen ? 'rotate(180deg)' : 'none',
                     transition: 'transform 0.2s'
                   }}
@@ -229,21 +230,19 @@ export function TagsCloudView({ onTagSelect }: TagsCloudViewProps): React.JSX.El
                         variant="outline"
                         onClick={() => onTagSelect(tag)}
                         style={{
-                          background: displayColor(tag.color) + '22',
-                          color: displayColor(tag.color),
-                          borderColor: displayColor(tag.color) + '44',
+                          ...solidPill(displayColor(tag.color)),
                           fontSize: '11px',
-                          fontWeight: 500,
+                          fontWeight: 700,
                           cursor: 'pointer',
                           padding: '3px 10px',
                           userSelect: 'none',
                           transition: 'all 0.1s'
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.background = displayColor(tag.color) + '44'
+                          e.currentTarget.style.filter = 'brightness(1.12)'
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.background = displayColor(tag.color) + '22'
+                          e.currentTarget.style.filter = 'none'
                         }}
                       >
                         {tag.value}
@@ -337,7 +336,7 @@ function IconAction({
         borderRadius: '3px',
         background: 'none',
         border: 'none',
-        color: danger ? '#d8695d' : '#6a6a80',
+        color: danger ? '#d8695d' : '#9a9ab0',
         cursor: 'pointer',
         padding: 0,
         fontFamily: 'inherit'

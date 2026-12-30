@@ -46,7 +46,7 @@ export function StatsConsentSwitch(): React.JSX.Element {
         <div id="stats-consent-label" style={{ fontSize: '12px', color: '#c0c0d8' }}>
           Contribute anonymous stats
         </div>
-        <div style={{ fontSize: '11px', color: '#555', lineHeight: 1.6, marginTop: '2px' }}>
+        <div style={{ fontSize: '11px', color: '#9a9ab0', lineHeight: 1.6, marginTop: '2px' }}>
           {STATS_CONSENT_COPY}{' '}
           <a
             href={PRIVACY_URL}

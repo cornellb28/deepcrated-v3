@@ -255,6 +255,18 @@
   }
 }
 
+/* List-view track row (TrackRow.tsx). Hover border matches TrackCard's:
+   the sidebar's "All tracks" blue. Active/selected rows set border-color
+   inline, which wins over this. */
+@layer components {
+  .dc-track-row {
+    border: 1px solid transparent;
+  }
+  .dc-track-row:hover {
+    border-color: #5d9fd8;
+  }
+}
+
 /* Tooltip: put class="dc-tip" and data-tip="Label" on a positioned control.
    Shows quickly on hover and on keyboard focus, below the control. Pure CSS,
    so it is announced through the control's aria-label, not this text. */

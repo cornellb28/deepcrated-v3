@@ -251,7 +251,7 @@ export function CratePickerModal({
           <div
             style={{
               fontSize: '11px',
-              color: '#5a5a70',
+              color: '#9a9ab0',
               marginTop: '3px',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -272,7 +272,7 @@ export function CratePickerModal({
                 left: '9px',
                 top: '50%',
                 transform: 'translateY(-50%)',
-                color: '#444',
+                color: '#808096',
                 pointerEvents: 'none'
               }}
             />
@@ -328,7 +328,7 @@ export function CratePickerModal({
               <div
                 style={{
                   fontSize: '11px',
-                  color: '#4a4a5c',
+                  color: '#808096',
                   textAlign: 'center',
                   lineHeight: 1.6,
                   maxWidth: '260px'
@@ -388,7 +388,7 @@ export function CratePickerModal({
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    color: '#4a4a60',
+                    color: '#808096',
                     cursor: hasChildren && !searching ? 'pointer' : 'default',
                     visibility: hasChildren ? 'visible' : 'hidden'
                   }}
@@ -443,7 +443,7 @@ export function CratePickerModal({
                 {node.last_exported_at !== null && (
                   <UploadCloud
                     size={11}
-                    style={{ color: '#3a3a48', flexShrink: 0 }}
+                    style={{ color: '#808096', flexShrink: 0 }}
                     aria-label="Exported to Serato"
                   />
                 )}
@@ -451,7 +451,7 @@ export function CratePickerModal({
                 <span
                   style={{
                     fontSize: '10px',
-                    color: '#4a4a5c',
+                    color: '#808096',
                     flexShrink: 0,
                     minWidth: '18px',
                     textAlign: 'right'
@@ -528,7 +528,7 @@ export function CratePickerModal({
             className="text-xs"
             style={{
               borderColor: newName.trim() ? '#4ed58a' : '#252535',
-              color: newName.trim() ? '#7fe3ab' : '#444',
+              color: newName.trim() ? '#7fe3ab' : '#808096',
               flexShrink: 0
             }}
           >
@@ -548,7 +548,7 @@ export function CratePickerModal({
             flexShrink: 0
           }}
         >
-          <span style={{ fontSize: '11px', color: '#5a5a70' }}>
+          <span style={{ fontSize: '11px', color: '#9a9ab0' }}>
             {touched.size === 0
               ? 'Changes save as you pick'
               : `${touched.size} crate${touched.size === 1 ? '' : 's'} updated`}
