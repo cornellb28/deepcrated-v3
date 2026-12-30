@@ -1,5 +1,5 @@
 import React from 'react'
-import { Lock } from 'lucide-react'
+import { Lock } from '@renderer/components/icons'
 import { Button } from '@renderer/components/ui/button'
 
 // A whole cloud surface that the current plan does not include: shown in
@@ -36,7 +36,7 @@ export function LockedView({
         borderRadius: '6px'
       }}
     >
-      <Lock size={16} color="#7f77dd" aria-hidden="true" style={{ marginTop: '2px' }} />
+      <Lock size={16} aria-hidden="true" style={{ marginTop: '2px' }} />
       <div style={{ flex: 1 }}>
         <div style={{ fontSize: '12px', color: '#c0c0d8' }}>{title}</div>
         <div style={{ fontSize: '11px', color: '#777', lineHeight: 1.6, marginTop: '3px' }}>

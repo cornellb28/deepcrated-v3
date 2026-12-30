@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Dialog, DialogContent } from '@renderer/components/ui/dialog'
 import { Button } from '@renderer/components/ui/button'
+import { FolderInput } from '@renderer/components/icons'
 
 interface MoveConfirmDialogProps {
   open: boolean
@@ -47,7 +48,7 @@ export function MoveConfirmDialog({
           marginBottom: '12px',
           textAlign: 'center'
         }}>
-          ↗
+          <FolderInput size={28} style={{ display: 'inline-block' }} />
         </div>
 
         {/* Title */}

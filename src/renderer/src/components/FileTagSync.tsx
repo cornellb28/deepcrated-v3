@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@renderer/components/ui/button'
 import { useLibraryStore } from '../store/useLibraryStore'
+import { ChevronRight } from '@renderer/components/icons'
 
 // Settings > Serato > Tags in your files. Serato only ever sees what is in
 // the audio file, so this lists the files whose tags are out of step with
@@ -161,7 +162,8 @@ export function FileTagSync(): React.JSX.Element {
               <div style={{ fontSize: '11px', color: '#c0c0d8' }}>{t.title}</div>
               {t.differences.map((d) => (
                 <div key={d.field} style={{ fontSize: '10px', color: '#666', paddingLeft: '8px' }}>
-                  {FIELD_LABELS[d.field] ?? d.field}: <s>{d.inFile || '(empty)'}</s> →{' '}
+                  {FIELD_LABELS[d.field] ?? d.field}: <s>{d.inFile || '(empty)'}</s>{' '}
+                  <ChevronRight size={10} style={{ verticalAlign: '-1px' }} />{' '}
                   <span style={{ color: '#a09be8' }}>{d.deepcrated}</span>
                 </div>
               ))}

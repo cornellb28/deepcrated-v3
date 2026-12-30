@@ -33,7 +33,7 @@ export function BrowseView(): React.JSX.Element {
       <Message
         title="That page is not available"
         detail="Go back to Browse all and pick another."
-        action={<BackButton onClick={() => dispatch({ type: 'toHub' })}>← Browse all</BackButton>}
+        action={<BackButton onClick={() => dispatch({ type: 'toHub' })}>Browse all</BackButton>}
       />
     )
   }
@@ -53,7 +53,7 @@ export function BrowseView(): React.JSX.Element {
           title="Those tags no longer exist"
           detail="They were deleted or merged."
           action={
-            <BackButton onClick={() => dispatch({ type: 'back' })}>← {dimension.label}</BackButton>
+            <BackButton onClick={() => dispatch({ type: 'back' })}>{dimension.label}</BackButton>
           }
         />
       )
@@ -62,7 +62,7 @@ export function BrowseView(): React.JSX.Element {
     return (
       <TagPageView
         tags={tags}
-        backLabel={`← ${dimension.label}`}
+        backLabel={dimension.label}
         onChange={(next) =>
           // Removing the last tag leaves nothing to filter by: go back, as the
           // Tags Cloud flow does, rather than fall through to another list.

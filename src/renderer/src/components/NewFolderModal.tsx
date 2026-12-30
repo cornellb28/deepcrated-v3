@@ -10,7 +10,7 @@
 
 import React, { useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { Search } from 'lucide-react'
+import { Search } from '@renderer/components/icons'
 import { Dialog, DialogContent } from '@renderer/components/ui/dialog'
 import { Button } from '@renderer/components/ui/button'
 import { useLibraryStore } from '../store/useLibraryStore'

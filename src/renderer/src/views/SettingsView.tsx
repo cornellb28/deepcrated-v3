@@ -16,6 +16,7 @@ import { FilenameTemplateEditor } from '../components/FilenameTemplateEditor'
 import { describePlan } from '../lib/plan'
 import { SeePlans } from '../components/SeePlans'
 import { BackupSettings } from '../components/BackupSettings'
+import { ChevronLeft } from '@renderer/components/icons'
 
 // Settings as a full page rather than a modal. A modal was wrong for this:
 // it capped the content at 440px with everything stacked in one scroll, and
@@ -365,7 +366,8 @@ export function SettingsView({
             whiteSpace: 'nowrap'
           }}
         >
-          ← Back to Dashboard
+          <ChevronLeft size={14} />
+          Back to Dashboard
         </Button>
       </div>
 

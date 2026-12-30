@@ -1,5 +1,6 @@
 import React from 'react'
 import type { BrowseDimension } from '../lib/browse/types'
+import { ChevronLeft } from '@renderer/components/icons'
 
 // Page chrome shared by the Browse pages: header with a back button, and a
 // centred message for empty states.
@@ -35,7 +36,7 @@ export function Shell({
           flexShrink: 0
         }}
       >
-        <BackButton onClick={onBack}>← Browse all</BackButton>
+        <BackButton onClick={onBack}>Browse all</BackButton>
         <h1 style={{ fontSize: '13px', fontWeight: 500, color: '#e8e8f0', margin: 0 }}>
           Browse by {dimension.label}
         </h1>
@@ -86,7 +87,11 @@ const backButtonStyle: React.CSSProperties = {
   fontSize: '12px',
   cursor: 'pointer',
   padding: '4px 10px',
-  fontFamily: 'inherit'
+  fontFamily: 'inherit',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '4px',
+  whiteSpace: 'nowrap'
 }
 
 export function BackButton({
@@ -98,6 +103,7 @@ export function BackButton({
 }): React.JSX.Element {
   return (
     <button type="button" onClick={onClick} style={backButtonStyle}>
+      <ChevronLeft size={12} />
       {children}
     </button>
   )

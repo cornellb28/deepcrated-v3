@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { toast } from 'sonner'
-import { Pencil, Trash2 } from 'lucide-react'
+import { Pencil, Trash2, ChevronDown } from '@renderer/components/icons'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { Badge } from '@renderer/components/ui/badge'
 import { TagEditDialog } from '../components/TagEditDialog'
@@ -201,7 +201,7 @@ export function TagsCloudView({ onTagSelect }: TagsCloudViewProps): React.JSX.El
                     transition: 'transform 0.2s'
                   }}
                 >
-                  ▾
+                  <ChevronDown size={12} style={{ display: 'block' }} />
                 </span>
               </button>
 

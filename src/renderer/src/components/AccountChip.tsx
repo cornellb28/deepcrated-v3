@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { LoaderCircle, ChevronDown } from 'lucide-react'
+import { LoaderCircle, ChevronDown } from '@renderer/components/icons'
 import { Button } from '@renderer/components/ui/button'
 import { describePlan } from '@renderer/lib/plan'
 import { accountMenuItems, type AccountMenuKey } from '@renderer/lib/accountMenu'

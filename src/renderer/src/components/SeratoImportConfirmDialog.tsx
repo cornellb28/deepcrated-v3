@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Disc3 } from 'lucide-react'
+import { Disc3 } from '@renderer/components/icons'
 import { Dialog, DialogContent } from '@renderer/components/ui/dialog'
 import { Button } from '@renderer/components/ui/button'
 import { Checkbox } from '@renderer/components/ui/checkbox'

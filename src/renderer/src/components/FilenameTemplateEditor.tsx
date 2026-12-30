@@ -11,6 +11,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@renderer/components/ui/button'
 import { useLibraryStore } from '../store/useLibraryStore'
+import { ChevronRight } from '@renderer/components/icons'
 import {
   DEFAULT_TEMPLATE,
   FILENAME_TEMPLATE_SETTING_KEY,
@@ -191,7 +192,8 @@ export function FilenameTemplateEditor(): React.JSX.Element {
                       textOverflow: 'ellipsis'
                     }}
                   >
-                    {result.ok ? `→ ${result.name}${ext}` : `→ skipped: ${result.reason}`}
+                    <ChevronRight size={11} tone="inherit" style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+                    {result.ok ? `${result.name}${ext}` : `skipped: ${result.reason}`}
                   </div>
                 </div>
               )

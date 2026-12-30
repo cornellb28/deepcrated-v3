@@ -4,6 +4,7 @@ import { TrackRow } from './TrackRow'
 import { BulkBar } from './BulkBar'
 import { applySelection, selectAll, type SelectModifiers } from '../lib/selection'
 import { ArtistCleanDialog } from './ArtistCleanDialog'
+import { ChevronDown } from '@renderer/components/icons'
 
 // ── Crate Health ──────────────────────────────────────────────────────────
 // Counts and fix queues come from main (health:summary / health:queue), where
@@ -240,7 +241,7 @@ export function HealthSection(): React.JSX.Element {
                       flexShrink: 0
                     }}
                   >
-                    ▾
+                    <ChevronDown size={12} tone="inherit" style={{ display: 'block' }} />
                   </span>
                 )}
               </>

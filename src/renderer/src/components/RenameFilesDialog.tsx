@@ -9,7 +9,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import { FilePen } from 'lucide-react'
+import { FilePen, ChevronRight } from '@renderer/components/icons'
 import { Dialog, DialogContent } from '@renderer/components/ui/dialog'
 import { Button } from '@renderer/components/ui/button'
 import {
@@ -17,7 +17,6 @@ import {
   FILENAME_TEMPLATE_SETTING_KEY
 } from '../../../main/filenameTemplate'
 
-const ACCENT = '#7f77dd'
 
 type Outcome = {
   trackId: number
@@ -138,7 +137,7 @@ export function RenameFilesDialog({
       >
         <div style={{ padding: '18px 18px 12px', borderBottom: '0.5px solid #23232e' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '9px', marginBottom: '4px' }}>
-            <FilePen size={15} style={{ color: ACCENT }} />
+            <FilePen size={15} />
             <span style={{ fontSize: '14px', fontWeight: 500 }}>Rename files</span>
           </div>
           <div style={{ fontSize: '11px', color: '#555', lineHeight: 1.5 }}>
@@ -186,7 +185,8 @@ export function RenameFilesDialog({
                   textOverflow: 'ellipsis'
                 }}
               >
-                → {r.to ? baseName(r.to) : ''}
+                <ChevronRight size={11} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
+                {r.to ? baseName(r.to) : ''}
               </div>
             </div>
           ))}

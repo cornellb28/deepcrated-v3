@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { Music, Tag as TagIcon, User, type LucideIcon } from 'lucide-react'
+import { Music, Tag as TagIcon, User, type LucideIcon } from '@renderer/components/icons'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { useBrowseStore } from '../store/useBrowseStore'
 import { BROWSE_DIMENSIONS, distinctValueCount } from '../lib/browse/registry'

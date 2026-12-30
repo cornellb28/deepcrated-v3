@@ -8,7 +8,7 @@ import {
   HardDrive,
   History,
   Search
-} from 'lucide-react'
+} from '@renderer/components/icons'
 import { Dialog, DialogContent } from '@renderer/components/ui/dialog'
 import { Button } from '@renderer/components/ui/button'
 import { useLibraryStore } from '../store/useLibraryStore'
@@ -480,7 +480,7 @@ export function MoveToModal({
                   label={path.split('/').pop() ?? path}
                   sublabel={displayPath(path, roots)}
                   depth={0}
-                  icon={<Folder size={12} style={{ color: '#6a6a80' }} />}
+                  icon={<Folder size={12} />}
                   selected={selectedPath === path}
                   onClick={() => void choose(path)}
                 />
@@ -504,9 +504,9 @@ export function MoveToModal({
                     depth={depth}
                     icon={
                       node.isRoot ? (
-                        <HardDrive size={12} style={{ color: '#6a6a80' }} />
+                        <HardDrive size={12} />
                       ) : (
-                        <Folder size={12} style={{ color: '#6a6a80' }} />
+                        <Folder size={12} />
                       )
                     }
                     selected={selectedPath === node.path}

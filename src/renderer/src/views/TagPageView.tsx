@@ -5,6 +5,7 @@ import { TrackCard } from '../components/TrackCard'
 import { TRACK_GRID_GAP, trackGridColumns } from '../lib/trackCard'
 import { BulkBar } from '../components/BulkBar'
 import { addTag, coOccurringTags, removeTag, tracksMatchingTags } from '../lib/tagFilter'
+import { ChevronLeft } from '@renderer/components/icons'
 
 // ── Tag page ──────────────────────────────────────────────────────────────
 // Opened by clicking any tag anywhere in the app. Starts as that one tag's
@@ -29,7 +30,7 @@ export function TagPageView({
   tags,
   onChange,
   onBack,
-  backLabel = '← All tags'
+  backLabel = 'All tags'
 }: TagPageViewProps): React.JSX.Element {
   const { tracks, trackTags, displayMode } = useLibraryStore()
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set())
@@ -93,9 +94,14 @@ export function TagPageView({
             fontSize: '12px',
             cursor: 'pointer',
             padding: '4px 10px',
-            fontFamily: 'inherit'
+            fontFamily: 'inherit',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            whiteSpace: 'nowrap'
           }}
         >
+          <ChevronLeft size={12} />
           {backLabel}
         </button>
 

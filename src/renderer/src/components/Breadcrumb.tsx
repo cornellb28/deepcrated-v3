@@ -1,5 +1,6 @@
 import React from 'react'
 import type { View } from './Sidebar'
+import { ChevronRight } from '@renderer/components/icons'
 
 export interface BreadcrumbItem {
   label: string
@@ -99,7 +100,7 @@ export function Breadcrumb({
                   userSelect: 'none'
                 }}
               >
-                ›
+                <ChevronRight size={12} style={{ display: 'block' }} />
               </span>
             )}
           </React.Fragment>

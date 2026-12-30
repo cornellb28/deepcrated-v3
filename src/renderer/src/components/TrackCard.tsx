@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react'
-import { AlertTriangle, Pause, Play, Sparkles } from 'lucide-react'
+import { AlertTriangle, Pause, Play, Sparkles } from '@renderer/components/icons'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { usePlayerStore } from '../store/usePlayerStore'
 import { Checkbox } from '@renderer/components/ui/checkbox'

@@ -7,8 +7,12 @@ import {
   Pencil,
   Trash2,
   UploadCloud,
-  EyeOff
-} from 'lucide-react'
+  EyeOff,
+  Folder,
+  FolderOpen,
+  ChevronsLeft,
+  ChevronsRight
+} from '@renderer/components/icons'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { DeleteCrateConfirmDialog } from './DeleteCrateConfirmDialog'
 import { SeratoRunningConfirmDialog } from './SeratoRunningConfirmDialog'
@@ -175,7 +179,7 @@ export function Sidebar({
             lineHeight: 1
           }}
         >
-          {collapsed ? '»' : '«'}
+          {collapsed ? <ChevronsRight size={14} /> : <ChevronsLeft size={14} />}
         </button>
       </div>
 
@@ -414,15 +418,29 @@ function CratesSection({
             if (!isSelected) e.currentTarget.style.color = '#666'
           }}
         >
-          <span
-            style={{
-              width: '6px',
-              height: '6px',
-              borderRadius: '50%',
-              background: node.color,
-              flexShrink: 0
-            }}
-          />
+          {/* Crate icon: an open folder when it has sub-crates (they always
+              show beneath it), a closed one otherwise. Takes the crate's own
+              color (brand purple by default) with a light fill so it reads
+              as a solid shape at sidebar size. */}
+          {node.children.length > 0 ? (
+            <FolderOpen
+              size={14}
+              color={node.color}
+              fill={node.color}
+              fillOpacity={0.25}
+              aria-hidden="true"
+              style={{ flexShrink: 0 }}
+            />
+          ) : (
+            <Folder
+              size={14}
+              color={node.color}
+              fill={node.color}
+              fillOpacity={0.25}
+              aria-hidden="true"
+              style={{ flexShrink: 0 }}
+            />
+          )}
           {isRenaming ? (
             <input
               autoFocus

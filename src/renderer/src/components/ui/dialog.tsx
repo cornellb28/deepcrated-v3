@@ -1,5 +1,5 @@
 import * as React from "react"
-import { XIcon } from "lucide-react"
+import { XIcon } from "@renderer/components/icons"
 import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { cn } from "@renderer/lib/utils"

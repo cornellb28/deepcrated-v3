@@ -6,6 +6,7 @@ import { HealthSection } from '../components/HealthSection'
 import { BrowseCard } from '../components/BrowseCard'
 import { BROWSE_CARD_COLORS } from '../lib/browse/cardStyle'
 import { TagBadge } from '../components/TagBadge'
+import { ChevronRight } from '@renderer/components/icons'
 
 
 interface DashboardStats {
@@ -209,7 +210,10 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
               padding: 0
             }}
           >
-            Browse all →
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}>
+              Browse all
+              <ChevronRight size={11} tone="inherit" />
+            </span>
           </button>
         }
       >
@@ -341,7 +345,10 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
               e.currentTarget.style.borderColor = '#252535'
             }}
           >
-            View in library →
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}>
+              View in library
+              <ChevronRight size={11} tone="inherit" />
+            </span>
           </button>
         }
       >

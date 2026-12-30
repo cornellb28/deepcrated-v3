@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Button } from '@renderer/components/ui/button'
 import { MoveToModal } from './MoveToModal'
+import { FolderInput } from '@renderer/components/icons'
 
 interface MoveFileButtonProps {
   track: Track
@@ -28,7 +29,7 @@ export function MoveFileButton({
         onClick={() => setOpen(true)}
         className="w-full justify-start gap-2 text-xs"
       >
-        <span>↗</span>
+        <FolderInput size={14} />
         {label}
       </Button>
 

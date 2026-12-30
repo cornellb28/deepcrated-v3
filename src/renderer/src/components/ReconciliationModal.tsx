@@ -5,6 +5,7 @@ import { Badge } from '@renderer/components/ui/badge'
 import { toast } from 'sonner'
 import { useArtworkUrl } from '../hooks/useArtworkUrl'
 import { DefaultArtwork } from './DefaultArtwork'
+import { FolderInput, ChevronRight } from '@renderer/components/icons'
 
 interface ReconciliationModalProps {
   open: boolean
@@ -247,7 +248,7 @@ export function ReconciliationModal({
 
             {/* ── Moved files ── */}
             {grouped.moved.length > 0 && (
-              <Section title="Files moved" icon="↗" color="#378add" count={grouped.moved.length}>
+              <Section title="Files moved" icon={<FolderInput size={13} tone="inherit" style={{ verticalAlign: '-2px' }} />} color="#378add" count={grouped.moved.length}>
                 {grouped.moved.map((change) => (
                   <ChangeRow
                     key={change.id}
@@ -258,7 +259,7 @@ export function ReconciliationModal({
                     description={
                       <span>
                         <span style={{ color: '#555' }}>{shortPath(change.old_path)}</span>
-                        <span style={{ color: '#333', margin: '0 6px' }}>→</span>
+                        <ChevronRight size={11} style={{ verticalAlign: '-2px', margin: '0 6px' }} />
                         <span style={{ color: '#c0c0d8' }}>{shortPath(change.new_path)}</span>
                       </span>
                     }
@@ -374,7 +375,7 @@ function Section({
   children,
 }: {
   title: string
-  icon: string
+  icon: React.ReactNode
   color: string
   count: number
   children: React.ReactNode

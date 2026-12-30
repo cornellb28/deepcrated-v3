@@ -18,7 +18,7 @@
 // the window regaining focus, and the review modal closing.
 
 import React, { useCallback, useEffect, useState } from 'react'
-import { Bell } from 'lucide-react'
+import { Bell } from '@renderer/components/icons'
 import { ReconciliationModal } from './ReconciliationModal'
 
 const POLL_MS = 8000

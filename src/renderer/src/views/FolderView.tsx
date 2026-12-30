@@ -13,7 +13,7 @@ import { NewFolderModal } from '../components/NewFolderModal'
 import { DeleteFolderDialog, type DeleteFolderChoice } from '../components/DeleteFolderDialog'
 import { RenameFolderDialog } from '../components/RenameFolderDialog'
 import { RenameFilesDialog } from '../components/RenameFilesDialog'
-import { ChevronLeft, ChevronRight, FilePen, FolderPen, Library, Plus, RotateCw, Trash2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, FilePen, FolderPen, Library, Plus, RotateCw, Trash2 } from '@renderer/components/icons'
 
 // Shared with MoveFileButton's single-track "Move to..." confirmation —
 // dismissing one dismisses both, they're the same underlying concern.
@@ -718,7 +718,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
             onMouseEnter={(e) => (e.currentTarget.style.color = '#e8e8f0')}
             onMouseLeave={(e) => (e.currentTarget.style.color = '#888')}
           >
-            ←
+            <ChevronLeft size={14} />
           </button>
         )}
 
@@ -784,7 +784,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
                   {crumb.name}
                 </button>
               )}
-              {!isLast && <span style={{ color: '#333', fontSize: '11px' }}>›</span>}
+              {!isLast && <ChevronRight size={12} aria-hidden="true" />}
             </React.Fragment>
           )
         })}
@@ -1132,8 +1132,10 @@ function IconButton({
   danger?: boolean
   children: React.ReactNode
 }): React.JSX.Element {
-  // Destructive actions read red on hover, not at rest: a permanently red
-  // button in a toolbar is noise, and noise is what gets mis-clicked.
+  // The icon carries its own action color at rest (red for delete, blue for
+  // rename, ...; see components/icons.tsx). This only tints the button's
+  // border on hover, and the label stays in the tooltip and accessible name,
+  // so color is never the only signal for a destructive action.
   const hoverColor = danger ? '#d8695d' : '#a09be8'
   const hoverBorder = danger ? '#d8695d55' : '#3a3060'
   return (

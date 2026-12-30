@@ -1,7 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react'
 import ReactDOM from 'react-dom'
 import { toast } from 'sonner'
-import { MoreVertical, Library, Trash2, FolderPlus, FolderMinus, Tag, Image as ImageIcon, EyeOff } from 'lucide-react'
+import {
+  MoreVertical,
+  Library,
+  Trash2,
+  FolderPlus,
+  FolderMinus,
+  Tag,
+  Image as ImageIcon,
+  EyeOff,
+  FolderInput,
+  Play,
+  PanelRightOpen,
+  Activity,
+  FolderSearch,
+  Copy
+} from '@renderer/components/icons'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { usePlayerStore } from '../store/usePlayerStore'
 import { DeleteFileConfirmDialog } from './DeleteFileConfirmDialog'
@@ -226,9 +241,9 @@ export function TrackRowMenu({ track, crateId }: TrackRowMenuProps): React.JSX.E
       onClick={e => e.stopPropagation()}
     >
       {track.filepath && !isMissing && (
-        <MenuItem onClick={handlePlay} icon="▶">Play</MenuItem>
+        <MenuItem onClick={handlePlay} icon={<Play size={14} tone="brand" />}>Play</MenuItem>
       )}
-      <MenuItem onClick={handleOpenInspector} icon="✎">
+      <MenuItem onClick={handleOpenInspector} icon={<PanelRightOpen size={14} />}>
         Open in Inspector
       </MenuItem>
       {/* The same modal the BulkBar opens, scoped to this one track — so
@@ -248,7 +263,7 @@ export function TrackRowMenu({ track, crateId }: TrackRowMenuProps): React.JSX.E
         Change artwork
       </MenuItem>
       {track.filepath && !isMissing && (
-        <MenuItem onClick={handleReanalyze} icon="⟳">Re-analyze</MenuItem>
+        <MenuItem onClick={handleReanalyze} icon={<Activity size={14} tone="brand" />}>Re-analyze</MenuItem>
       )}
       {/* Excludes this track from anonymous stats, even when sharing is on. */}
       <MenuItem
@@ -290,16 +305,16 @@ export function TrackRowMenu({ track, crateId }: TrackRowMenuProps): React.JSX.E
 
       {track.filepath && !isMissing && (
         <>
-          <MenuItem onClick={handleMoveFile} icon="↗">Move file to folder</MenuItem>
-          <MenuItem onClick={() => void handleShowInFinder()} icon="⊟">Show in Finder</MenuItem>
-          <MenuItem onClick={handleCopyFilepath} icon="⎘">Copy filepath</MenuItem>
+          <MenuItem onClick={handleMoveFile} icon={<FolderInput size={14} />}>Move file to folder</MenuItem>
+          <MenuItem onClick={() => void handleShowInFinder()} icon={<FolderSearch size={14} />}>Show in Finder</MenuItem>
+          <MenuItem onClick={handleCopyFilepath} icon={<Copy size={14} />}>Copy filepath</MenuItem>
           <Divider />
         </>
       )}
 
       <MenuItem
         onClick={() => { closeMenu(); void runRemoval(false, `Removed "${trackTitle}" from DeepCrated`) }}
-        icon={<Library size={14} />}
+        icon={<Library size={14} tone="danger" />}
       >
         Remove from DeepCrated
       </MenuItem>

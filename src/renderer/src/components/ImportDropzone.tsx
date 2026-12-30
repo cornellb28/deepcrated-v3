@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, CSSProperties } from 'react'
+import { ChevronDown } from '@renderer/components/icons'
 
 interface ImportDropzoneProps {
   onImportFolder: (path: string) => void
@@ -131,7 +132,7 @@ export function ImportDropzone({ onImportFolder, onImportFiles, disabled = false
           color: dragging ? '#a09be8' : '#555',
           transition: 'color 0.15s',
         }}>
-          {dragging ? '↓' : '⊕'}
+          {dragging ? <ChevronDown size={14} tone="success" style={{ display: 'block' }} /> : '⊕'}
         </span>
 
         {/* Label */}
@@ -163,7 +164,7 @@ export function ImportDropzone({ onImportFolder, onImportFiles, disabled = false
             transform: open ? 'rotate(180deg)' : 'none',
             transition: 'transform 0.15s',
           }}>
-            ▾
+            <ChevronDown size={12} style={{ display: 'block' }} />
           </span>
         )}
       </div>

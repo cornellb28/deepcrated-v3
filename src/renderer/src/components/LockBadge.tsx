@@ -1,5 +1,5 @@
 import React from 'react'
-import { Lock } from 'lucide-react'
+import { Lock } from '@renderer/components/icons'
 
 // The app-wide "visible but locked" marker for CLOUD features only. The
 // desktop app is free: never put this on a local feature. It is a display of

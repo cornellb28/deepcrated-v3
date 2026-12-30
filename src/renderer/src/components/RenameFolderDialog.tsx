@@ -6,11 +6,10 @@
 
 import React, { useState } from 'react'
 import { toast } from 'sonner'
-import { FolderPen } from 'lucide-react'
+import { FolderPen } from '@renderer/components/icons'
 import { Dialog, DialogContent } from '@renderer/components/ui/dialog'
 import { Button } from '@renderer/components/ui/button'
 
-const ACCENT = '#7f77dd'
 
 interface RenameFolderDialogProps {
   open: boolean
@@ -95,7 +94,7 @@ export function RenameFolderDialog({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '9px', marginBottom: '4px' }}>
-          <FolderPen size={15} style={{ color: ACCENT }} />
+          <FolderPen size={15} />
           <span style={{ fontSize: '14px', fontWeight: 500 }}>Rename folder</span>
         </div>
         <div style={{ fontSize: '11px', color: '#555', marginBottom: '14px', lineHeight: 1.5 }}>

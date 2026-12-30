@@ -4,11 +4,10 @@
 // the cloud, and only one of them is a small decision.
 
 import React, { useState } from 'react'
-import { Pencil, Trash2 } from 'lucide-react'
+import { Pencil, Trash2 } from '@renderer/components/icons'
 import { Dialog, DialogContent } from '@renderer/components/ui/dialog'
 import { Button } from '@renderer/components/ui/button'
 
-const ACCENT = '#7f77dd'
 const DANGER = '#d8695d'
 
 interface TagEditDialogProps {
@@ -66,7 +65,7 @@ export function TagEditDialog({
           {isDelete ? (
             <Trash2 size={15} style={{ color: DANGER }} />
           ) : (
-            <Pencil size={15} style={{ color: ACCENT }} />
+            <Pencil size={15} />
           )}
           <span style={{ fontSize: '14px', fontWeight: 500 }}>
             {isDelete ? 'Delete tag' : 'Rename tag'}

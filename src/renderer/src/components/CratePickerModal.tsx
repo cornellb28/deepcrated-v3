@@ -1,6 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { ChevronRight, FolderPlus, Search, UploadCloud } from 'lucide-react'
+import {
+  ChevronRight,
+  Folder,
+  FolderOpen,
+  FolderPlus,
+  Search,
+  UploadCloud
+} from '@renderer/components/icons'
 import { Dialog, DialogContent } from '@renderer/components/ui/dialog'
 import { Button } from '@renderer/components/ui/button'
 import { useLibraryStore } from '../store/useLibraryStore'
@@ -396,15 +403,25 @@ export function CratePickerModal({
 
                 <TriStateBox state={state} />
 
-                <span
-                  style={{
-                    width: '7px',
-                    height: '7px',
-                    borderRadius: '50%',
-                    background: node.color,
-                    flexShrink: 0
-                  }}
-                />
+                {hasChildren && isExpanded ? (
+                  <FolderOpen
+                    size={14}
+                    color={node.color}
+                    fill={node.color}
+                    fillOpacity={0.25}
+                    aria-hidden="true"
+                    style={{ flexShrink: 0 }}
+                  />
+                ) : (
+                  <Folder
+                    size={14}
+                    color={node.color}
+                    fill={node.color}
+                    fillOpacity={0.25}
+                    aria-hidden="true"
+                    style={{ flexShrink: 0 }}
+                  />
+                )}
 
                 <span
                   style={{

@@ -9,7 +9,7 @@
 // difference between the options IS those three lines.
 
 import React, { useState } from 'react'
-import { FolderMinus, FolderInput, Trash2 } from 'lucide-react'
+import { FolderMinus, FolderInput, Trash2 } from '@renderer/components/icons'
 import { Dialog, DialogContent } from '@renderer/components/ui/dialog'
 import { Button } from '@renderer/components/ui/button'
 
@@ -93,7 +93,7 @@ export function DeleteFolderDialog({
           <Option
             selected={choice === 'library'}
             onSelect={() => setChoice('library')}
-            icon={<FolderMinus size={16} />}
+            icon={<FolderMinus size={16} tone="inherit" />}
             accent="#378add"
             title="Remove from DeepCrated only"
             lines={
@@ -114,7 +114,7 @@ export function DeleteFolderDialog({
             <Option
               selected={choice === 'move'}
               onSelect={() => setChoice('move')}
-              icon={<FolderInput size={16} />}
+              icon={<FolderInput size={16} tone="inherit" />}
               accent="#1d9e75"
               title="Move tracks into the parent folder"
               lines={[
@@ -128,7 +128,7 @@ export function DeleteFolderDialog({
           <Option
             selected={choice === 'trash'}
             onSelect={() => setChoice('trash')}
-            icon={<Trash2 size={16} />}
+            icon={<Trash2 size={16} tone="inherit" />}
             accent="#d8695d"
             title="Move to Trash"
             danger

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { GripVertical, ChevronUp, ChevronDown, UploadCloud } from 'lucide-react'
+import { GripVertical, ChevronUp, ChevronDown, Folder, UploadCloud } from '@renderer/components/icons'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { TrackRow } from '../components/TrackRow'
 import { TrackCard } from '../components/TrackCard'
@@ -288,14 +288,13 @@ export function CrateView({ crateId }: CrateViewProps): React.JSX.Element {
           flexShrink: 0
         }}
       >
-        <span
-          style={{
-            width: '10px',
-            height: '10px',
-            borderRadius: '50%',
-            background: crate.color,
-            flexShrink: 0
-          }}
+        <Folder
+          size={16}
+          color={crate.color}
+          fill={crate.color}
+          fillOpacity={0.25}
+          aria-hidden="true"
+          style={{ flexShrink: 0 }}
         />
         <span style={{ fontSize: '14px', fontWeight: 500, color: '#e8e8f0' }}>{crate.name}</span>
         <span style={{ fontSize: '12px', color: '#555' }}>

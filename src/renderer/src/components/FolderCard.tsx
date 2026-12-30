@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { FolderPen, Trash2 } from 'lucide-react'
+import { FolderPen, Trash2 } from '@renderer/components/icons'
 import { MosaicArtwork } from './MosaicArtwork'
 
 interface FolderCardProps {

@@ -57,7 +57,53 @@
     --warning:      35 83% 40%;     /* #ba7517 */
     --danger:       17 67% 52%;     /* #d85a30 */
     --info:         210 70% 54%;    /* #378add */
+
+    /* Icon tones (components/icons.tsx). Rest colors are the brand tokens
+       above; hover/selected use the lighter tints the app already uses.
+       All pass 3:1 against every surface (#121212 to #3a3060). */
+    --icon-danger:        hsl(var(--danger));
+    --icon-danger-hover:  #e08a80;
+    --icon-success:       hsl(var(--success));
+    --icon-success-hover: #3db88a;
+    --icon-info:          hsl(var(--info));
+    --icon-info-hover:    #5d9fd8;
+    --icon-warning:       hsl(var(--warning));
+    --icon-warning-hover: #e0b95d;
+    --icon-brand:         hsl(var(--brand));
+    --icon-brand-hover:   #a09be8;
+    /* New: no existing token fits a brighter neutral (#555 / #6a6a80 fall
+       under 3:1 on the hover surface). */
+    --icon-neutral:       #8a8aa0;
+    --icon-neutral-hover: #c0c0d8;
   }
+}
+
+/* Icon tones. In the components layer so a utility class placed on an icon
+   can still override. */
+@layer components {
+  .dc-icon--danger  { color: var(--icon-danger); }
+  .dc-icon--success { color: var(--icon-success); }
+  .dc-icon--info    { color: var(--icon-info); }
+  .dc-icon--warning { color: var(--icon-warning); }
+  .dc-icon--brand   { color: var(--icon-brand); }
+  .dc-icon--neutral { color: var(--icon-neutral); }
+
+  /* Hover and selected: the lighter tint. */
+  :is(button, a, [role='button'], [role='menuitem'], [role='option']):hover:not(:disabled) .dc-icon--danger,
+  :is([aria-selected='true'], [aria-current]:not([aria-current='false'])) .dc-icon--danger { color: var(--icon-danger-hover); }
+  :is(button, a, [role='button'], [role='menuitem'], [role='option']):hover:not(:disabled) .dc-icon--success,
+  :is([aria-selected='true'], [aria-current]:not([aria-current='false'])) .dc-icon--success { color: var(--icon-success-hover); }
+  :is(button, a, [role='button'], [role='menuitem'], [role='option']):hover:not(:disabled) .dc-icon--info,
+  :is([aria-selected='true'], [aria-current]:not([aria-current='false'])) .dc-icon--info { color: var(--icon-info-hover); }
+  :is(button, a, [role='button'], [role='menuitem'], [role='option']):hover:not(:disabled) .dc-icon--warning,
+  :is([aria-selected='true'], [aria-current]:not([aria-current='false'])) .dc-icon--warning { color: var(--icon-warning-hover); }
+  :is(button, a, [role='button'], [role='menuitem'], [role='option']):hover:not(:disabled) .dc-icon--brand,
+  :is([aria-selected='true'], [aria-current]:not([aria-current='false'])) .dc-icon--brand { color: var(--icon-brand-hover); }
+  :is(button, a, [role='button'], [role='menuitem'], [role='option']):hover:not(:disabled) .dc-icon--neutral,
+  :is([aria-selected='true'], [aria-current]:not([aria-current='false'])) .dc-icon--neutral { color: var(--icon-neutral-hover); }
+
+  /* Disabled: drop the tone and take the control's own muted color. */
+  :is(:disabled, [aria-disabled='true']) .dc-icon { color: inherit; }
 }
 
 @layer base {
