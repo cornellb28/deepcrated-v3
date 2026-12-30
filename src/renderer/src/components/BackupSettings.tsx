@@ -73,7 +73,7 @@ function RestoreNotice({
     ? `the backup from ${formatWhen(result.backupCreatedAt)}`
     : 'a backup'
   return (
-    <div style={{ ...panel, borderColor: result.status === 'restored' ? '#3a3760' : warn }}>
+    <div style={{ ...panel, borderColor: result.status === 'restored' ? '#1f4a33' : warn }}>
       {result.status === 'restored' ? (
         <>
           <div style={{ fontSize: '12px', color: '#e8e8f0' }}>Library restored from {from}.</div>

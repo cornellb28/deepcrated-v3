@@ -42,7 +42,7 @@ export function LockedView({
         <div style={{ fontSize: '11px', color: '#777', lineHeight: 1.6, marginTop: '3px' }}>
           {description}
         </div>
-        <div style={{ fontSize: '10px', color: '#a09ae8', marginTop: '6px' }}>
+        <div style={{ fontSize: '10px', color: '#7fe3ab', marginTop: '6px' }}>
           Available on {requires}
         </div>
       </div>

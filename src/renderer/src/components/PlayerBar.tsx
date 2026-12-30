@@ -203,8 +203,8 @@ export function PlayerBar(): React.JSX.Element | null {
             width: '30px',
             height: '30px',
             borderRadius: '50%',
-            background: '#7f77dd',
-            color: '#fff'
+            background: '#4ed58a',
+            color: '#0e0e12'
           }}
         >
           {isPlaying ? '⏸' : '▶'}
@@ -262,7 +262,7 @@ export function PlayerBar(): React.JSX.Element | null {
             style={{
               flex: 1,
               height: `${Math.max(2, Math.round((h / maxAmp) * 38))}px`,
-              background: i < playedBars ? '#7f77dd' : '#2a2a3a',
+              background: i < playedBars ? '#4ed58a' : '#2a2a3a',
               borderRadius: '1px'
             }}
           />

@@ -9,6 +9,7 @@ import { BulkBar } from '../components/BulkBar'
 import { SeratoRunningConfirmDialog } from '../components/SeratoRunningConfirmDialog'
 import { useViewMode } from '../hooks/useViewMode'
 import { ViewModeToggle } from '../components/ViewModeToggle'
+import { displayColor } from '../lib/legacyColor'
 
 interface CrateViewProps {
   crateId: number
@@ -290,8 +291,8 @@ export function CrateView({ crateId }: CrateViewProps): React.JSX.Element {
       >
         <Folder
           size={16}
-          color={crate.color}
-          fill={crate.color}
+          color={displayColor(crate.color)}
+          fill={displayColor(crate.color)}
           fillOpacity={0.25}
           aria-hidden="true"
           style={{ flexShrink: 0 }}
@@ -314,9 +315,9 @@ export function CrateView({ crateId }: CrateViewProps): React.JSX.Element {
               alignItems: 'center',
               gap: '6px',
               background: 'none',
-              border: '0.5px solid #7f77dd',
+              border: '0.5px solid #4ed58a',
               borderRadius: '6px',
-              color: '#a09be8',
+              color: '#7fe3ab',
               fontSize: '12px',
               padding: '5px 10px',
               cursor: exporting || orderedTracks.length === 0 ? 'default' : 'pointer',
@@ -362,7 +363,7 @@ export function CrateView({ crateId }: CrateViewProps): React.JSX.Element {
                   gap: '3px',
                   background: 'none',
                   border: 'none',
-                  color: active ? '#a09be8' : '#555',
+                  color: active ? '#7fe3ab' : '#555',
                   fontSize: '10px',
                   fontWeight: 500,
                   letterSpacing: '0.5px',
@@ -445,11 +446,11 @@ export function CrateView({ crateId }: CrateViewProps): React.JSX.Element {
                   opacity: draggingId === track.id ? 0.4 : 1,
                   borderTop:
                     isDropTarget && !dropTarget?.after
-                      ? '2px solid #7f77dd'
+                      ? '2px solid #4ed58a'
                       : '2px solid transparent',
                   borderBottom:
                     isDropTarget && dropTarget?.after
-                      ? '2px solid #7f77dd'
+                      ? '2px solid #4ed58a'
                       : '2px solid transparent'
                 }}
               >

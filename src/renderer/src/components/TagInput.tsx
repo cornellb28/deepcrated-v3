@@ -3,6 +3,7 @@ import { toast } from 'sonner'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { Badge } from './ui/badge'
 import { fieldToMetaKey, withTrackIdentity } from '../lib/tagMeta'
+import { displayColor } from '../lib/legacyColor'
 
 interface TagInputProps {
   trackId: number
@@ -11,7 +12,7 @@ interface TagInputProps {
   color?: string // badge color for this field
 }
 
-export function TagInput({ trackId, field, label, color = '#7f77dd' }: TagInputProps): React.JSX.Element {
+export function TagInput({ trackId, field, label, color = '#4ed58a' }: TagInputProps): React.JSX.Element {
   const { tags: allTags } = useLibraryStore()
 
   const [appliedTags, setAppliedTags] = useState<Tag[]>([])
@@ -226,9 +227,9 @@ export function TagInput({ trackId, field, label, color = '#7f77dd' }: TagInputP
               key={tag.id}
               variant="outline"
               style={{
-                background: tag.color + '22',
-                color: tag.color,
-                borderColor: tag.color + '44',
+                background: displayColor(tag.color) + '22',
+                color: displayColor(tag.color),
+                borderColor: displayColor(tag.color) + '44',
                 fontSize: '11px',
                 fontWeight: 500,
                 display: 'inline-flex',
@@ -246,7 +247,7 @@ export function TagInput({ trackId, field, label, color = '#7f77dd' }: TagInputP
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: tag.color,
+                  color: displayColor(tag.color),
                   cursor: 'pointer',
                   padding: '0 2px',
                   fontSize: '12px',

@@ -77,13 +77,13 @@ export function TrackRow({
     handlePlayTrack()
   }
 
-  //const borderColor = isActive ? '#7f77dd' : 'transparent'
-  const bgColor = isActive ? '#1a1830' : isSelected ? '#1e1b3a' : '#1a1a26'
+  //const borderColor = isActive ? '#4ed58a' : 'transparent'
+  const bgColor = isActive ? '#122319' : isSelected ? '#13291d' : '#1a1a26'
 
   return (
     <div
       data-testid={`track-row-${track.id}`}
-      className="focus-visible:outline-2 focus-visible:outline-[#7f77dd] focus-visible:outline-offset-2"
+      className="focus-visible:outline-2 focus-visible:outline-[#4ed58a] focus-visible:outline-offset-2"
       onClick={handleRowClick}
       onDoubleClick={handleRowDoubleClick}
       onKeyDown={handleRowKeyDown}
@@ -119,7 +119,7 @@ export function TrackRow({
         <Checkbox
           checked={isSelected}
           onCheckedChange={() => onSelected?.(track.id, modifiersRef.current)}
-          className="border-[#333] data-[state=checked]:bg-[#7f77dd] data-[state=checked]:border-[#7f77dd]"
+          className="border-[#333] data-[state=checked]:bg-[#4ed58a] data-[state=checked]:border-[#4ed58a]"
         />
       </div>
       {/* Artwork + play overlay */}
@@ -160,8 +160,8 @@ export function TrackRow({
               inset: 0,
               zIndex: 2,
               border: 'none',
-              background: isCurrentTrack ? 'rgba(127,119,221,0.55)' : 'rgba(0,0,0,0.35)',
-              color: '#fff',
+              background: isCurrentTrack ? 'rgba(78, 213, 138, 0.9)' : 'rgba(0,0,0,0.35)',
+              color: isCurrentTrack ? '#0e0e12' : '#fff',
               fontSize: '12px',
               cursor: 'pointer',
               display: 'flex',

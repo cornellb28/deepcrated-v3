@@ -243,7 +243,7 @@ export function Inspector(): React.JSX.Element {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: prevTrack ? '#7f77dd' : '#2a2a3a',
+                  color: prevTrack ? '#4ed58a' : '#2a2a3a',
                   cursor: prevTrack ? 'pointer' : 'default',
                   fontSize: '16px',
                   padding: '2px 6px',
@@ -268,7 +268,7 @@ export function Inspector(): React.JSX.Element {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: nextTrack ? '#7f77dd' : '#2a2a3a',
+                  color: nextTrack ? '#4ed58a' : '#2a2a3a',
                   cursor: nextTrack ? 'pointer' : 'default',
                   fontSize: '16px',
                   padding: '2px 6px',
@@ -338,10 +338,10 @@ export function Inspector(): React.JSX.Element {
                 }}>
                   <div style={{
                     fontSize: '24px',
-                    color: '#7f77dd',
+                    color: '#4ed58a',
                     animation: 'spin 1s linear infinite',
                   }}>⟳</div>
-                  <span style={{ fontSize: '11px', color: '#a09be8' }}>
+                  <span style={{ fontSize: '11px', color: '#7fe3ab' }}>
                     Detecting BPM + key...
                   </span>
                 </div>
@@ -356,7 +356,7 @@ export function Inspector(): React.JSX.Element {
                 background: 'none',
                 border: 'none',
                 padding: 0,
-                color: '#7f77dd',
+                color: '#4ed58a',
                 fontSize: '11px',
                 cursor: 'pointer',
               }}
@@ -414,8 +414,8 @@ export function Inspector(): React.JSX.Element {
               </div>
 
               <TagInput trackId={track.id} field="artist" label="Artist" color="#d4537e" />
-              <TagInput trackId={track.id} field="genre" label="Genre" color="#9b8ed4" />
-              <TagInput trackId={track.id} field="comment" label="Comment" color="#7f77dd" />
+              <TagInput trackId={track.id} field="genre" label="Genre" color="#7fe3ab" />
+              <TagInput trackId={track.id} field="comment" label="Comment" color="#4ed58a" />
               <TagInput trackId={track.id} field="grouping" label="Grouping" color="#1d9e75" />
               <TagInput trackId={track.id} field="remixer" label="Remixer" color="#d85a30" />
               <TagInput trackId={track.id} field="label" label="Label" color="#378add" />
@@ -437,7 +437,7 @@ export function Inspector(): React.JSX.Element {
                     onBlur={(e) => saveField('bpm', e.target.value)}
                     onKeyDown={(e) => onKeyDown(e, 'bpm')}
                     onFocus={(e) => e.target.select()}
-                    className="h-7 text-xs font-mono bg-[#1a1a26] border-[#252535] text-[#c0c0d8] focus-visible:ring-[#7f77dd] pr-8"
+                    className="h-7 text-xs font-mono bg-[#1a1a26] border-[#252535] text-[#c0c0d8] focus-visible:ring-[#4ed58a] pr-8"
                   />
                   {analyzing && (
                     <span style={{
@@ -446,7 +446,7 @@ export function Inspector(): React.JSX.Element {
                       top: '50%',
                       transform: 'translateY(-50%)',
                       fontSize: '12px',
-                      color: '#7f77dd',
+                      color: '#4ed58a',
                     }}>
                       ⟳
                     </span>
@@ -478,7 +478,7 @@ export function Inspector(): React.JSX.Element {
                     cursor: analyzing ? 'wait' : 'pointer',
                     height: '28px',
                   }}
-                  onFocus={(e) => (e.target.style.borderColor = '#7f77dd')}
+                  onFocus={(e) => (e.target.style.borderColor = '#4ed58a')}
                   onBlur={(e) => (e.target.style.borderColor = '#252535')}
                 >
                   <option value="">
@@ -540,7 +540,7 @@ export function Inspector(): React.JSX.Element {
                     cursor: 'pointer',
                     height: '28px',
                   }}
-                  onFocus={(e) => (e.target.style.borderColor = '#7f77dd')}
+                  onFocus={(e) => (e.target.style.borderColor = '#4ed58a')}
                   onBlur={(e) => (e.target.style.borderColor = '#252535')}
                 >
                   <option value="">—</option>
@@ -585,7 +585,7 @@ export function Inspector(): React.JSX.Element {
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#7f77dd',
+                    color: '#4ed58a',
                     fontSize: '11px',
                     cursor: 'pointer',
                     padding: 0,
@@ -667,7 +667,7 @@ const EditField = React.forwardRef<HTMLInputElement, EditFieldProps>(
         onBlur={(e) => onSave(e.target.value)}
         onKeyDown={onKeyDown}
         onFocus={(e) => e.target.select()}
-        className="h-7 text-xs font-mono bg-[#1a1a26] border-[#252535] text-[#c0c0d8] focus-visible:ring-[#7f77dd]"
+        className="h-7 text-xs font-mono bg-[#1a1a26] border-[#252535] text-[#c0c0d8] focus-visible:ring-[#4ed58a]"
       />
     </div>
   )

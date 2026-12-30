@@ -22,7 +22,7 @@ import { Bell } from '@renderer/components/icons'
 import { ReconciliationModal } from './ReconciliationModal'
 
 const POLL_MS = 8000
-const ACCENT = '#7f77dd'
+const ACCENT = '#4ed58a'
 
 export function NotificationBell(): React.JSX.Element {
   const [count, setCount] = useState(0)
@@ -116,7 +116,7 @@ export function NotificationBell(): React.JSX.Element {
               padding: '0 3px',
               borderRadius: '999px',
               background: ACCENT,
-              color: '#fff',
+              color: '#0e0e12',
               fontSize: '9px',
               fontWeight: 600,
               lineHeight: '13px',

@@ -111,18 +111,18 @@ export function TrackCard({
   }
 
   const borderColor = isActive
-    ? '#7f77dd'
+    ? '#4ed58a'
     : isSelected
-      ? '#3a3060'
+      ? '#1f4a33'
       : hovered
         ? '#2a2a40'
         : '#1e1e2a'
-  const bgColor = isSelected ? '#1e1b3a' : isActive ? '#1a1830' : hovered ? '#1b1b28' : '#13131b'
+  const bgColor = isSelected ? '#13291d' : isActive ? '#122319' : hovered ? '#1b1b28' : '#13131b'
 
   return (
     <div
       data-testid={`track-card-${track.id}`}
-      className="focus-visible:outline-2 focus-visible:outline-[#7f77dd] focus-visible:outline-offset-2"
+      className="focus-visible:outline-2 focus-visible:outline-[#4ed58a] focus-visible:outline-offset-2"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={() => setActiveTrack(track.id)}
@@ -189,7 +189,7 @@ export function TrackCard({
             checked={isSelected}
             onCheckedChange={() => onSelect?.(track.id, modifiersRef.current)}
             onClick={(e) => e.stopPropagation()}
-            className="border-[rgba(255,255,255,0.4)] bg-[rgba(0,0,0,0.5)] data-[state=checked]:bg-[#7f77dd] data-[state=checked]:border-[#7f77dd]"
+            className="border-[rgba(255,255,255,0.4)] bg-[rgba(0,0,0,0.5)] data-[state=checked]:bg-[#4ed58a] data-[state=checked]:border-[#4ed58a]"
           />
         </div>
 
@@ -208,8 +208,8 @@ export function TrackCard({
               height: '26px',
               borderRadius: '50%',
               border: 'none',
-              background: isCurrentTrack ? '#7f77dd' : 'rgba(0,0,0,0.6)',
-              color: '#fff',
+              background: isCurrentTrack ? '#4ed58a' : 'rgba(0,0,0,0.6)',
+              color: isCurrentTrack ? '#0e0e12' : '#fff',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',

@@ -10,17 +10,67 @@ import {
   EyeOff,
   Folder,
   FolderOpen,
-  ChevronsLeft,
-  ChevronsRight
+  ChevronLeft,
+  HardDrive,
+  LayoutDashboard,
+  LayoutGrid,
+  Music,
+  Settings,
+  Tags,
+  type LucideIcon
 } from '@renderer/components/icons'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { DeleteCrateConfirmDialog } from './DeleteCrateConfirmDialog'
 import { SeratoRunningConfirmDialog } from './SeratoRunningConfirmDialog'
+import { displayColor } from '../lib/legacyColor'
 
 // The kanban board view is gone — the status columns it showed are now
 // tabs in the track tab bar (see lib/tabs.ts), built from the same boards
 // rows. Boards remain the status system; only the view was removed.
 type View = 'dashboard' | 'library' | 'browse' | 'tags' | 'folders' | 'crates' | 'settings'
+
+// Collapsed-rail colors, one per section. Each passes 4.5:1 as text on the
+// pill (#0e0e12) and 3:1 as an icon on its tinted square at rest.
+const RAIL = {
+  dashboard: '#ffd400',
+  library: '#5d9fd8',
+  browse: '#f2994a',
+  tags: '#e46a92',
+  folders: '#4cc3d9',
+  crates: '#4ed58a',
+  settings: '#4ed58a'
+} as const
+
+// One section in the collapsed sidebar. At rest a tinted square holding the
+// icon in its section color; on hover/focus it grows into a pill in that
+// color with the section name (styles: .dc-rail-item in main.css).
+function RailItem({
+  icon: Icon,
+  label,
+  color,
+  active,
+  onClick
+}: {
+  icon: LucideIcon
+  label: string
+  color: string
+  active: boolean
+  onClick: () => void
+}): React.JSX.Element {
+  return (
+    <div className="dc-rail-item" style={{ ['--rail' as string]: color }}>
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={label}
+        aria-current={active ? 'page' : undefined}
+      >
+        <Icon size={18} strokeWidth={2.75} />
+        <span className="dc-rail-label">{label}</span>
+      </button>
+    </div>
+  )
+}
 
 interface SidebarProps {
   activeView: View
@@ -63,49 +113,39 @@ export function Sidebar({
 }: SidebarProps): React.JSX.Element {
   const { tracks } = useLibraryStore()
 
-  const navItem = (view: View, label: string, icon: string, count?: number): React.JSX.Element => {
+  const navItem = (
+    view: Exclude<View, 'crates' | 'settings'>,
+    label: string,
+    icon: LucideIcon,
+    count?: number
+  ): React.JSX.Element => {
     const isActive = activeView === view
+    if (collapsed) {
+      return (
+        <RailItem
+          icon={icon}
+          label={label}
+          color={RAIL[view]}
+          active={isActive}
+          onClick={() => onViewChange(view)}
+        />
+      )
+    }
+    // Expanded: the same solid pill the collapsed rail shows on hover, in
+    // the section's color with its name (styles: .dc-nav-pill in main.css).
+    const Icon = icon
     return (
       <button
+        type="button"
+        className="dc-nav-pill"
+        style={{ ['--rail' as string]: RAIL[view] }}
         onClick={() => onViewChange(view)}
-        title={collapsed ? label : undefined}
-        aria-label={label}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: collapsed ? 'center' : 'space-between',
-          width: '100%',
-          padding: collapsed ? '7px 0' : '7px 12px',
-          background: isActive ? '#1a1a26' : 'none',
-          border: 'none',
-          borderRadius: '6px',
-          color: isActive ? '#a09be8' : '#666',
-          fontSize: '13px',
-          cursor: 'pointer',
-          textAlign: 'left',
-          borderRight: isActive ? '2px solid #7f77dd' : '2px solid transparent'
-        }}
+        aria-label={count !== undefined ? `${label}, ${count}` : label}
+        aria-current={isActive ? 'page' : undefined}
       >
-        {collapsed ? (
-          <span>{icon}</span>
-        ) : (
-          <>
-            <span>{label}</span>
-            {count !== undefined && (
-              <span
-                style={{
-                  fontSize: '11px',
-                  background: '#1e1e2a',
-                  padding: '1px 6px',
-                  borderRadius: '10px',
-                  color: '#444'
-                }}
-              >
-                {count}
-              </span>
-            )}
-          </>
-        )}
+        <Icon size={16} strokeWidth={2.75} />
+        <span className="dc-nav-pill-label">{label}</span>
+        {count !== undefined && <span className="dc-nav-pill-count">{count}</span>}
       </button>
     )
   }
@@ -139,7 +179,12 @@ export function Sidebar({
         flexDirection: 'column',
         gap: '2px',
         transition: 'width 0.15s ease',
-        overflowY: 'auto'
+        // Collapsed: the rail's hover pills grow past the 48px edge, so the
+        // sidebar must not clip them (its content is short when collapsed).
+        overflow: collapsed ? 'visible' : undefined,
+        overflowY: collapsed ? 'visible' : 'auto',
+        position: 'relative',
+        zIndex: collapsed ? 20 : undefined
       }}
     >
       {/* Collapse toggle */}
@@ -172,25 +217,28 @@ export function Sidebar({
           style={{
             background: 'none',
             border: 'none',
-            color: '#444',
             cursor: 'pointer',
-            fontSize: '12px',
-            padding: '2px 4px',
-            lineHeight: 1
+            padding: '2px',
+            lineHeight: 1,
+            display: 'flex'
           }}
         >
-          {collapsed ? <ChevronsRight size={14} /> : <ChevronsLeft size={14} />}
+          {collapsed ? (
+            <ChevronRight size={20} strokeWidth={3} tone="brand" />
+          ) : (
+            <ChevronLeft size={20} strokeWidth={3} tone="brand" />
+          )}
         </button>
       </div>
 
       {/* ── Browse section ───────────────────────── */}
       {sectionLabel('Browse')}
 
-      {navItem('dashboard', 'Overview', '◉')}
-      {navItem('library', 'All tracks', '♫', tracks.length)}
-      {navItem('browse', 'Browse all', '▦')}
-      {navItem('tags', 'Tags Cloud', '♪')}
-      {navItem('folders', 'Folders', '⊟')}
+      {navItem('dashboard', 'Overview', LayoutDashboard)}
+      {navItem('library', 'All tracks', Music, tracks.length)}
+      {navItem('browse', 'Browse all', LayoutGrid)}
+      {navItem('tags', 'Tags Cloud', Tags)}
+      {navItem('folders', 'Folders', HardDrive)}
 
       <CratesSection
         collapsed={collapsed}
@@ -206,30 +254,39 @@ export function Sidebar({
       {/* Push settings to bottom */}
       <div style={{ flex: 1 }} />
 
-      {/* Settings */}
-      <button
-        onClick={onOpenSettings}
-        title={collapsed ? 'Settings' : undefined}
-        aria-label="Settings"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: collapsed ? 'center' : 'flex-start',
-          gap: '8px',
-          width: '100%',
-          padding: collapsed ? '7px 0' : '7px 12px',
-          background: activeView === 'settings' ? '#1a1a26' : 'none',
-          border: 'none',
-          borderRadius: '6px',
-          color: activeView === 'settings' ? '#a09be8' : '#555',
-          fontSize: '13px',
-          cursor: 'pointer',
-          textAlign: 'left'
-        }}
-      >
-        <span>⚙</span>
-        {!collapsed && <span>Settings</span>}
-      </button>
+      {/* Settings: the gear is green like the collapse chevron, and larger. */}
+      {collapsed ? (
+        <RailItem
+          icon={Settings}
+          label="Settings"
+          color={RAIL.settings}
+          active={activeView === 'settings'}
+          onClick={onOpenSettings}
+        />
+      ) : (
+        <button
+          onClick={onOpenSettings}
+          aria-label="Settings"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'flex-start',
+            gap: '9px',
+            width: '100%',
+            padding: '7px 10px',
+            background: activeView === 'settings' ? '#1a1a26' : 'none',
+            border: 'none',
+            borderRadius: '6px',
+            color: activeView === 'settings' ? '#7fe3ab' : '#8a8aa0',
+            fontSize: '13px',
+            cursor: 'pointer',
+            textAlign: 'left'
+          }}
+        >
+          <Settings size={20} strokeWidth={2.5} style={{ color: RAIL.settings, flexShrink: 0 }} />
+          <span>Settings</span>
+        </button>
+      )}
     </div>
   )
 }
@@ -288,13 +345,13 @@ function CratesSection({
     setNewName('')
     setCreating(false)
     if (!trimmed) return
-    const result = await window.api.crates.insert(trimmed, null, '#7f77dd')
+    const result = await window.api.crates.insert(trimmed, null, '#4ed58a')
     if (result.ok && result.id !== undefined) {
       const now = Math.floor(Date.now() / 1000)
       upsertCrateLocally({
         id: result.id,
         name: trimmed,
-        color: '#7f77dd',
+        color: '#4ed58a',
         parent_crate_id: null,
         created_at: now,
         updated_at: now,
@@ -402,10 +459,10 @@ function CratesSection({
             gap: '6px',
             width: '100%',
             padding: `5px 8px 5px ${12 + depth * 14}px`,
-            background: isSelected ? '#1a1a26' : isDropTarget ? '#1e1b3a' : 'none',
-            border: isDropTarget ? '1px dashed #7f77dd' : '1px solid transparent',
+            background: isSelected ? '#1a1a26' : isDropTarget ? '#13291d' : 'none',
+            border: isDropTarget ? '1px dashed #4ed58a' : '1px solid transparent',
             borderRadius: '6px',
-            color: isSelected ? '#a09be8' : '#666',
+            color: isSelected ? '#7fe3ab' : '#666',
             fontSize: '12px',
             cursor: 'pointer',
             opacity: draggingId === node.id ? 0.4 : 1
@@ -425,8 +482,8 @@ function CratesSection({
           {node.children.length > 0 ? (
             <FolderOpen
               size={14}
-              color={node.color}
-              fill={node.color}
+              color={displayColor(node.color)}
+              fill={displayColor(node.color)}
               fillOpacity={0.25}
               aria-hidden="true"
               style={{ flexShrink: 0 }}
@@ -434,8 +491,8 @@ function CratesSection({
           ) : (
             <Folder
               size={14}
-              color={node.color}
-              fill={node.color}
+              color={displayColor(node.color)}
+              fill={displayColor(node.color)}
               fillOpacity={0.25}
               aria-hidden="true"
               style={{ flexShrink: 0 }}
@@ -462,7 +519,7 @@ function CratesSection({
                 flex: 1,
                 minWidth: 0,
                 background: '#14141c',
-                border: '0.5px solid #7f77dd',
+                border: '0.5px solid #4ed58a',
                 borderRadius: '4px',
                 color: '#e8e8f0',
                 fontSize: '12px',
@@ -539,25 +596,7 @@ function CratesSection({
 
   if (collapsed) {
     return (
-      <button
-        onClick={onOpen}
-        title="Crates"
-        aria-label="Crates"
-        style={{
-          display: 'flex',
-          justifyContent: 'center',
-          width: '100%',
-          padding: '7px 0',
-          background: active ? '#1a1a26' : 'none',
-          border: 'none',
-          borderRadius: '6px',
-          color: active ? '#a09be8' : '#666',
-          fontSize: '13px',
-          cursor: 'pointer'
-        }}
-      >
-        ◫
-      </button>
+      <RailItem icon={Folder} label="Crates" color={RAIL.crates} active={active} onClick={onOpen} />
     )
   }
 
@@ -660,7 +699,7 @@ function CratesSection({
               style={{
                 margin: '2px 8px 2px 12px',
                 background: '#14141c',
-                border: '0.5px solid #7f77dd',
+                border: '0.5px solid #4ed58a',
                 borderRadius: '4px',
                 color: '#e8e8f0',
                 fontSize: '12px',

@@ -748,7 +748,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
             gap: '5px',
             flexShrink: 0
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = '#a09be8')}
+          onMouseEnter={(e) => (e.currentTarget.style.color = '#7fe3ab')}
           onMouseLeave={(e) => (e.currentTarget.style.color = '#555')}
         >
           <Library size={12} />
@@ -795,9 +795,9 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
         style={{
           padding: '24px 24px 20px',
           background: isDraggingFiles
-            ? 'linear-gradient(180deg, #241f3d 0%, #1a1626 100%)'
+            ? 'linear-gradient(180deg, #17301f 0%, #121c16 100%)'
             : 'linear-gradient(180deg, #1a1a26 0%, #13131b 100%)',
-          borderBottom: isDraggingFiles ? '2px dashed #7f77dd' : '2px dashed transparent',
+          borderBottom: isDraggingFiles ? '2px dashed #4ed58a' : '2px dashed transparent',
           flexShrink: 0,
           transition: 'background 0.15s, border-color 0.15s'
         }}
@@ -820,7 +820,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
                 fontWeight: 500,
                 letterSpacing: '1px',
                 textTransform: 'uppercase',
-                color: isDraggingFiles ? '#a09be8' : '#555',
+                color: isDraggingFiles ? '#7fe3ab' : '#555',
                 marginBottom: '6px'
               }}
             >
@@ -940,7 +940,7 @@ export function FolderView({ libraryRoots, onRootsChanged }: FolderViewProps): R
         style={{
           flex: 1,
           overflowY: 'auto',
-          outline: isDraggingFiles ? '2px dashed #7f77dd' : 'none',
+          outline: isDraggingFiles ? '2px dashed #4ed58a' : 'none',
           outlineOffset: '-2px'
         }}
       >
@@ -1136,14 +1136,15 @@ function IconButton({
   // rename, ...; see components/icons.tsx). This only tints the button's
   // border on hover, and the label stays in the tooltip and accessible name,
   // so color is never the only signal for a destructive action.
-  const hoverColor = danger ? '#d8695d' : '#a09be8'
-  const hoverBorder = danger ? '#d8695d55' : '#3a3060'
+  const hoverColor = danger ? '#d8695d' : '#7fe3ab'
+  const hoverBorder = danger ? '#d8695d55' : '#1f4a33'
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      title={label}
+      className="dc-tip"
+      data-tip={label}
       aria-label={label}
       style={{
         display: 'inline-flex',

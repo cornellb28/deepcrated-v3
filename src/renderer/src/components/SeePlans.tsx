@@ -7,7 +7,7 @@ import { Button } from '@renderer/components/ui/button'
 // honest locks for individual cloud features live where those features are,
 // never a gate on anything local.
 
-const ACCENT = '#7f77dd'
+const ACCENT = '#4ed58a'
 
 interface SeePlansProps {
   signedIn: boolean
@@ -24,7 +24,7 @@ export function SeePlans({ signedIn, onSeePlans }: SeePlansProps): React.JSX.Ele
           padding: '12px 14px',
           border: `0.5px solid ${ACCENT}55`,
           borderRadius: '6px',
-          background: 'rgba(127, 119, 221, 0.08)'
+          background: 'rgba(78, 213, 138, 0.08)'
         }}
       >
         <div style={{ fontSize: '13px', color: '#e8e8f0' }}>Free desktop app</div>

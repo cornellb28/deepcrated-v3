@@ -100,8 +100,8 @@ export function ImportDropzone({ onImportFolder, onImportFiles, disabled = false
     return () => document.removeEventListener('mousedown', handle)
   }, [])
 
-  const borderColor = dragging ? '#7f77dd' : '#252535'
-  const bgColor = dragging ? '#1a1830' : '#13131b'
+  const borderColor = dragging ? '#4ed58a' : '#252535'
+  const bgColor = dragging ? '#122319' : '#13131b'
 
   return (
     <div style={{ position: 'relative', flexShrink: 0 }}>
@@ -129,7 +129,7 @@ export function ImportDropzone({ onImportFolder, onImportFiles, disabled = false
         {/* Icon */}
         <span style={{
           fontSize: '14px',
-          color: dragging ? '#a09be8' : '#555',
+          color: dragging ? '#7fe3ab' : '#555',
           transition: 'color 0.15s',
         }}>
           {dragging ? <ChevronDown size={14} tone="success" style={{ display: 'block' }} /> : '⊕'}
@@ -140,7 +140,7 @@ export function ImportDropzone({ onImportFolder, onImportFiles, disabled = false
           <div style={{
             fontSize: '11px',
             fontWeight: 500,
-            color: dragging ? '#a09be8' : disabled ? '#444' : '#c0c0d8',
+            color: dragging ? '#7fe3ab' : disabled ? '#444' : '#c0c0d8',
             transition: 'color 0.15s',
           }}>
             {disabled

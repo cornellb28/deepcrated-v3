@@ -101,8 +101,14 @@ test('a status tab keys off the board id so it survives a rename', () => {
 
 test('a status tab carries its board colour and a built-in does not', () => {
   const tabs = buildTabs(SEEDED_BOARDS)
-  expect(tabs.find((t) => t.id === statusTabId(4))?.color).toBe('#7F77DD')
+  expect(tabs.find((t) => t.id === statusTabId(3))?.color).toBe('#1D9E75')
   expect(tabs.find((t) => t.id === ALL_MUSIC_TAB_ID)?.color).toBeUndefined()
+})
+
+test('a board still saved in the old brand purple shows in the brand green', () => {
+  // Stored colours are not rewritten; displayColor maps the legacy hex.
+  const tabs = buildTabs(SEEDED_BOARDS)
+  expect(tabs.find((t) => t.id === statusTabId(4))?.color).toBe('#4ed58a')
 })
 
 test('with no boards at all there are still the three built-in tabs', () => {

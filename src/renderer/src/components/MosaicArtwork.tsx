@@ -12,9 +12,9 @@ interface MosaicArtworkProps {
 // Generates a consistent color from a string — same as genre colors
 function folderColor(name: string): string {
   const colors = [
-    '#7f77dd', '#1d9e75', '#d85a30',
+    '#4ed58a', '#1d9e75', '#d85a30',
     '#378add', '#ba7517', '#d4537e',
-    '#534ab7', '#0f6e56', '#993c1d',
+    '#2f9e62', '#0f6e56', '#993c1d',
   ]
   let hash = 0
   for (const char of name) {

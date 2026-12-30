@@ -30,9 +30,9 @@ export function LockBadge({ requires, onOpenPlan }: LockBadgeProps): React.JSX.E
     padding: '1px 7px',
     fontSize: '10px',
     lineHeight: 1.6,
-    color: '#a09ae8',
-    background: 'rgba(127, 119, 221, 0.12)',
-    border: '0.5px solid rgba(127, 119, 221, 0.35)',
+    color: '#7fe3ab',
+    background: 'rgba(78, 213, 138, 0.12)',
+    border: '0.5px solid rgba(78, 213, 138, 0.35)',
     borderRadius: '999px',
     whiteSpace: 'nowrap'
   }

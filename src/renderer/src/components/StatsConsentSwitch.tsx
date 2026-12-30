@@ -54,7 +54,7 @@ export function StatsConsentSwitch(): React.JSX.Element {
               e.preventDefault()
               void window.api.openExternal(PRIVACY_URL)
             }}
-            style={{ color: '#7f77dd' }}
+            style={{ color: '#4ed58a' }}
           >
             Learn more
           </a>

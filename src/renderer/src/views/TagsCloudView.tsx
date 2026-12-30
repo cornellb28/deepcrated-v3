@@ -4,6 +4,7 @@ import { Pencil, Trash2, ChevronDown } from '@renderer/components/icons'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { Badge } from '@renderer/components/ui/badge'
 import { TagEditDialog } from '../components/TagEditDialog'
+import { displayColor } from '../lib/legacyColor'
 
 // Fields in alphabetical order
 const FIELD_ORDER = [
@@ -228,9 +229,9 @@ export function TagsCloudView({ onTagSelect }: TagsCloudViewProps): React.JSX.El
                         variant="outline"
                         onClick={() => onTagSelect(tag)}
                         style={{
-                          background: tag.color + '22',
-                          color: tag.color,
-                          borderColor: tag.color + '44',
+                          background: displayColor(tag.color) + '22',
+                          color: displayColor(tag.color),
+                          borderColor: displayColor(tag.color) + '44',
                           fontSize: '11px',
                           fontWeight: 500,
                           cursor: 'pointer',
@@ -239,10 +240,10 @@ export function TagsCloudView({ onTagSelect }: TagsCloudViewProps): React.JSX.El
                           transition: 'all 0.1s'
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.background = tag.color + '44'
+                          e.currentTarget.style.background = displayColor(tag.color) + '44'
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.background = tag.color + '22'
+                          e.currentTarget.style.background = displayColor(tag.color) + '22'
                         }}
                       >
                         {tag.value}

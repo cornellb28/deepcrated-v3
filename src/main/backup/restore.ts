@@ -26,13 +26,13 @@
 import Database from 'better-sqlite3'
 import { copyFileSync, existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'fs'
 import { join } from 'path'
-import { DELIMITER_MIGRATION_VERSION } from '../syncSchema'
+import { STAGES_MIGRATION_VERSION } from '../stagesMigration'
 import { checkBackupFile, sha256File, type CheckResult } from './core'
 
 // The newest library version (user_version) this app writes. A backup from
 // a newer app may hold things this one would misread or drop. Keep in step
 // with the last migration in syncSchema.ts.
-export const LIBRARY_SCHEMA_VERSION = DELIMITER_MIGRATION_VERSION
+export const LIBRARY_SCHEMA_VERSION = STAGES_MIGRATION_VERSION
 
 const PENDING = 'restore-pending.json'
 const RESULT = 'restore-result.json'

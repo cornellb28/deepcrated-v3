@@ -335,7 +335,7 @@ export function ReconciliationModal({
               onClick={acceptAll}
               disabled={loading}
               className="text-xs"
-              style={{ borderColor: '#7f77dd', color: '#a09be8' }}
+              style={{ borderColor: '#4ed58a', color: '#7fe3ab' }}
             >
               Accept all {bulkPending.length} changes
             </Button>
@@ -517,9 +517,9 @@ function ChangeRow({
             disabled={accepting}
             style={{
               background: '#252535',
-              border: '0.5px solid #7f77dd',
+              border: '0.5px solid #4ed58a',
               borderRadius: '4px',
-              color: '#a09be8',
+              color: '#7fe3ab',
               fontSize: '11px',
               padding: '3px 8px',
               cursor: accepting ? 'wait' : 'pointer',

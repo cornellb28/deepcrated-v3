@@ -9,6 +9,7 @@
 
 import React from 'react'
 import { useLibraryStore } from '../store/useLibraryStore'
+import { displayColor } from '../lib/legacyColor'
 
 type TagBadgeSize = 'xs' | 'sm'
 
@@ -44,9 +45,9 @@ export function TagBadge({
         height: xs ? '15px' : '20px',
         padding: xs ? '0 6px' : '0 6px',
         borderRadius: '4px',
-        background: `${tag.color}22`,
-        color: tag.color,
-        border: `0.5px solid ${tag.color}44`,
+        background: `${displayColor(tag.color)}22`,
+        color: displayColor(tag.color),
+        border: `0.5px solid ${displayColor(tag.color)}44`,
         whiteSpace: 'nowrap',
         overflow: 'hidden',
         textOverflow: 'ellipsis',
@@ -57,12 +58,12 @@ export function TagBadge({
         transition: 'background 0.12s ease, border-color 0.12s ease'
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.background = `${tag.color}38`
-        e.currentTarget.style.borderColor = `${tag.color}88`
+        e.currentTarget.style.background = `${displayColor(tag.color)}38`
+        e.currentTarget.style.borderColor = `${displayColor(tag.color)}88`
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.background = `${tag.color}22`
-        e.currentTarget.style.borderColor = `${tag.color}44`
+        e.currentTarget.style.background = `${displayColor(tag.color)}22`
+        e.currentTarget.style.borderColor = `${displayColor(tag.color)}44`
       }}
     >
       {tag.value}

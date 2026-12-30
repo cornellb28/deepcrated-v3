@@ -13,6 +13,7 @@ import React from 'react'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { queueStageWrite } from '../lib/stageCommit'
 import { cycleHint, nextStageId, stageById, STAGE_NOUN } from '../lib/stages'
+import { displayColor } from '../lib/legacyColor'
 
 type StageVariant = 'pill' | 'inline'
 type StageSize = 'sm' | 'md'
@@ -46,7 +47,7 @@ export function StageCycler({
   if (!stage && !placeholder) return null
 
   const label = stage?.name ?? placeholder ?? STAGE_NOUN
-  const color = stage?.color ?? '#6a6a80'
+  const color = displayColor(stage?.color) ?? '#6a6a80'
   const fontSize = size === 'md' ? '11px' : variant === 'inline' ? '9px' : '10px'
   const dot = size === 'md' ? '6px' : variant === 'inline' ? '6px' : '5px'
 

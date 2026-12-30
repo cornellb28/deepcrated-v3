@@ -27,7 +27,7 @@ export function EmptyState({
         background: '#0e0e12',
         padding: '48px',
         textAlign: 'center',
-        border: isDragging ? '2px dashed #7f77dd' : '2px dashed transparent',
+        border: isDragging ? '2px dashed #4ed58a' : '2px dashed transparent',
         borderRadius: '12px',
         margin: isDragging ? '8px' : '10px',
         transition: 'border-color 0.15s, margin 0.15s'
@@ -55,13 +55,13 @@ export function EmptyState({
               width: '80px',
               height: '80px',
               borderRadius: '20px',
-              background: 'linear-gradient(135deg, #7f77dd 0%, #534ab7 100%)',
+              background: 'linear-gradient(135deg, #4ed58a 0%, #2f9e62 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: '36px',
               marginBottom: '24px',
-              boxShadow: '0 8px 32px #7f77dd44'
+              boxShadow: '0 8px 32px #4ed58a44'
             }}
           >
             ♫
@@ -140,15 +140,15 @@ export function EmptyState({
             onClick={onImport}
             disabled={isAnalyzing}
             style={{
-              background: '#7f77dd',
+              background: '#4ed58a',
               border: 'none',
-              color: '#fff',
+              color: '#0e0e12',
               fontSize: '14px',
               padding: '10px 28px',
               height: 'auto',
               borderRadius: '8px',
               cursor: isAnalyzing ? 'wait' : 'pointer',
-              boxShadow: '0 4px 16px #7f77dd44'
+              boxShadow: '0 4px 16px #4ed58a44'
             }}
           >
             {isAnalyzing ? 'Importing...' : '+ Import your music folder'}

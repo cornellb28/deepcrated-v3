@@ -89,9 +89,9 @@ export function MoveConfirmDialog({
             height: '16px',
             borderRadius: '3px',
             border: dontAskAgain
-              ? '0.5px solid #7f77dd'
+              ? '0.5px solid #4ed58a'
               : '0.5px solid #333',
-            background: dontAskAgain ? '#7f77dd' : 'none',
+            background: dontAskAgain ? '#4ed58a' : 'none',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -99,7 +99,7 @@ export function MoveConfirmDialog({
             transition: 'all 0.1s'
           }}>
             {dontAskAgain && (
-              <span style={{ color: '#fff', fontSize: '10px' }}>✓</span>
+              <span style={{ color: '#0e0e12', fontSize: '10px' }}>✓</span>
             )}
           </div>
           <span style={{ fontSize: '12px', color: '#555' }}>
@@ -124,8 +124,8 @@ export function MoveConfirmDialog({
             onClick={() => onConfirm(dontAskAgain)}
             className="flex-1 text-xs"
             style={{
-              borderColor: '#7f77dd',
-              color: '#a09be8'
+              borderColor: '#4ed58a',
+              color: '#7fe3ab'
             }}
           >
             {confirmLabel}

@@ -24,6 +24,7 @@ import { CratePickerModal } from './CratePickerModal'
 import { BulkEditModal } from './BulkEditModal'
 import { MoveToModal } from './MoveToModal'
 import { reanalyzeTrack } from '../lib/reanalyze'
+import { displayColor } from '../lib/legacyColor'
 
 interface TrackRowMenuProps {
   track: Track
@@ -282,7 +283,7 @@ export function TrackRowMenu({ track, crateId }: TrackRowMenuProps): React.JSX.E
             <MenuItem key={board.id} onClick={() => handleMoveToBoard(board.id)} indent>
               <span style={{
                 width: '8px', height: '8px', borderRadius: '50%',
-                background: board.color, flexShrink: 0, display: 'inline-block',
+                background: displayColor(board.color), flexShrink: 0, display: 'inline-block',
               }} />
               {board.name}
             </MenuItem>

@@ -25,7 +25,7 @@ import {
   type FolderNode
 } from '../lib/folderTree'
 
-const ACCENT = '#7f77dd'
+const ACCENT = '#4ed58a'
 const RECENTS_KEY = 'recent_move_destinations'
 const MAX_RECENTS = 5
 // How many second-level directories the open reads ahead of being asked.
@@ -607,7 +607,7 @@ export function MoveToModal({
                       cursor: 'pointer',
                       flexShrink: 0
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = '#a09be8')}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = '#7fe3ab')}
                     onMouseLeave={(e) => (e.currentTarget.style.color = '#6a6a80')}
                   >
                     <FolderPlus size={11} />
@@ -654,7 +654,7 @@ export function MoveToModal({
                     className="text-xs"
                     disabled={!newName.trim() || creating}
                     onClick={() => void handleCreateFolder()}
-                    style={{ borderColor: ACCENT, color: '#a09be8' }}
+                    style={{ borderColor: ACCENT, color: '#7fe3ab' }}
                   >
                     Create
                   </Button>
@@ -697,7 +697,7 @@ export function MoveToModal({
             onClick={() => void commitMove()}
             style={{
               borderColor: selectedPath ? ACCENT : '#252535',
-              color: selectedPath ? '#a09be8' : '#3f3f4e'
+              color: selectedPath ? '#7fe3ab' : '#3f3f4e'
             }}
           >
             {moving
@@ -763,7 +763,7 @@ function Row({
   onToggleExpand?: () => void
   onClick: () => void
 }): React.JSX.Element {
-  const background = selected ? '#2a2740' : cursored ? '#242433' : 'transparent'
+  const background = selected ? '#1b3325' : cursored ? '#242433' : 'transparent'
 
   return (
     <div

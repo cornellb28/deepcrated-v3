@@ -81,7 +81,7 @@ export function Breadcrumb({
                 transition: 'color 0.1s'
               }}
               onMouseEnter={(e) => {
-                if (!isLast) e.currentTarget.style.color = '#a09be8'
+                if (!isLast) e.currentTarget.style.color = '#7fe3ab'
               }}
               onMouseLeave={(e) => {
                 if (!isLast) e.currentTarget.style.color = '#555'

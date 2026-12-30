@@ -142,7 +142,7 @@ export function RenameFilesDialog({
           </div>
           <div style={{ fontSize: '11px', color: '#555', lineHeight: 1.5 }}>
             {scopeLabel} · using{' '}
-            <code style={{ color: '#a09be8', fontFamily: 'ui-monospace, monospace' }}>
+            <code style={{ color: '#7fe3ab', fontFamily: 'ui-monospace, monospace' }}>
               {template}
             </code>
             <br />

@@ -29,6 +29,8 @@ import {
   HardDrive as LHardDrive,
   History as LHistory,
   Image as LImage,
+  LayoutDashboard as LLayoutDashboard,
+  LayoutGrid as LLayoutGrid,
   Library as LLibrary,
   LoaderCircle as LLoaderCircle,
   Lock as LLock,
@@ -41,8 +43,10 @@ import {
   Plus as LPlus,
   RotateCw as LRotateCw,
   Search as LSearch,
+  Settings as LSettings,
   Sparkles as LSparkles,
   Tag as LTag,
+  Tags as LTags,
   Trash2 as LTrash2,
   UploadCloud as LUploadCloud,
   User as LUser,
@@ -158,6 +162,13 @@ export const ChevronsLeft = tone(LChevronsLeft, 'neutral')
 export const ChevronsRight = tone(LChevronsRight, 'neutral')
 export const FolderSearch = tone(LFolderSearch, 'neutral')
 export const Copy = tone(LCopy, 'neutral')
+
+// Sidebar sections: colored per section by the rail (see Sidebar.tsx), so
+// they take the parent's color.
+export const LayoutDashboard = tone(LLayoutDashboard, 'inherit')
+export const LayoutGrid = tone(LLayoutGrid, 'inherit')
+export const Tags = tone(LTags, 'inherit')
+export const Settings = tone(LSettings, 'inherit')
 
 // Take the parent's color
 export const Play = tone(LPlay, 'inherit')

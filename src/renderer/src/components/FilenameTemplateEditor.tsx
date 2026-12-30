@@ -20,7 +20,7 @@ import {
   buildFilename
 } from '../../../main/filenameTemplate'
 
-const ACCENT = '#7f77dd'
+const ACCENT = '#4ed58a'
 
 export function FilenameTemplateEditor(): React.JSX.Element {
   const tracks = useLibraryStore((s) => s.tracks)
@@ -108,7 +108,7 @@ export function FilenameTemplateEditor(): React.JSX.Element {
                 background: '#16161f',
                 border: '0.5px solid #252535',
                 borderRadius: '4px',
-                color: '#a09be8',
+                color: '#7fe3ab',
                 fontSize: '10px',
                 fontFamily: 'ui-monospace, monospace',
                 padding: '3px 7px',
@@ -135,7 +135,7 @@ export function FilenameTemplateEditor(): React.JSX.Element {
                 background: template === preset.template ? `${ACCENT}22` : 'none',
                 border: `0.5px solid ${template === preset.template ? `${ACCENT}66` : '#252535'}`,
                 borderRadius: '4px',
-                color: template === preset.template ? '#a09be8' : '#6a6a80',
+                color: template === preset.template ? '#7fe3ab' : '#6a6a80',
                 fontSize: '10px',
                 padding: '3px 8px',
                 cursor: 'pointer',

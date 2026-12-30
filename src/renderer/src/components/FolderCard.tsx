@@ -102,7 +102,7 @@ export function FolderCard({
             borderRadius: '6px',
             background: '#13131bdd',
             border: '0.5px solid #2e2e3e',
-            color: '#a09be8',
+            color: '#7fe3ab',
             cursor: 'pointer',
             fontFamily: 'inherit'
           }}
@@ -132,7 +132,7 @@ export function FolderCard({
             borderRadius: '6px',
             background: '#13131bdd',
             border: '0.5px solid #2e2e3e',
-            color: '#a09be8',
+            color: '#7fe3ab',
             cursor: 'pointer',
             fontFamily: 'inherit'
           }}

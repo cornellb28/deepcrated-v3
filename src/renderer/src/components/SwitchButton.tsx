@@ -30,7 +30,7 @@ export function SwitchButton({
         border: 'none',
         padding: 0,
         marginTop: '1px',
-        background: checked ? '#7f77dd' : '#252535',
+        background: checked ? '#4ed58a' : '#252535',
         position: 'relative',
         flexShrink: 0,
         cursor: disabled ? 'default' : 'pointer',

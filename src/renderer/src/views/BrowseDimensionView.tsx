@@ -249,7 +249,7 @@ export function BrowseDimensionView({ dimension }: Props): React.JSX.Element {
                   background: 'none',
                   border: 'none',
                   borderRadius: '4px',
-                  color: has ? '#a09be8' : '#2e2e3a',
+                  color: has ? '#7fe3ab' : '#2e2e3a',
                   fontSize: '11px',
                   fontWeight: 500,
                   fontFamily: 'inherit',
@@ -273,7 +273,7 @@ export function BrowseDimensionView({ dimension }: Props): React.JSX.Element {
             margin: '0 20px 8px',
             padding: '8px 12px',
             background: '#191521',
-            border: '0.5px solid #7f77dd55',
+            border: '0.5px solid #4ed58a55',
             borderRadius: '8px',
             fontSize: '12px',
             color: '#c0c0d8',
@@ -389,10 +389,10 @@ function ValueRow({
 
 function chip(active: boolean): React.CSSProperties {
   return {
-    background: active ? '#7f77dd22' : 'none',
-    border: `0.5px solid ${active ? '#7f77dd88' : '#252535'}`,
+    background: active ? '#4ed58a22' : 'none',
+    border: `0.5px solid ${active ? '#4ed58a88' : '#252535'}`,
     borderRadius: '999px',
-    color: active ? '#a09be8' : '#666',
+    color: active ? '#7fe3ab' : '#666',
     fontSize: '11px',
     padding: '4px 10px',
     cursor: 'pointer',

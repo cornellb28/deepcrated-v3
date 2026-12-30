@@ -105,8 +105,8 @@ export function Toolbar({ onImportFolder, activeView, onImportFiles }: ToolbarPr
                   key={label}
                   onClick={() => toggleBpmRange(range)}
                   style={{
-                    background: isActive ? '#7f77dd' : '#1a1a26',
-                    border: `0.5px solid ${isActive ? '#7f77dd' : '#252535'}`,
+                    background: isActive ? '#4ed58a' : '#1a1a26',
+                    border: `0.5px solid ${isActive ? '#4ed58a' : '#252535'}`,
                     borderRadius: '4px',
                     color: isActive ? '#fff' : '#555',
                     fontSize: '10px',

@@ -1,3 +1,4 @@
+import { displayColor } from './legacyColor'
 // ── Saved views ("tabs") over the track list ──────────────────────────────
 // A tab is a filter + a sort + a default list/grid mode, and nothing else.
 // Everything here is a plain serializable object: no functions, no closures,
@@ -275,10 +276,9 @@ function normalizeLabel(label: string): string {
 }
 
 // One tab per board, in board-column order, minus any board whose name
-// already names a built-in. The seeded columns are Untagged / Tagged /
-// Crate ready / Gig ready, so out of the box the first two collapse into
-// the built-in tabs and only the last two become status tabs — a single
-// row with no repeated labels.
+// already names a built-in. The seeded stages are Untagged / Tagged, which
+// both collapse into the built-in tabs, so out of the box there are no
+// status tabs; a stage the DJ adds or renames becomes one.
 //
 // Note the two meanings genuinely differ: the built-in Untagged is a fact
 // about track_tags, the board is a place a track can be dragged to. Where
@@ -311,7 +311,7 @@ export function buildTabs(
       // Grid by default, matching how the board columns these replace
       // used to default.
       defaultViewMode: 'grid',
-      color: board.color
+      color: displayColor(board.color)
     }))
 
   // Defence in depth: parseCustomTabs already namespaces and de-dupes, but

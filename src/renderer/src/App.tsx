@@ -841,7 +841,7 @@ function App(): React.JSX.Element {
             flexDirection: 'column',
             gap: '8px',
             background: '#0e0e12e6',
-            border: '2px dashed #7f77dd',
+            border: '2px dashed #4ed58a',
             borderRadius: '10px',
             pointerEvents: 'none'
           }}
@@ -916,9 +916,9 @@ function App(): React.JSX.Element {
               style={{
                 marginLeft: 'auto',
                 background: 'none',
-                border: '0.5px solid #3a3060',
+                border: '0.5px solid #1f4a33',
                 borderRadius: '5px',
-                color: '#a09be8',
+                color: '#7fe3ab',
                 fontSize: '10px',
                 padding: '2px 9px',
                 cursor: 'pointer',
@@ -1030,7 +1030,7 @@ function App(): React.JSX.Element {
                   onClick={() => setActiveView('settings')}
                   style={{
                     fontSize: '12px',
-                    color: '#7f77dd',
+                    color: '#4ed58a',
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',

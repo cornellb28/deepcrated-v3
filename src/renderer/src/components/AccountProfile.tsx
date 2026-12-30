@@ -20,7 +20,7 @@ interface AccountProfileProps {
   onRefreshed: (state: AuthState) => void
 }
 
-const ACCENT = '#7f77dd'
+const ACCENT = '#4ed58a'
 
 function providerLabel(provider: string | null): string {
   if (provider === 'google') return 'Signed in with Google'

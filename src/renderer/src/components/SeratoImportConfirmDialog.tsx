@@ -42,7 +42,7 @@ export function SeratoImportConfirmDialog({
           style={{
             display: 'flex',
             justifyContent: 'center',
-            color: '#7f77dd',
+            color: '#4ed58a',
             marginBottom: '12px'
           }}
         >
@@ -102,7 +102,7 @@ export function SeratoImportConfirmDialog({
             size="sm"
             onClick={() => onConfirm(checked)}
             className="flex-1 text-xs"
-            style={{ borderColor: '#7f77dd', color: '#a09be8' }}
+            style={{ borderColor: '#4ed58a', color: '#7fe3ab' }}
           >
             Continue
           </Button>

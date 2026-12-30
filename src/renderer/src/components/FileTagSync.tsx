@@ -97,7 +97,7 @@ export function FileTagSync(): React.JSX.Element {
             size="sm"
             onClick={() => void write()}
             data-testid="file-tag-write"
-            style={{ background: '#7f77dd', color: '#fff' }}
+            style={{ background: '#4ed58a', color: '#0e0e12' }}
           >
             Write {plan.tracks.length.toLocaleString()} file{plan.tracks.length === 1 ? '' : 's'}
           </Button>
@@ -164,7 +164,7 @@ export function FileTagSync(): React.JSX.Element {
                 <div key={d.field} style={{ fontSize: '10px', color: '#666', paddingLeft: '8px' }}>
                   {FIELD_LABELS[d.field] ?? d.field}: <s>{d.inFile || '(empty)'}</s>{' '}
                   <ChevronRight size={10} style={{ verticalAlign: '-1px' }} />{' '}
-                  <span style={{ color: '#a09be8' }}>{d.deepcrated}</span>
+                  <span style={{ color: '#7fe3ab' }}>{d.deepcrated}</span>
                 </div>
               ))}
             </div>

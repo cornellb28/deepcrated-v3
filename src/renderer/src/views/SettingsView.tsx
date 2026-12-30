@@ -712,7 +712,7 @@ export function SettingsView({
                     width: '30px',
                     height: '17px',
                     borderRadius: '10px',
-                    background: overwriteExisting ? '#7f77dd' : '#252535',
+                    background: overwriteExisting ? '#4ed58a' : '#252535',
                     position: 'relative',
                     flexShrink: 0,
                     transition: 'background 0.15s'

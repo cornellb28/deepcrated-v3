@@ -29,8 +29,8 @@ interface BulkEditModalProps {
 // them too. Same fields, order and colours as the inspector.
 const TAG_FIELDS = [
   { field: 'artist', label: 'Artist', color: '#d4537e' },
-  { field: 'genre', label: 'Genre', color: '#9b8ed4' },
-  { field: 'comment', label: 'Comment', color: '#7f77dd' },
+  { field: 'genre', label: 'Genre', color: '#7fe3ab' },
+  { field: 'comment', label: 'Comment', color: '#4ed58a' },
   { field: 'grouping', label: 'Grouping', color: '#1d9e75' },
   { field: 'remixer', label: 'Remixer', color: '#d85a30' },
   { field: 'label', label: 'Label', color: '#378add' },
@@ -43,7 +43,7 @@ const YEARS = Array.from(
   (_, i) => new Date().getFullYear() - i
 )
 
-const ACCENT = '#7f77dd'
+const ACCENT = '#4ed58a'
 
 type FileWrite = { filepath: string; meta: EditTagsMeta }
 
@@ -564,11 +564,13 @@ export function BulkEditModal({
             flexShrink: 0
           }}
         >
+          {/* A big 1:1 cover: the track is the subject of this modal. */}
           <div
             style={{
-              width: '84px',
-              height: '84px',
-              borderRadius: '6px',
+              width: '160px',
+              height: '160px',
+              aspectRatio: '1 / 1',
+              borderRadius: '8px',
               overflow: 'hidden',
               background: '#1e1e2a',
               flexShrink: 0,
@@ -591,21 +593,26 @@ export function BulkEditModal({
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
             <div
               style={{
-                fontSize: '14px',
-                fontWeight: 500,
-                marginBottom: '3px',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis'
+                fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif",
+                fontSize: '22px',
+                fontWeight: 700,
+                lineHeight: 1.2,
+                letterSpacing: '-0.2px',
+                color: '#e8e8f0',
+                marginBottom: '4px',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden'
               }}
             >
               {currentTrack.title ?? currentTrack.filename ?? 'Untitled'}
             </div>
             <div
               style={{
-                fontSize: '12px',
-                color: '#555',
-                marginBottom: '8px',
+                fontSize: '13px',
+                color: '#8a8aa0',
+                marginBottom: '2px',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis'
@@ -613,6 +620,21 @@ export function BulkEditModal({
             >
               {currentTrack.artist ?? 'Unknown artist'}
             </div>
+            {/* BPM reads as a line like the artist, not a badge. */}
+            {currentTrack.bpm && (
+              <div
+                style={{
+                  fontSize: '13px',
+                  color: '#5d9fd8',
+                  textAlign: 'left',
+                  fontVariantNumeric: 'tabular-nums',
+                  marginBottom: '10px'
+                }}
+              >
+                {currentTrack.bpm} BPM
+              </div>
+            )}
+            {!currentTrack.bpm && <div style={{ marginBottom: '8px' }} />}
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
               {/* The only way to set BPM and key. Offered whenever either is
                   missing, because one pass fills both; hidden once they are
@@ -633,9 +655,9 @@ export function BulkEditModal({
                     alignItems: 'center',
                     gap: '5px',
                     background: 'none',
-                    border: `0.5px solid ${fileMissing ? '#3a2422' : '#3a3060'}`,
+                    border: `0.5px solid ${fileMissing ? '#3a2422' : '#1f4a33'}`,
                     borderRadius: '999px',
-                    color: fileMissing ? '#6a4a46' : analyzing ? '#5a5a70' : '#a09be8',
+                    color: fileMissing ? '#6a4a46' : analyzing ? '#5a5a70' : '#7fe3ab',
                     fontSize: '10px',
                     padding: '2px 9px',
                     height: '20px',
@@ -652,19 +674,6 @@ export function BulkEditModal({
                         ? `Analyze for ${currentTrack.bpm ? 'key' : 'BPM'}`
                         : 'Analyze BPM + key'}
                 </button>
-              )}
-              {currentTrack.bpm && (
-                <Badge
-                  variant="outline"
-                  style={{
-                    fontSize: '10px',
-                    background: '#1a2535',
-                    color: '#5d9fd8',
-                    borderColor: '#1a2535'
-                  }}
-                >
-                  {currentTrack.bpm} BPM
-                </Badge>
               )}
               {currentTrack.key_camelot && (
                 <Badge
@@ -840,7 +849,7 @@ export function BulkEditModal({
           {/* Left: what a bulk apply would do, if anything is ticked. */}
           <div style={{ fontSize: '11px', color: '#5a5a70', minWidth: 0 }}>
             {checkedFields.size > 0 ? (
-              <span style={{ color: '#a09be8' }}>
+              <span style={{ color: '#7fe3ab' }}>
                 {checkedFields.size} field{checkedFields.size > 1 ? 's' : ''} ready to apply to all{' '}
                 {bulkCount}
               </span>
@@ -862,7 +871,7 @@ export function BulkEditModal({
                 className="text-xs"
                 disabled={saving}
                 onClick={() => void save({ bulk: true })}
-                style={{ borderColor: ACCENT, color: '#a09be8' }}
+                style={{ borderColor: ACCENT, color: '#7fe3ab' }}
                 title={`Apply the ticked fields to all ${bulkCount} selected tracks`}
               >
                 Apply to all {bulkCount}
@@ -916,7 +925,7 @@ function InlineLabel({ text, dirty }: { text: string; dirty: boolean }): React.J
         fontWeight: 500,
         letterSpacing: '0.8px',
         textTransform: 'uppercase',
-        color: dirty ? '#a09be8' : '#444',
+        color: dirty ? '#7fe3ab' : '#444',
         minWidth: '52px',
         flexShrink: 0
       }}
@@ -1010,7 +1019,7 @@ function FieldRow({
             transition: 'all 0.1s'
           }}
         >
-          {checked && <Check size={10} color="#fff" />}
+          {checked && <Check size={10} color="#0e0e12" />}
         </button>
       )}
       <div

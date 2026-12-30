@@ -3,6 +3,7 @@ import { app } from 'electron'
 import { join, basename, dirname, relative, isAbsolute } from 'path'
 import { copyFileSync, mkdirSync } from 'fs'
 import { applySyncSchema, migrateDelimiter, DELIMITER_MIGRATION_VERSION } from './syncSchema'
+import { migrateStages, needsStagesMigration } from './stagesMigration'
 import { isTagBackedField, joinValues as joinTagValues, normalizeTagValue } from './tagFields'
 import { tmpdir } from 'os'
 import { EventEmitter } from 'events'
@@ -259,9 +260,10 @@ db.exec(`
 
   -- ─────────────────────────────────────────────────────
   -- BOARDS
-  -- The Kanban columns: Untagged, Tagged, Crate ready,
-  -- Gig ready. Stored here so the DJ can rename or
-  -- reorder columns without a code change.
+  -- The workflow stages: Untagged, Tagged. (Crate ready
+  -- and Gig ready were folded into Tagged in user_version 3,
+  -- see stagesMigration.ts.) Stored here so the DJ can
+  -- rename or reorder them without a code change.
   -- ─────────────────────────────────────────────────────
 
   CREATE TABLE IF NOT EXISTS boards (
@@ -273,11 +275,11 @@ db.exec(`
   );
 
   -- Seed the default board columns on first launch
+  -- Only these two: this runs on every launch, so seeding
+  -- the removed stages here would bring them back.
   INSERT OR IGNORE INTO boards (name, color, position) VALUES
     ('Untagged',    '#888780', 0),
-    ('Tagged',      '#378ADD', 1),
-    ('Crate ready', '#1D9E75', 2),
-    ('Gig ready',   '#7F77DD', 3);
+    ('Tagged',      '#1D9E75', 1);
 
   -- Seed default genre tags
 -- DJ can edit, add, or delete these
@@ -766,6 +768,22 @@ if (Number(db.pragma('user_version', { simple: true })) < DELIMITER_MIGRATION_VE
 }
 applySyncSchema(db)
 migrateDelimiter(db)
+
+// ─── Two stages (user_version 3) ─────────────────────────────────────────
+// Folds Crate ready / Gig ready into Tagged. Snapshot first: tracks move and
+// two stage rows are deleted. See stagesMigration.ts.
+if (needsStagesMigration(db)) {
+  try {
+    db.pragma('wal_checkpoint(TRUNCATE)')
+    copyFileSync(dbPath, `${dbPath}.backup-pre-stages-${new Date().toISOString().replace(/[:.]/g, '-')}`)
+  } catch (err) {
+    console.error('[db] pre-stages-migration backup failed:', err)
+  }
+  const result = migrateStages(db)
+  console.log(
+    `[db] stages migration: ${result.tracksMoved} tracks moved to Tagged, ${result.stagesRemoved} stages removed`
+  )
+}
 
 // ─── Prepared statements/Queries ─────────────────────────────────────────────
 // Prepared statements are compiled once and run fast

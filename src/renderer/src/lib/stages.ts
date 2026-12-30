@@ -1,6 +1,7 @@
 // ── Stages ────────────────────────────────────────────────────────────────
-// A "stage" is where a track sits in the DJ's workflow: Untagged → Tagged →
-// Crate ready → Gig ready. Four of them, seeded on first launch.
+// A "stage" is where a track sits in the DJ's workflow: Untagged → Tagged.
+// Two of them, seeded on first launch (there were four until user_version 3
+// folded Crate ready and Gig ready into Tagged; see main/stagesMigration.ts).
 //
 // ⚠ NAMING. The DJ reads "stage" everywhere. The CODE and the DATABASE still
 // say "board" — the `boards` table, `tracks.board_id`, the `Board` type —

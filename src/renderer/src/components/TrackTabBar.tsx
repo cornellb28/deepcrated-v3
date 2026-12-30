@@ -125,7 +125,7 @@ export function TrackTabBar({
                 // The active tab is underlined rather than filled — it sits
                 // directly above the list it describes, so the line reads
                 // as a join between the two.
-                borderBottom: `2px solid ${isActive ? '#7f77dd' : 'transparent'}`,
+                borderBottom: `2px solid ${isActive ? '#4ed58a' : 'transparent'}`,
                 color: isActive ? '#e0e0f0' : '#555',
                 fontSize: '12px',
                 fontFamily: 'inherit',
@@ -155,8 +155,8 @@ export function TrackTabBar({
                 <span
                   style={{
                     fontSize: '10px',
-                    background: isActive ? '#1e1b3a' : '#16161e',
-                    color: isActive ? '#a09be8' : '#444',
+                    background: isActive ? '#13291d' : '#16161e',
+                    color: isActive ? '#7fe3ab' : '#444',
                     padding: '1px 6px',
                     borderRadius: '9px',
                     fontVariantNumeric: 'tabular-nums'

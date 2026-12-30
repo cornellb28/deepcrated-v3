@@ -131,8 +131,8 @@ export function BulkBar({
 
       <div
         style={{
-          background: '#1e1b3a',
-          borderBottom: '0.5px solid #3a3060',
+          background: '#13291d',
+          borderBottom: '0.5px solid #1f4a33',
           padding: '7px 16px',
           display: 'flex',
           alignItems: 'center',
@@ -146,7 +146,7 @@ export function BulkBar({
           style={{
             fontSize: '12px',
             fontWeight: 500,
-            color: '#a09be8',
+            color: '#7fe3ab',
             flexShrink: 0
           }}
         >
@@ -159,9 +159,9 @@ export function BulkBar({
           disabled={busy}
           style={{
             background: 'none',
-            border: '0.5px solid #3a3060',
+            border: '0.5px solid #1f4a33',
             borderRadius: '5px',
-            color: '#a09be8',
+            color: '#7fe3ab',
             fontSize: '11px',
             padding: '3px 10px',
             cursor: busy ? 'default' : 'pointer',
@@ -179,7 +179,7 @@ export function BulkBar({
           disabled={busy}
           onClick={() => setEditModalOpen(true)}
           className="text-xs"
-          style={{ borderColor: '#7f77dd', color: '#a09be8' }}
+          style={{ borderColor: '#4ed58a', color: '#7fe3ab' }}
         >
           Edit labels
         </Button>
@@ -190,7 +190,7 @@ export function BulkBar({
           disabled={busy}
           onClick={() => void handleArtwork()}
           className="text-xs"
-          style={{ borderColor: '#7f77dd', color: '#a09be8' }}
+          style={{ borderColor: '#4ed58a', color: '#7fe3ab' }}
           title="Set one cover image on every selected track"
         >
           Artwork
@@ -213,8 +213,8 @@ export function BulkBar({
             position: 'relative',
             overflow: 'hidden',
             isolation: 'isolate',
-            borderColor: busy ? '#287557' : '#7f77dd',
-            color: busy ? '#d5f5e8' : '#a09be8'
+            borderColor: busy ? '#287557' : '#4ed58a',
+            color: busy ? '#d5f5e8' : '#7fe3ab'
           }}
         >
           {busy && (
@@ -245,7 +245,7 @@ export function BulkBar({
                 stopRequested.current = true
               }}
               className="text-xs"
-              style={{ borderColor: '#3a3060', color: '#a09be8' }}
+              style={{ borderColor: '#1f4a33', color: '#7fe3ab' }}
             >
               Stop
             </Button>
@@ -259,7 +259,7 @@ export function BulkBar({
           disabled={busy}
           onClick={() => setCratePickerOpen(true)}
           className="text-xs"
-          style={{ borderColor: '#7f77dd', color: '#a09be8' }}
+          style={{ borderColor: '#4ed58a', color: '#7fe3ab' }}
         >
           Add to crate
         </Button>
@@ -277,7 +277,7 @@ export function BulkBar({
             disabled={busy}
             onClick={() => void handleRemoveFromCrate()}
             className="text-xs"
-            style={{ borderColor: '#3a3060', color: '#a09be8' }}
+            style={{ borderColor: '#1f4a33', color: '#7fe3ab' }}
           >
             Remove from crate
           </Button>
@@ -290,7 +290,7 @@ export function BulkBar({
           disabled={busy}
           onClick={() => setMoveModalOpen(true)}
           className="text-xs"
-          style={{ borderColor: '#7f77dd', color: '#a09be8' }}
+          style={{ borderColor: '#4ed58a', color: '#7fe3ab' }}
         >
           Move to...
         </Button>

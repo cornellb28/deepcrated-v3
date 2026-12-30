@@ -130,8 +130,8 @@ const cancelButtonStyle: React.CSSProperties = {
 
 const resumeButtonStyle: React.CSSProperties = {
   ...cancelButtonStyle,
-  border: '1px solid #7f77dd',
-  color: '#7f77dd'
+  border: '1px solid #4ed58a',
+  color: '#4ed58a'
 }
 
 function ProgressRow({
@@ -149,7 +149,7 @@ function ProgressRow({
     <div style={{ marginBottom: '1rem' }}>
       <div
         style={{
-          color: '#7f77dd',
+          color: '#4ed58a',
           marginBottom: '4px',
           fontSize: '12px',
           display: 'flex',
@@ -169,7 +169,7 @@ function ProgressRow({
         >
           <div
             style={{
-              background: '#7f77dd',
+              background: '#4ed58a',
               height: '100%',
               width: `${pct}%`,
               transition: 'width 0.2s ease',

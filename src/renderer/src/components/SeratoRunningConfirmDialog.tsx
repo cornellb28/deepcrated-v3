@@ -72,7 +72,7 @@ export function SeratoRunningConfirmDialog({
             size="sm"
             onClick={onConfirm}
             className="flex-1 text-xs"
-            style={{ borderColor: '#7f77dd', color: '#a09be8' }}
+            style={{ borderColor: '#4ed58a', color: '#7fe3ab' }}
           >
             Export anyway
           </Button>

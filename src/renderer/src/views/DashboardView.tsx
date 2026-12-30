@@ -139,7 +139,7 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
           {
             label: 'Total tracks',
             value: stats.total.toLocaleString(),
-            color: '#7f77dd',
+            color: '#4ed58a',
           },
           {
             label: 'Analyzed',
@@ -203,7 +203,7 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
             style={{
               background: 'none',
               border: 'none',
-              color: '#7f77dd',
+              color: '#4ed58a',
               fontSize: '11px',
               cursor: 'pointer',
               fontFamily: 'inherit',
@@ -337,8 +337,8 @@ export function DashboardView({ onOpenLibrary, onOpenBrowse }: DashboardViewProp
               transition: 'color 0.12s ease, border-color 0.12s ease',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.color = '#a09be8'
-              e.currentTarget.style.borderColor = '#3a3060'
+              e.currentTarget.style.color = '#7fe3ab'
+              e.currentTarget.style.borderColor = '#1f4a33'
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.color = '#6a6a80'

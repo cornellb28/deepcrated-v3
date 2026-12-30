@@ -6,6 +6,7 @@ import { TRACK_GRID_GAP, trackGridColumns } from '../lib/trackCard'
 import { BulkBar } from '../components/BulkBar'
 import { addTag, coOccurringTags, removeTag, tracksMatchingTags } from '../lib/tagFilter'
 import { ChevronLeft } from '@renderer/components/icons'
+import { displayColor } from '../lib/legacyColor'
 
 // ── Tag page ──────────────────────────────────────────────────────────────
 // Opened by clicking any tag anywhere in the app. Starts as that one tag's
@@ -138,11 +139,11 @@ export function TagPageView({
                   alignItems: 'center',
                   gap: '5px',
                   flexShrink: 0,
-                  background: `${tag.color}1a`,
-                  border: `0.5px solid ${tag.color}33`,
+                  background: `${displayColor(tag.color)}1a`,
+                  border: `0.5px solid ${displayColor(tag.color)}33`,
                   borderRadius: '999px',
                   padding: '4px 10px',
-                  color: tag.color,
+                  color: displayColor(tag.color),
                   fontSize: '11px',
                   fontWeight: 500,
                   fontFamily: 'inherit',
@@ -151,12 +152,12 @@ export function TagPageView({
                   transition: 'background 0.12s ease, border-color 0.12s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = `${tag.color}33`
-                  e.currentTarget.style.borderColor = `${tag.color}77`
+                  e.currentTarget.style.background = `${displayColor(tag.color)}33`
+                  e.currentTarget.style.borderColor = `${displayColor(tag.color)}77`
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = `${tag.color}1a`
-                  e.currentTarget.style.borderColor = `${tag.color}33`
+                  e.currentTarget.style.background = `${displayColor(tag.color)}1a`
+                  e.currentTarget.style.borderColor = `${displayColor(tag.color)}33`
                 }}
               >
                 <span style={{ opacity: 0.7 }} aria-hidden>+</span>
@@ -179,11 +180,11 @@ export function TagPageView({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                background: `${tag.color}22`,
-                border: `0.5px solid ${tag.color}55`,
+                background: `${displayColor(tag.color)}22`,
+                border: `0.5px solid ${displayColor(tag.color)}55`,
                 borderRadius: '999px',
                 padding: '4px 6px 4px 11px',
-                color: tag.color,
+                color: displayColor(tag.color),
                 fontSize: '11px',
                 fontWeight: 500
               }}
@@ -199,7 +200,7 @@ export function TagPageView({
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: tag.color,
+                  color: displayColor(tag.color),
                   cursor: 'pointer',
                   fontSize: '13px',
                   lineHeight: 1,
@@ -260,7 +261,7 @@ export function TagPageView({
                 background: 'none',
                 border: '0.5px solid #252535',
                 borderRadius: '6px',
-                color: '#7f77dd',
+                color: '#4ed58a',
                 fontSize: '12px',
                 cursor: 'pointer',
                 padding: '5px 12px',

@@ -312,10 +312,10 @@ export function HealthSection(): React.JSX.Element {
                 type="button"
                 onClick={() => runFixAction(action.id)}
                 style={{
-                  background: '#7f77dd',
+                  background: '#4ed58a',
                   border: 'none',
                   borderRadius: '6px',
-                  color: '#fff',
+                  color: '#0e0e12',
                   fontSize: '11px',
                   cursor: 'pointer',
                   padding: '4px 10px',
@@ -390,7 +390,7 @@ export function HealthSection(): React.JSX.Element {
                     <div
                       style={{
                         fontSize: '11px',
-                        color: '#8a86c8',
+                        color: '#7fe3ab',
                         padding: '0 12px 8px 44px'
                       }}
                     >

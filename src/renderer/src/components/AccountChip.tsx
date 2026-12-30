@@ -13,7 +13,7 @@ interface AccountChipProps {
   onOpenSettings?: (tab?: 'account') => void
 }
 
-const ACCENT = '#7f77dd'
+const ACCENT = '#4ed58a'
 
 function initials(user: AuthUser | null): string {
   const source = user?.displayName?.trim() || user?.email?.trim() || ''
@@ -38,7 +38,7 @@ function Avatar({ user }: { user: AuthUser | null }): React.JSX.Element {
         height: '26px',
         borderRadius: '50%',
         background: `${ACCENT}33`,
-        color: '#c5c0ff',
+        color: '#b8f0cf',
         fontSize: '11px',
         fontWeight: 600,
         flexShrink: 0,

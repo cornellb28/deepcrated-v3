@@ -7,6 +7,7 @@ import React, { useState } from 'react'
 import { Pencil, Trash2 } from '@renderer/components/icons'
 import { Dialog, DialogContent } from '@renderer/components/ui/dialog'
 import { Button } from '@renderer/components/ui/button'
+import { displayColor } from '../lib/legacyColor'
 
 const DANGER = '#d8695d'
 
@@ -76,9 +77,9 @@ export function TagEditDialog({
           <span
             style={{
               display: 'inline-block',
-              background: `${tag.color}22`,
-              border: `0.5px solid ${tag.color}44`,
-              color: tag.color,
+              background: `${displayColor(tag.color)}22`,
+              border: `0.5px solid ${displayColor(tag.color)}44`,
+              color: displayColor(tag.color),
               borderRadius: '4px',
               padding: '1px 7px',
               marginRight: '6px',

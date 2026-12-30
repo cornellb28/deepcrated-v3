@@ -21,8 +21,9 @@ import {
   type CrateNode,
   type Membership
 } from '../lib/crateTree'
+import { displayColor } from '../lib/legacyColor'
 
-const DEFAULT_CRATE_COLOR = '#7f77dd'
+const DEFAULT_CRATE_COLOR = '#4ed58a'
 
 interface CratePickerModalProps {
   // Bulk-capable: TrackRowMenu passes a single-id array, BulkBar the whole
@@ -297,7 +298,7 @@ export function CratePickerModal({
                 fontFamily: 'inherit',
                 outline: 'none'
               }}
-              onFocusCapture={(e) => (e.target.style.borderColor = '#7f77dd')}
+              onFocusCapture={(e) => (e.target.style.borderColor = '#4ed58a')}
               onBlurCapture={(e) => (e.target.style.borderColor = '#252535')}
             />
           </div>
@@ -406,8 +407,8 @@ export function CratePickerModal({
                 {hasChildren && isExpanded ? (
                   <FolderOpen
                     size={14}
-                    color={node.color}
-                    fill={node.color}
+                    color={displayColor(node.color)}
+                    fill={displayColor(node.color)}
                     fillOpacity={0.25}
                     aria-hidden="true"
                     style={{ flexShrink: 0 }}
@@ -415,8 +416,8 @@ export function CratePickerModal({
                 ) : (
                   <Folder
                     size={14}
-                    color={node.color}
-                    fill={node.color}
+                    color={displayColor(node.color)}
+                    fill={displayColor(node.color)}
                     fillOpacity={0.25}
                     aria-hidden="true"
                     style={{ flexShrink: 0 }}
@@ -436,7 +437,7 @@ export function CratePickerModal({
                 </span>
 
                 {touched.has(node.id) && (
-                  <span style={{ fontSize: '9px', color: '#7f77dd', flexShrink: 0 }}>changed</span>
+                  <span style={{ fontSize: '9px', color: '#4ed58a', flexShrink: 0 }}>changed</span>
                 )}
 
                 {node.last_exported_at !== null && (
@@ -492,7 +493,7 @@ export function CratePickerModal({
               fontFamily: 'inherit',
               outline: 'none'
             }}
-            onFocusCapture={(e) => (e.target.style.borderColor = '#7f77dd')}
+            onFocusCapture={(e) => (e.target.style.borderColor = '#4ed58a')}
             onBlurCapture={(e) => (e.target.style.borderColor = '#252535')}
           />
           <select
@@ -526,8 +527,8 @@ export function CratePickerModal({
             onClick={() => void createCrate(newName, newParentId)}
             className="text-xs"
             style={{
-              borderColor: newName.trim() ? '#7f77dd' : '#252535',
-              color: newName.trim() ? '#a09be8' : '#444',
+              borderColor: newName.trim() ? '#4ed58a' : '#252535',
+              color: newName.trim() ? '#7fe3ab' : '#444',
               flexShrink: 0
             }}
           >
@@ -557,7 +558,7 @@ export function CratePickerModal({
             size="sm"
             onClick={onClose}
             className="text-xs"
-            style={{ borderColor: '#7f77dd', color: '#a09be8' }}
+            style={{ borderColor: '#4ed58a', color: '#7fe3ab' }}
           >
             Done
           </Button>
@@ -593,7 +594,7 @@ function CreateFromSearch({
         border: inline ? 'none' : '0.5px solid #2e2e3e',
         maxWidth: '100%',
         fontSize: '12px',
-        color: '#a09be8',
+        color: '#7fe3ab',
         cursor: 'pointer'
       }}
     >
@@ -618,8 +619,8 @@ function TriStateBox({ state }: { state: Membership }): React.JSX.Element {
         height: '13px',
         flexShrink: 0,
         borderRadius: '3px',
-        border: `1px solid ${filled ? '#7f77dd' : '#3a3a4a'}`,
-        background: state === 'all' ? '#7f77dd' : 'transparent',
+        border: `1px solid ${filled ? '#4ed58a' : '#3a3a4a'}`,
+        background: state === 'all' ? '#4ed58a' : 'transparent',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center'
@@ -638,7 +639,7 @@ function TriStateBox({ state }: { state: Membership }): React.JSX.Element {
         </svg>
       )}
       {state === 'some' && (
-        <span style={{ width: '7px', height: '2px', borderRadius: '1px', background: '#7f77dd' }} />
+        <span style={{ width: '7px', height: '2px', borderRadius: '1px', background: '#4ed58a' }} />
       )}
     </span>
   )
