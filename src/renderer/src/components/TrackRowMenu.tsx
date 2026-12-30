@@ -15,7 +15,8 @@ import {
   PanelRightOpen,
   Activity,
   FolderSearch,
-  Copy
+  Copy,
+  Search
 } from '@renderer/components/icons'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { usePlayerStore } from '../store/usePlayerStore'
@@ -49,6 +50,7 @@ export function TrackRowMenu({ track, crateId }: TrackRowMenuProps): React.JSX.E
     removeTracksFromCrateLocally,
     setActiveTrack,
     updateTrack,
+    setTracks,
     boards,
   } = useLibraryStore()
 
@@ -147,6 +149,29 @@ export function TrackRowMenu({ track, crateId }: TrackRowMenuProps): React.JSX.E
     const result = await window.api.fs.showInFolder(track.filepath)
     if (!result?.ok) {
       toast.error('Could not show in Finder', { description: result?.error ?? 'Unknown error' })
+    }
+  }
+  // Missing track: pick where the file is now. Main does the checks (audio
+  // only, not already in the library, similar length) and relinks in place.
+  async function handleLocateFile(): Promise<void> {
+    closeMenu()
+    const result = await window.api.db.locateFile(track.id)
+    switch (result.status) {
+      case 'relinked':
+        setTracks(await window.api.db.allTracks())
+        toast.success('Found it! Track relinked', { description: result.path })
+        break
+      case 'taken':
+        toast.error('That file is already in your library', { description: `It belongs to "${result.title}".` })
+        break
+      case 'not-audio':
+        toast.error('That is not an audio file')
+        break
+      case 'error':
+        toast.error('Could not relink the track', { description: result.error })
+        break
+      case 'canceled':
+        break
     }
   }
   const handleCopyFilepath = act(() => { if (track.filepath) navigator.clipboard.writeText(track.filepath) })
@@ -303,6 +328,15 @@ export function TrackRowMenu({ track, crateId }: TrackRowMenuProps): React.JSX.E
       )}
 
       <Divider />
+
+      {isMissing && (
+        <>
+          <MenuItem onClick={() => void handleLocateFile()} icon={<Search size={14} tone="danger" />}>
+            Locate file…
+          </MenuItem>
+          <Divider />
+        </>
+      )}
 
       {track.filepath && !isMissing && (
         <>

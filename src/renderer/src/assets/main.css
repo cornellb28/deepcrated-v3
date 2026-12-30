@@ -267,6 +267,18 @@
   }
 }
 
+/* A missing track (TrackRow/TrackCard with .dc-missing) fades every part
+   except the red M (.dc-missing-badge). Each faded element is a child of
+   the root or of an ancestor of the badge that neither is nor holds the
+   badge, so nothing is faded twice and the badge's ancestors stay at full
+   opacity. */
+@layer components {
+  :is(.dc-missing, .dc-missing :has(.dc-missing-badge))
+    > :not(.dc-missing-badge):not(:has(.dc-missing-badge)) {
+    opacity: 0.6;
+  }
+}
+
 /* Tooltip: put class="dc-tip" and data-tip="Label" on a positioned control.
    Shows quickly on hover and on keyboard focus, below the control. Pure CSS,
    so it is announced through the control's aria-label, not this text. */

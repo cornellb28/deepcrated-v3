@@ -10,6 +10,7 @@ import { TagBadge } from './TagBadge'
 import type { SelectModifiers } from '../lib/selection'
 import { DefaultArtwork } from './DefaultArtwork'
 import { solidPill } from '../lib/pill'
+import { MissingBadge } from './MissingBadge'
 
 interface TrackRowProps {
   track: Track
@@ -86,7 +87,7 @@ export function TrackRow({
   return (
     <div
       data-testid={`track-row-${track.id}`}
-      className="dc-track-row focus-visible:outline-2 focus-visible:outline-[#4ed58a] focus-visible:outline-offset-2"
+      className={`dc-track-row${isMissing ? ' dc-missing' : ''} focus-visible:outline-2 focus-visible:outline-[#4ed58a] focus-visible:outline-offset-2`}
       onClick={handleRowClick}
       onDoubleClick={handleRowDoubleClick}
       onKeyDown={handleRowKeyDown}
@@ -103,7 +104,6 @@ export function TrackRow({
         borderColor,
         transition: 'all 0.1s',
         display: 'flex',
-        opacity: isMissing ? 0.6 : 1,
         gap: '10px',
         alignItems: 'center'
       }}
@@ -184,30 +184,21 @@ export function TrackRow({
       </div>
       {/* Title + artist */}
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{
-          fontSize: '13px',
-          fontWeight: 500,
-          color: '#e0e0f0',
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          marginBottom: '2px',
-        }}>
-          {track.title ?? track.filename ?? 'Untitled'}
-          {isMissing && (
-            <span style={{
-              marginLeft: '6px',
-              fontSize: '9px',
-              background: '#e08a8022',
-              color: '#e08a80',
-              border: '0.5px solid #e08a8044',
-              borderRadius: '3px',
-              padding: '1px 5px',
-              fontWeight: 500,
-            }}>
-              ⚠ Missing
-            </span>
-          )}
+        {/* The missing marker sits before the title so a long, truncated
+            title can never push it out of sight. */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, marginBottom: '2px' }}>
+          {isMissing && <MissingBadge size={15} />}
+          <div style={{
+            fontSize: '13px',
+            fontWeight: 500,
+            color: '#e0e0f0',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            minWidth: 0,
+          }}>
+            {track.title ?? track.filename ?? 'Untitled'}
+          </div>
         </div>
         <div style={{
           fontSize: '11px',

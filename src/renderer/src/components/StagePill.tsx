@@ -70,7 +70,9 @@ export function StageCycler({
     flexShrink: 0,
     fontFamily: 'inherit',
     cursor: disabled ? 'default' : 'pointer',
-    opacity: disabled ? 0.5 : 1,
+    // Only when disabled: an inline opacity of 1 would override the missing-
+    // track fade (.dc-missing in main.css).
+    opacity: disabled ? 0.5 : undefined,
     // Colour moves with the stage, so the change is visible even at a
     // glance across a long list.
     transition: 'background 0.12s ease, border-color 0.12s ease, color 0.12s ease'

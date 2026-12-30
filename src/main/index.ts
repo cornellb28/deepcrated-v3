@@ -204,6 +204,16 @@ try {
 // ── Walk a folder and find all audio files ──────────────────────────────────────────────
 const AUDIO_EXTENSIONS = new Set(['.mp3', '.flac', '.wav', '.aiff', '.aif', '.m4a', '.ogg'])
 
+// Locate file: lengths within this many seconds count as the same track.
+const LOCATE_DURATION_TOLERANCE_SEC = 5
+
+type LocateFileResult =
+  | { status: 'relinked'; path: string }
+  | { status: 'canceled' }
+  | { status: 'not-audio' }
+  | { status: 'taken'; title: string }
+  | { status: 'error'; error: string }
+
 const AUDIO_MIME: Record<string, string> = {
   '.mp3': 'audio/mpeg',
   '.flac': 'audio/flac',
@@ -2589,6 +2599,73 @@ const appStartup = app.whenReady().then(() => {
   })
 
   ipcMain.handle('db:tracks-by-board-id', (_e, boardId: number) => getTracksByBoardId(boardId))
+
+  // "Locate file…" on a missing track: the DJ points at where the file is
+  // now and the row is relinked in place (relinkTrack keeps tags, stage,
+  // energy, artwork, crates). Library-only: nothing is written to the file.
+  // Guards: audio only; a file another track already owns is refused (the
+  // filepath column is UNIQUE anyway); a file whose length differs from the
+  // track's by more than LOCATE_DURATION_TOLERANCE_SEC needs a confirm, so a
+  // misclick can't hang one song's tags on another.
+  ipcMain.handle('tracks:locate-file', async (_e, trackId: number): Promise<LocateFileResult> => {
+    try {
+      const track = getTrackById(trackId)
+      if (!track) return { status: 'error', error: 'Track not found' }
+
+      const oldDir = track.filepath ? dirname(track.filepath) : ''
+      const options: Electron.OpenDialogOptions = {
+        title: `Locate "${track.title ?? track.filename ?? 'track'}"`,
+        defaultPath: oldDir && existsSync(oldDir) ? oldDir : app.getPath('music'),
+        properties: ['openFile'],
+        filters: [{ name: 'Audio', extensions: [...AUDIO_EXTENSIONS].map((e) => e.slice(1)) }]
+      }
+      const { canceled, filePaths } = mainWindow
+        ? await dialog.showOpenDialog(mainWindow, options)
+        : await dialog.showOpenDialog(options)
+      const picked = filePaths?.[0]
+      if (canceled || !picked) return { status: 'canceled' }
+
+      if (!AUDIO_EXTENSIONS.has(extname(picked).toLowerCase())) return { status: 'not-audio' }
+
+      const owner = getTrackByFilepath(picked)
+      if (owner && owner.id !== track.id) {
+        return { status: 'taken', title: owner.title ?? owner.filename ?? basename(picked) }
+      }
+
+      if (track.duration_sec) {
+        let pickedDuration: number | null = null
+        try {
+          pickedDuration = (await readTagsFast(picked)).duration_sec ?? null
+        } catch {
+          // Sidecar unavailable: skip the length check rather than block.
+        }
+        if (
+          pickedDuration !== null &&
+          Math.abs(pickedDuration - track.duration_sec) > LOCATE_DURATION_TOLERANCE_SEC
+        ) {
+          const fmt = (s: number): string =>
+            `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`
+          const box: Electron.MessageBoxOptions = {
+            type: 'question',
+            buttons: ['Use this file', 'Cancel'],
+            defaultId: 1,
+            cancelId: 1,
+            message: 'This file is a different length',
+            detail: `The track was ${fmt(track.duration_sec)} long and this file is ${fmt(pickedDuration)}. Use it anyway?`
+          }
+          const { response } = mainWindow
+            ? await dialog.showMessageBox(mainWindow, box)
+            : await dialog.showMessageBox(box)
+          if (response !== 0) return { status: 'canceled' }
+        }
+      }
+
+      relinkTrack(track.id, picked)
+      return { status: 'relinked', path: picked }
+    } catch (err) {
+      return { status: 'error', error: (err as Error).message }
+    }
+  })
 
   ipcMain.handle('db:mark-missing', (_e, filepath: string) => {
     try {

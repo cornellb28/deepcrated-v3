@@ -306,6 +306,7 @@ const api = {
       ipcRenderer.invoke('db:update-board-id', id, boardId),
     tracksByBoardId: (boardId: number) => ipcRenderer.invoke('db:tracks-by-board-id', boardId),
     markMissing: (filepath: string) => ipcRenderer.invoke('db:mark-missing', filepath),
+    locateFile: (trackId: number) => ipcRenderer.invoke('tracks:locate-file', trackId),
     deleteTrack: (id: number, deleteFile: boolean) =>
       ipcRenderer.invoke('db:delete-track', id, deleteFile),
     markAnalyzed: (id: number) => ipcRenderer.invoke('db:mark-analyzed', id),

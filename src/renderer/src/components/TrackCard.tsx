@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react'
-import { AlertTriangle, Pause, Play, Sparkles } from '@renderer/components/icons'
+import { Pause, Play, Sparkles } from '@renderer/components/icons'
 import { useLibraryStore } from '../store/useLibraryStore'
 import { usePlayerStore } from '../store/usePlayerStore'
 import { Checkbox } from '@renderer/components/ui/checkbox'
@@ -21,6 +21,7 @@ import type { SelectModifiers } from '../lib/selection'
 import { StagePill } from './StagePill'
 import { TagBadge } from './TagBadge'
 import { DefaultArtwork } from './DefaultArtwork'
+import { MissingBadge } from './MissingBadge'
 
 // The sidebar's "All tracks" color; also .dc-track-row:hover in main.css.
 const TRACK_HOVER_BORDER = '#5d9fd8'
@@ -126,7 +127,7 @@ export function TrackCard({
   return (
     <div
       data-testid={`track-card-${track.id}`}
-      className="focus-visible:outline-2 focus-visible:outline-[#4ed58a] focus-visible:outline-offset-2"
+      className={`${isMissing ? 'dc-missing ' : ''}focus-visible:outline-2 focus-visible:outline-[#4ed58a] focus-visible:outline-offset-2`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={() => setActiveTrack(track.id)}
@@ -148,8 +149,7 @@ export function TrackCard({
         overflow: 'hidden',
         position: 'relative',
         cursor: 'pointer',
-        transition: 'background 0.1s, border-color 0.1s',
-        opacity: isMissing ? 0.65 : 1
+        transition: 'background 0.1s, border-color 0.1s'
       }}
     >
       {/* ── Artwork ─────────────────────────────── */}
@@ -351,22 +351,7 @@ export function TrackCard({
             overflow: 'hidden'
           }}
         >
-          {isMissing && (
-            <span
-              title="File not found on disk"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '3px',
-                fontSize: '9px',
-                color: '#e08a80',
-                flexShrink: 0
-              }}
-            >
-              <AlertTriangle size={9} />
-              Missing
-            </span>
-          )}
+          {isMissing && <MissingBadge size={14} />}
 
           {/* Stage — click cycles it, same as in list view. The inline
               variant keeps the card's quieter meta-line treatment. */}

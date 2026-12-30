@@ -186,6 +186,16 @@ declare global {
         updateBoardId: (id: number, boardId: number) => Promise<{ ok: boolean; error?: string }>
         tracksByBoardId: (id: number, boardId: number) => Promise<Track[]>
         markMissing: (filepath: string) => Promise<{ ok: boolean; error?: string }>
+        // Missing track: pick where the file is now and relink it in place.
+        locateFile: (
+          trackId: number
+        ) => Promise<
+          | { status: 'relinked'; path: string }
+          | { status: 'canceled' }
+          | { status: 'not-audio' }
+          | { status: 'taken'; title: string }
+          | { status: 'error'; error: string }
+        >
         // deleteFile: true also moves the audio file to the OS Trash before
         // the DB row is dropped; false removes only the DeepCrated entry.
         deleteTrack: (id: number, deleteFile: boolean) => Promise<{ ok: boolean; error?: string }>
