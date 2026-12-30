@@ -187,11 +187,11 @@
     align-items: center;
     gap: 9px;
     width: calc(100% - 8px);
-    height: 36px;
-    margin: 0 4px 8px;
-    padding: 0 8px 0 11px;
+    margin: 0 4px 11px;
+    padding: 11px 8px 11px 11px;
+    line-height: 1.2;
     border: none;
-    border-radius: 9px;
+    border-radius: 5px;
     background: var(--rail);
     color: #0e0e12;
     font: inherit;
@@ -219,7 +219,7 @@
     font-weight: 700;
     flex-shrink: 0;
     padding: 1px 6px;
-    border-radius: 999px;
+    border-radius: 3px;
     background: rgba(14, 14, 18, 0.16);
   }
   .dc-nav-pill:hover,
